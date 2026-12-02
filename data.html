@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.67">
+<meta name="bp-data" content="1.0.68">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -849,6 +849,9 @@ $('btnSetRevert').onclick=()=>{try{const raw=localStorage.getItem('ssd-recipe');
 /* 1.0.40 (t339u): guide level slider (−40…−12 dB, default −28) + 8 s preview of exactly what ทำดาต้า puts in the files */
 function showGuideDb(){const v=$('rGuideDbV');if(v)v.textContent=String(+$('rGuideDb').value).replace('-','−')}
 $('rGuideDb').addEventListener('input',showGuideDb);showGuideDb();
+/* 1.0.68 (MUS-23): ▶ preview plays the ไกด์เบาฝั่งนอม bed too (it is in the นอม ear of the file) — follow the boxes right away */
+function guidePreviewSync(){try{syncNomOpt();studio.refreshGuideBed?.()}catch(e){}}
+['rGuide','rGuideDb'].forEach(id=>$(id)?.addEventListener('change',guidePreviewSync));$('rGuideBox').addEventListener('change',guidePreviewSync);
 let _guidePrev=null;
 $('btnGuidePrev').onclick=async()=>{
   const b=$('btnGuidePrev');
@@ -1059,6 +1062,9 @@ async function makeDataNow(){
     const endT=r.endAuto?studio.autoEndT(mono,t0,bpm,r.rate,pad):undefined;
     const guide=studio.makeExportClickBuf(musicDur,bpm,sr,{ci,style:feel,flourish,t0,rate:r.rate,accent:r.accent,ciMode:r.ciMode,
       cues:r.cues,markers:studio.state.markers,endT});
+    // 1.0.68 (MUS-23) 📣 เข้าฮุก / เข้าเวิร์ส / เข้าโซโล่ are IN the นอม channel like the spoken วัน ทู ทรี โฟร์ (not separate files) —
+    // each lane's M and level apply, same balance against the clicks as the preview
+    let sayCount={};try{sayCount=studio.mixSayInto(guide.buf,pad)||{}}catch(e){console.warn('say mix',e)}
     // 1.0.33 (t315u): SetSod plays every file it gets at once. It used to get the ready dual file (its name has "นอม" →
     // treated as the click lane → the whole song played a 2nd time) + each stem peak-normalised on its own
     // (bleed boosted up to +12 dB) → doubled/echo and "drums/vocals still there". Now it gets exactly the
@@ -1080,16 +1086,11 @@ async function makeDataNow(){
       out.push(new File([musicCh],`${title} (เพลง · โมโน).wav`,{type:'audio/wav'}));
       out.push(new File([nomCh],`${title} (คลิก นอม · โมโน).wav`,{type:'audio/wav'}));
     }catch(e){console.warn('dual-mono',e)}
-    // 1.0.67 📣 each spoken word = its own mono stem (same length / start as เพลง + นอม). SetSod lists every file as its own lane
-    // with its own M / level / pan. Named by the word alone so the lane label is the word (the app labels a lane from the file name).
-    let sayFiles=[];
-    try{sayFiles=(studio.renderSayStems(total,pad,sr)||[]).map(x=>({...x,file:new File([x.blob],`${x.label}.wav`,{type:'audio/wav'}),dl:new File([x.blob],`${title} (${x.label}).wav`,{type:'audio/wav'})}))}catch(e){console.warn('say stems',e)}
-    for(const x of sayFiles)out.push(x.file);
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.67',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
-      ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:Object.fromEntries(sayFiles.map(x=>[x.w,x.count])),sayStems:sayFiles.length,endT:endT!=null?Math.round(endT*1000)/1000:null};
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.68',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+      ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
     const feelTh={normal:'ปกติ',ref:'บี๊บ',rock:'ร็อค',samcha:'สามช่า',slow:'ช้า'}[feel]||feel;
@@ -1097,7 +1098,8 @@ async function makeDataNow(){
     const sEl=$('sRecipe');
     const fmtLab=wantDual?'สเตอริโอ dual-mono':'โมโน ×2';
     sEl.textContent=`ส่ง ${out.length} ไฟล์ (${fmtLab}) · นอม${nomSide==='R'?'ขวา':'ซ้าย'}${r.rate===2?' ทุก 2 จังหวะ':''} · ${r.ciMode==='over'?'นับทับอินโทร':'นับก่อนเพลง'} ${ci} · ${feelTh} · ${Math.round(sr/100)/10}k${report&&report.lufs!=null?' · '+report.lufs.toFixed(1)+' LUFS':''} · ${markerStatus()} (~${mb}MB) `;
-    for(const x of sayFiles){const a=document.createElement('a');a.className='btn dlsay';a.dataset.say=x.w;a.textContent='⬇ '+x.label;a.title='ไฟล์เสียงพูดคำนี้ (โมโน เต็มความยาวเพลง)';a.download=x.dl.name;a.href=URL.createObjectURL(x.dl);sEl.appendChild(a)}
+    {const nSay=Object.values(sayCount).reduce((a,b)=>a+b,0);if(nSay)sEl.textContent+=`· 📣 ${nSay} คำในช่องนอม `;
+     if(r.guide&&r.guide.on&&r.guide.stems.length)sEl.textContent+=`· ⚠️ ไกด์เบาฝั่งนอมเปิดอยู่ (${r.guide.stems.join('+')}) — หูนอมจะได้ยินแทร็กนี้แม้กด M `}
     if(dualFile){const a=document.createElement('a');a.className='btn';a.id='dlDual';a.textContent='⬇ ไฟล์พร้อมใช้ (สเตอริโอ)';a.download=dualFile.name;a.href=URL.createObjectURL(dualFile);sEl.appendChild(a)}
     updateChPill();
   }catch(e){toast('❌ '+(e.message||e));$('sRecipe').textContent='❌ ส่งไม่สำเร็จ'}
