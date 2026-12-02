@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#000">
+<title>SetSod — ย้ายข้อมูลจากเว็บเก่า</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b0e14;color:#e8ecf3;font:16px/1.55 system-ui,-apple-system,"Noto Sans Thai",sans-serif;display:flex;align-items:flex-start;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px 24px}
+.card{max-width:520px;width:100%;background:#151b27;border:1px solid #263048;border-radius:16px;padding:20px}
+h1{font-size:20px;margin:0 0 6px}.mut{opacity:.75;font-size:14px}.en{opacity:.55;font-size:12.5px}
+.st{margin:14px 0;padding:12px;border-radius:12px;background:#0f1420;border:1px solid #263048;white-space:pre-line}
+.ok{border-color:#2f8f5b;background:#10241a}.err{border-color:#a33;background:#2a1212}
+a.btn,button,label.btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:13px 14px;margin:10px 0 0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.pri{background:#f5b301;color:#111}.sec{background:#2e3a52;color:#fff}
+input[type=file]{display:none}
+</style></head>
+<body><main class="card">
+<h1>📦 ย้ายข้อมูล SetSod มาเว็บใหม่</h1>
+<div class="mut">เว็บใหม่ของ SetSod คือ <b>setsodth.github.io</b> · ข้อมูลในเครื่อง (เพลงที่นำเข้า ลิสต์ ค่าที่ตั้งไว้ โปรเจกต์หน้า Data) อยู่แยกตามเว็บ จึงต้องย้ายครั้งเดียว</div>
+<div class="en">SetSod moved to setsodth.github.io. On-device data is per-site, so it has to be moved once.</div>
+<div id="st" class="st">กำลังรอข้อมูลจากเว็บเก่า…</div>
+<label class="btn sec" for="f">📂 นำเข้าไฟล์ .setsod-move</label>
+<input id="f" type="file" accept=".setsod-move,application/octet-stream">
+<a id="go" class="btn pri" href="./">เปิด SetSod</a>
+<div class="en" style="margin-top:12px">ไม่มีไฟล์? เปิดเว็บเก่า paithoonbeer.github.io ในเบราว์เซอร์เดิม แล้วกด “ย้ายข้อมูล” หรือ “บันทึกไฟล์สำรอง” · หลังเข้าสู่ระบบในเว็บใหม่ กู้ข้อมูลจาก Cloud ได้ด้วย (ไม่รวมไฟล์เพลง)</div>
+</main>
+<script src="ss-move.js"></script>
+<script>
+(function(){
+const OLD=['https://paithoonbeer.github.io','https://setsod.web.app'];
+// local test only: any http://localhost|127.0.0.1 opener is accepted when THIS page runs on localhost
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const ok=o=>OLD.includes(o)||(LOCAL&&/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o));
+const st=document.getElementById('st');
+const show=(t,c)=>{st.textContent=t;st.className='st'+(c?' '+c:'')};
+const sum=r=>'ค่าที่ตั้งไว้ '+r.keys+' รายการ · ข้อมูลในเครื่อง '+r.records+' รายการ'+(r.skipped&&r.skipped.length?'\nข้ามไป: '+r.skipped.join(', '):'');
+let busy=false;
+async function run(blob,src){
+  if(busy)return null;busy=true;
+  try{const {man}=await SSMove.readManifest(blob);
+    show('กำลังย้าย… ('+man.records+' รายการ · '+SSMove.fmt(man.bytes)+')\nอย่าปิดหน้านี้');
+    const r=await SSMove.restore(blob,p=>show('กำลังย้าย… '+p.records+' / '+man.records+' รายการ\nอย่าปิดหน้านี้'));
+    show('✅ ย้ายข้อมูลเสร็จแล้ว\n'+sum(r)+'\nกด “เปิด SetSod” ได้เลย · ถ้าเคยเข้าสู่ระบบ ให้เข้าสู่ระบบอีกครั้ง','ok');
+    return r}
+  catch(e){show('❌ ย้ายไม่สำเร็จ: '+(e&&e.message||e)+'\nลองอีกครั้ง หรือใช้วิธีบันทึกไฟล์สำรอง','err');throw e}
+  finally{busy=false}}
+addEventListener('message',async e=>{
+  if(!ok(e.origin))return;const d=e.data;
+  if(!d||d.type!=='ss-mig-data'||!(d.blob instanceof Blob))return;
+  try{const r=await run(d.blob,'opener');if(r){e.source.postMessage({type:'ss-mig-done',res:r},e.origin);setTimeout(()=>{try{window.close()}catch(_){}},1200)}}
+  catch(err){try{e.source.postMessage({type:'ss-mig-fail',msg:String(err&&err.message||err)},e.origin)}catch(_){}}
+});
+if(window.opener){for(const o of (LOCAL?['*']:OLD)){try{window.opener.postMessage({type:'ss-mig-ready'},o)}catch(_){}}}
+else show('เลือกไฟล์ .setsod-move ที่บันทึกจากเว็บเก่า หรือเปิดหน้านี้จากปุ่ม “ย้ายข้อมูล” ในเว็บเก่า');
+document.getElementById('f').onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;try{await run(f,'file')}catch(_){}ev.target.value=''};
+})();
+</script>
+</body></html>
