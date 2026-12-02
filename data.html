@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.68">
+<meta name="bp-data" content="1.0.69">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -430,6 +430,12 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
 
 <script type="module">
 const _DV=(document.querySelector('meta[name="bp-data"]')?.content||'')+'';
+// 1.0.69 (MUS-23b): never keep running an old Data page after a release — the HTML can sit in the browser cache (Pages max-age),
+// and it pins every ?v= module. If dl/data.json (no-store) says newer, reload once with a fresh URL.
+fetch('dl/data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const v=j&&j.ver;if(!v||v===_DV)return;
+  const n=s=>String(s).split('.').map(x=>+x||0),a=n(v),b=n(_DV);let newer=false;for(let i=0;i<3;i++){if(a[i]!==b[i]){newer=a[i]>b[i];break}}
+  if(!newer)return;const k='ssd-reload-'+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+  const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});
 const [{createStudio},{DATAV,DATACHG,dataWhatsNew},{REF_PRESET},{openMetroSongsSheet}]=await Promise.all([
   import('./data-studio.js?v='+_DV),
   import('./data-ver.js?v='+_DV),
@@ -729,7 +735,7 @@ function recipeState(){return{mute:muteKeysFromUI(),nom:$('rNom').value,ci:+$('r
   rate:+$('rRate').value===2?2:1,accent:!!$('rAccent').checked,ciMode:$('rCiMode').value==='over'?'over':'pre',cues:true,endAuto:!!$('rEndAuto').checked,
   outFmt:$('rOutFmt')?.value==='mono'?'mono':'dual',countPace:(()=>{const p=+$('rCountPace')?.value;return (p===.5||p===0.5||p===2||p===4)?p:1})(),
   lead:LP.lead,genre:LP.genre,cutSolo:LP.cutSolo,push:LP.push,pushPrev:LP.pushPrev,keep:LP.keep,keepPrev:LP.keepPrev,house:LP.house,sr:+$('rSr').value||0,loud:!!$('rLoud').checked,lufs:(()=>{const v=+$('rLufs')?.value;return (v===-14||v===-10||v===-12)?v:-12})(),guide:{on:!!$('rGuide').checked,stems:guideKeysFromUI(),db:Math.max(-40,Math.min(-12,+$('rGuideDb').value||-28))}}}
-function syncNomOpt(){const r=recipeState();studio.state.recipe=r;studio.state.nomOpt={style:r.feel==='ref'?'ref':'normal',rate:r.rate,accent:r.accent,ciMode:r.ciMode,ci:r.ci,cues:r.cues,
+function syncNomOpt(){const r=recipeState();studio.state.recipe=r;studio.state.nomOpt={style:r.feel||'normal',flourish:!!r.flourish,rate:r.rate,accent:r.accent,ciMode:r.ciMode,ci:r.ci,cues:r.cues,
   countPace:r.countPace,endT:undefined};return r}
 function applyRecipeState(o){if(!o)return;LP.lead=o.lead||'';LP.genre=o.genre||'';LP.cutSolo=!!o.cutSolo;LP.push=!!o.push;LP.pushPrev=Array.isArray(o.pushPrev)?o.pushPrev:null;LP.keep=!!o.keep;LP.keepPrev=Array.isArray(o.keepPrev)?o.keepPrev:null;if('house' in o)LP.house=o.house!==false;studio.setPush(LP.push);paintLead();if(Array.isArray(o.mute))setMuteUI(o.mute);if(o.nom)$('rNom').value=o.nom;if(o.ci!=null)$('rCi').value=String(o.ci);if(o.feel)$('rFeel').value=o.feel;if('flourish' in o)$('rFlourish').checked=!!o.flourish;
   if(o.rate)$('rRate').value=String(o.rate===2?2:1);if('accent' in o)$('rAccent').checked=!!o.accent;if(o.ciMode)$('rCiMode').value=o.ciMode==='over'?'over':'pre';if('cues' in o)$('rCues').checked=!!o.cues;if('endAuto' in o)$('rEndAuto').checked=!!o.endAuto;
@@ -1058,10 +1064,13 @@ async function makeDataNow(){
     const padPace=(r.countPace===.5||r.countPace===0.5||r.countPace===2||r.countPace===4)?r.countPace:1;
     const pad=r.ciMode==='pre'?ci*4*(60/bpm)*padPace:0,total=pad+musicDur;
     // music bed first (needed for auto end-of-click)
-    const mono=await studio.renderMusicMono(music,sr,pad,total); // exactly what is heard (mute/solo/volume)
+    // 1.0.69 (MUS-23b): in ⏪ นับก่อน the studio already sits the music at the count gap (clip.start = pad) — only add what is missing,
+    // the old pad + clip.start put the song a 2nd count-in late (2×pad) against the clicks in the file / SetSod
+    const lead=Math.max(0,pad-studio.musicStart());
+    const mono=await studio.renderMusicMono(music,sr,lead,total); // exactly what is heard (mute/solo/volume)
     const endT=r.endAuto?studio.autoEndT(mono,t0,bpm,r.rate,pad):undefined;
     const guide=studio.makeExportClickBuf(musicDur,bpm,sr,{ci,style:feel,flourish,t0,rate:r.rate,accent:r.accent,ciMode:r.ciMode,
-      cues:r.cues,markers:studio.state.markers,endT});
+      cues:r.cues,markers:studio.state.markers,endT,countPace:r.countPace,ciGain:studio.ciRelGain()}); // 1.0.69: pace + นับเข้า level = the preview
     // 1.0.68 (MUS-23) 📣 เข้าฮุก / เข้าเวิร์ส / เข้าโซโล่ are IN the นอม channel like the spoken วัน ทู ทรี โฟร์ (not separate files) —
     // each lane's M and level apply, same balance against the clicks as the preview
     let sayCount={};try{sayCount=studio.mixSayInto(guide.buf,pad)||{}}catch(e){console.warn('say mix',e)}
@@ -1076,11 +1085,11 @@ async function makeDataNow(){
       const sideLab=nomSide==='R'?'L=เพลง R=นอม':'L=นอม R=เพลง';
       let dual;
       if(r.loud||r.guide.on){
-        const gbuf=r.guide.on?await studio.renderStemsMono(r.guide.stems,sr,pad,total):null;
+        const gbuf=r.guide.on?await studio.renderStemsMono(r.guide.stems,sr,lead,total):null;
         const res=studio.makeRefDualBlob(mono,guide.buf,nomSide,{loud:r.loud,house:!!r.house,houseGlue:!r.push,lufs:(r.lufs===-14||r.lufs===-10||r.lufs===-12)?r.lufs:-12,tpDb:-1,clickPeakDb:-0.5,guideBuf:gbuf,guideDb:r.guide.db});
         dual=res.blob;report=res.report;
       }else{if(r.house){try{const hy=studio.houseSound(Float32Array.from(mono.getChannelData(0)),mono.sampleRate,{glue:!r.push,clamp:!r.push}).y;mono.getChannelData(0).set(hy)}catch(e){console.warn('house',e)}}dual=studio.makeDualMonoBlob(mono,guide.buf,nomSide,{targetPeak:0.97,maxGain:1.6})}
-      if(wantDual)dualFile=new File([dual],`${title} (พร้อมใช้ ${sideLab}).wav`,{type:'audio/wav'});
+      if(wantDual)dualFile=new File([studio.wavInfoTag(new Uint8Array(await dual.arrayBuffer()),'พร้อมใช้ '+sideLab)],`${title} (พร้อมใช้ ${sideLab}).wav`,{type:'audio/wav'});
       const [chL,chR]=await studio.splitDualWav(dual);
       const musicCh=nomSide==='R'?chL:chR,nomCh=nomSide==='R'?chR:chL;
       out.push(new File([musicCh],`${title} (เพลง · โมโน).wav`,{type:'audio/wav'}));
@@ -1089,7 +1098,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.68',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.69',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
