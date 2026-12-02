@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.66">
+<meta name="bp-data" content="1.0.67">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -225,6 +225,23 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
 .recipe .drop.over{border-color:var(--acc);background:rgba(61,186,138,.08)}
 .recipe .cnt{display:inline-flex;gap:2px;align-items:center}
 .recipe .cnt select{max-width:78px}
+.recipe .cnt.say select{max-width:96px}
+#btnSay{white-space:nowrap}
+#btnSay.armed{background:#64d2ff;color:#04121a;border-color:#64d2ff}
+.saying .lanes-wrap{outline:2px solid rgba(100,210,255,.75);outline-offset:-2px}
+.saying .lanes-wrap,.saying .ruler-wrap{cursor:copy}
+.lane.saylane{background:rgba(100,210,255,.045)}
+.lane[data-say] .clip{pointer-events:none;background:transparent!important;border-style:dashed;opacity:.9}
+.thead.saylane .tn input{opacity:.95;font-weight:700}
+.sblock{position:absolute;top:0;bottom:0;background:rgba(100,210,255,.16);border-left:2px solid #64d2ff;z-index:3;cursor:grab;touch-action:none}
+.lane[data-say="verse"] .sblock{background:rgba(182,156,255,.16);border-left-color:#b69cff}
+.lane[data-say="solo"] .sblock{background:rgba(255,180,84,.16);border-left-color:#ffb454}
+.sblock.cdrag{z-index:6;will-change:transform}
+.sblock .sgrip{position:sticky;top:0;display:inline-block;margin:3px 0 0 3px;font-size:11px;font-weight:700;color:#04121a;background:#64d2ff;border-radius:4px;padding:3px 4px 3px 7px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.lane[data-say="verse"] .sblock .sgrip{background:#b69cff}.lane[data-say="solo"] .sblock .sgrip{background:#ffb454}
+.sblock .sdel{font-style:normal;margin-left:6px;padding:0 5px;border-radius:3px;background:rgba(0,0,0,.18);cursor:pointer}
+.sblock .sdel:hover{background:#ff453a;color:#fff}
+@media (pointer:coarse){.sblock .sgrip{padding:7px 6px 7px 10px;font-size:13px}.sblock .sdel{padding:2px 8px;margin-left:8px}}}
 .chip{display:inline-flex;cursor:pointer}.chip input{display:none}
 .chip i{font-style:normal;font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--mut)}
 .chip input:checked+i{background:#3a2222;border-color:#a04848;color:#ffb0b0;text-decoration:line-through}
@@ -349,6 +366,7 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
     <span class="status" id="sAi"></span>
     <button type="button" class="btn pri" id="btnRefPreset" title="ตั้งทุกอย่างเหมือนไฟล์ตัวอย่าง: บี๊บทุก 2 จังหวะ · นับเข้าตอนต้นเพลง · 48k · −11 LUFS">📄 แบบไฟล์ตัวอย่าง</button>
     <span class="cnt"><button type="button" class="btn" id="btnCount" aria-pressed="false" title="เปิดแล้วคลิกบนไทม์ไลน์ตรงไหน = นับตรงนั้น (ตามนอมของเพลง) · คลิกที่ช่องนับ = ลบ · ลาก = ย้าย">🗣 นับ 1-2-3-4</button><select id="rCountN" title="แบบการนับ"><option value="8" title="one · two · one two three four">8 ครั้ง</option><option value="4" title="one two three four">4 ครั้ง</option></select><select id="rCountPace" title="จังหวะนับเทียบกับจังหวะนอม — ทุกจังหวะ / เร็ว / ช้า / ช้ามาก"><option value="1" selected>ทุกจังหวะ (ตามนอม)</option><option value="0.5">เร็ว (2×)</option><option value="2">ช้า (½)</option><option value="4">ช้ามาก (¼)</option></select></span>
+    <span class="cnt say" id="sayBar"><button type="button" class="btn" id="btnSay" aria-pressed="false" title="📣 เสียงพูดบอกท่อน: แต่ละคำมีเลนของตัวเอง (เข้าฮุก · เข้าเวิร์ส · เข้าโซโล่) มี M และระดับเสียงแยก · เปิดแล้วแตะในเลนตรงไหนก็ได้ = วางคำนั้นตรงนั้น · ในไฟล์ ทำดาต้า แต่ละคำเป็นไฟล์แยก · แตะป้าย = ฟัง · ลาก = ย้าย · ✕ = ลบ">📣 คำพูด</button><select id="rSayWord" title="คำที่จะวาง (แตะในเลนคำไหน ก็วางคำของเลนนั้น)" aria-label="คำที่จะวาง"><option value="hook">เข้าฮุก</option><option value="verse">เข้าเวิร์ส</option><option value="solo">เข้าโซโล่</option></select><select id="rSaySnap" title="วางแล้วติดตรงไหน — จังหวะนอม / ต้นห้อง / อิสระ" aria-label="การติดจังหวะ"><option value="beat" selected>ติดจังหวะ</option><option value="bar">ติดต้นห้อง</option><option value="free">อิสระ</option></select><select id="rSayVoice" title="เสียงผู้พูด" aria-label="เสียงผู้พูด"><option value="m" selected>เสียงชาย</option><option value="f">เสียงหญิง</option></select><button type="button" class="btn" id="btnSayHear" title="ฟังคำที่เลือก" aria-label="ฟังคำที่เลือก">🔈</button></span>
     <label class="chk">นับเข้า <select id="rIntro"><option value="0">ไม่นับ</option><option value="over1" selected>ต้นเพลง 1 รอบ</option><option value="over2">ต้นเพลง 2 รอบ</option><option value="pre1">ก่อนเพลง 1 ห้อง</option><option value="pre2">ก่อนเพลง 2 ห้อง</option></select></label>
     <div class="rlead" id="rLead" title="Data 1.0.61 — ⭐ เสียงเด่นของเพลงนี้ (จำแยกต่อเพลง)">
       <span title="⭐ เสียงเด่น: เลนที่เลือกดังขึ้น +3 dB · กดซ้ำ = ยกเลิก">⭐</span>
@@ -465,6 +483,13 @@ const studio=createStudio({
   countN(){return +(document.getElementById('rCountN')?.value)||8},
   countPace(){const p=+document.getElementById('rCountPace')?.value;return (p===.5||p===0.5||p===2||p===4)?p:1},
   tapArmed(){return !!window.__tapArmed},
+  sayArmed(){return !!window.__sayArmed},
+  sayWord(){const w=document.getElementById('rSayWord')?.value;return (w==='verse'||w==='solo')?w:'hook'},
+  onSayMix(){window.__onSayMix?.()},
+  onSayLane(w){window.__onSayLane?.(w)},
+  sayVoice(){return document.getElementById('rSayVoice')?.value==='f'?'f':'m'},
+  saySnap(){const v=document.getElementById('rSaySnap')?.value;return (v==='bar'||v==='free')?v:'beat'},
+  onSayAdded(m){window.__onSayAdded?.(m)},
   onTapAt(r){window.__onTapAt?.(r)},
   onProject(st){document.getElementById('sOut').textContent=`${st.title} · BPM ${Math.round((st.bpm||0)*100)/100}${st.dirty?' · ยังไม่บันทึก':''} · Space เล่น/หยุด · T แตะจังหวะ 1`},
   gpuF16:()=>gpuF16,
@@ -553,8 +578,8 @@ async function startAi(){
     }
     $('sAi').textContent=`✅ ${hq?'💎 ':''}แยกเสร็จ ${fmtMmSs(d.outSec||secIn)} — โหลดเข้าสตูดิโอแล้ว`;
     studio.state.title=title;
-    const pend=(studio.state.markers||[]).filter(m=>m.kind==='count'&&m.src==='manual').map(m=>({...m}));
-    studio.setMarkers([]); // new song → its own markers (restored below if saved before)
+    const pend=(studio.state.markers||[]).filter(m=>(m.kind==='count'||m.kind==='say')&&m.src==='manual').map(m=>({...m}));
+    studio.setMarkers([]);studio.setSayMix(null); // new song → its own markers + 📣 lane levels (restored below if saved before)
     studio.loadStemChannels({
       title,src:d.src,
       channels:d.src.map((_,k)=>({L:d.out[k][0],R:d.out[k][1]})),
@@ -569,7 +594,7 @@ async function startAi(){
       const g=studio.relockBeat();
       setBpmField(g.bpm);
       studio.setNomAudible(true);syncMetroBtn();
-      if(pend.length&&!(studio.state.markers||[]).length){studio.setMarkers(pend);for(const m of pend)studio.moveCount(m.id,m.t);toast('จัดจุดนับ '+pend.length+' จุดให้ตรงจังหวะเพลงแล้ว')}
+      if(pend.length&&!(studio.state.markers||[]).length){studio.setMarkers(pend);for(const m of pend)if(m.kind==='count')studio.moveCount(m.id,m.t);toast('จัดจุดนับ/คำพูด '+pend.length+' จุดให้ตรงจังหวะเพลงแล้ว')}
       applyRecipeMutes();refreshGuides();updateChPill();
       if(!pend.length)beatToast(g);
       $('sRecipe').textContent=`พร้อม · ${title} · ${fmtMmSs(d.outSec||secIn)} · นอม ${fmtBpm(g.bpm)} BPM`;
@@ -625,7 +650,7 @@ const LIVE_BAND=['drums','bass','guitar']; // + ร้องนำ (sub-lane 'le
 const GENRES={pop:{lead:'vocals',cutSolo:true,dim:{guitar:50}},rock:{lead:'guitar',cutSolo:false},luktung:{lead:'vocals',cutSolo:false},
   molam:{lead:'other',cutSolo:false},samcha:{lead:'keys',cutSolo:false},pcl:{lead:'vocals',cutSolo:false},slow:{lead:'vocals',cutSolo:true}};
 const LEAD_VOL=141,PUSH_VOL=141; // +3 dB
-function musicLanes(){return studio.state.tracks.filter(t=>t.type==='audio'&&t.stem&&!['click','countin','mix'].includes(t.stem)&&t.clips.length)}
+function musicLanes(){return studio.state.tracks.filter(t=>t.type==='audio'&&t.stem&&!studio.isAuxStem(t.stem)&&t.clips.length)}
 function paintLead(){const b=$('rLead');if(!b)return;b.querySelectorAll('[data-lead]').forEach(x=>{const on=x.dataset.lead===LP.lead;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
   $('rGenre').value=LP.genre||'';for(const [id,on] of [['btnCutSolo',LP.cutSolo],['btnPush',LP.push],['btnKeep',LP.keep],['btnHouse',LP.house]]){const x=$(id);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')}}
 /** lane levels/mutes from ⭐/🎼/✂/📢 — only touches faders when one of them is set (else the user's faders stay) */
@@ -723,24 +748,27 @@ function saveSong(){const t=songKey();if(!t||t==='Untitled')return;try{
   const keys=Object.keys(r);if(keys.length>200){keys.sort((a,b)=>(r[a].at||0)-(r[b].at||0)).slice(0,keys.length-200).forEach(k=>delete r[k])}
   localStorage.setItem('ssd-recipe-by-title',JSON.stringify(r));
   const m=loadSongMap('ssd-markers-by-title');m[t]=studio.state.markers||[];localStorage.setItem('ssd-markers-by-title',JSON.stringify(m));
+  const sm=loadSongMap('ssd-saymix-by-title');sm[t]=studio.getSayMix();localStorage.setItem('ssd-saymix-by-title',JSON.stringify(sm));
 }catch(e){}}
 function restoreSong(){const t=songKey();if(!t)return false;let hit=false;
   const r=loadSongMap('ssd-recipe-by-title')[t];if(r){applyRecipeState(r);hit=true}
+  const sm=loadSongMap('ssd-saymix-by-title')[t];studio.setSayMix(sm&&typeof sm==='object'?sm:null);
   const m=loadSongMap('ssd-markers-by-title')[t];if(Array.isArray(m)&&m.length){studio.setMarkers(m);hit=true}
   syncNomOpt();return hit}
 window.restoreSong=restoreSong;
-function markerStatus(){const n=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;return n?`🗣 ${n} จุดนับ`:''}
+function markerStatus(){const M=studio.state.markers||[],n=M.filter(m=>m.kind==='count'||m.kind==='section').length,s=M.filter(m=>m.kind==='say').length;
+  return [n?`🗣 ${n} จุดนับ`:'',s?`📣 ${s} คำพูด`:''].filter(Boolean).join(' · ')}
 $('btnMaxCut').onclick=()=>{const on=studio.setMaxCut(!studio.getMaxCut());toast(on?'✂ ตัดแรงสุด: เลนที่ปิดทั้งหมดตัดเต็ม 24 dB (🧹 ยังเปิด/ปิดแยกได้)':'✂ กลับไปใช้ค่าตัดเดิมของแต่ละเลน')};
 function paintDefizz(){const b=$('btnDefizz');if(!b||!studio.getDefizz)return;const on=studio.getDefizz();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')}
 $('btnDefizz').onclick=()=>{const on=studio.setDefizz(!studio.getDefizz());paintDefizz();toast(on?'🎙 ตัดฟู่เปิด — ลด 8–12 kHz บนร้องนำและคอรัส ไม่แตะ 1–4 kHz':'🎙 ตัดฟู่ปิด — ใช้เสียงร้องตรงจากตัวแยก')};
 paintDefizz();
 $('btnDeepClean').onclick=()=>{const on=studio.setDeepClean(!studio.getDeepClean());toast(on?'🧹 สะอาด: กรอง noise/เศษ AI (ไม่บังคับ ✂max — รอแถบ % แล้วฟังเทียบ)':'🧹 ปิดโหมดสะอาด — กลับค่าตัดปกติ')};
-function muteStatus(){const m=studio.state.tracks.filter(t=>t.type==='audio'&&t.mute&&t.stem&&!['click','countin','mix'].includes(t.stem)).map(t=>t.name||t.stem);return m.length?'ปิด: '+m.join(', '):'เปิดทุกแทร็กเสียง'}
+function muteStatus(){const m=studio.state.tracks.filter(t=>t.type==='audio'&&t.mute&&t.stem&&!studio.isAuxStem(t.stem)).map(t=>t.name||t.stem);return m.length?'ปิด: '+m.join(', '):'เปิดทุกแทร็กเสียง'}
 /** 1.0.54: family keys follow the lanes (a family is on only when every sub-lane is muted) — same rule the chips used */
 function syncMutesFromTracks(){const T=studio.state.tracks.filter(t=>t.type==='audio'&&t.clips.length);recipeMutes=MUTE_FAMS.filter(k=>{const ls=T.filter(t=>t.stem===k||t.fineOf===k);return ls.length&&ls.every(t=>t.mute)})}
 
 function refreshGuides(){
-  const hasMusic=studio.state.tracks.some(t=>t.type==='audio'&&t.stem&&t.stem!=='click'&&t.stem!=='countin'&&t.stem!=='mix'&&t.clips.length);
+  const hasMusic=studio.state.tracks.some(t=>t.type==='audio'&&t.stem&&!studio.isAuxStem(t.stem)&&t.clips.length);
   if(!hasMusic)return;
   const bpm=+studio.state.bpm||+($('bpm')?.value)||120;
   // While playing: defer heavy rebuild (would freeze/stutter ScriptProcessor)
@@ -869,14 +897,16 @@ $('btnRefPreset').onclick=()=>{
 };
 /* 🗣 count tool: armed → click the timeline = count there (snaps to the nom click) · click a count = remove · drag = move */
 function setArmed(kind,on){
-  window.__countArmed=kind==='count'?on:false;window.__tapArmed=kind==='tap'?on:false;
+  window.__countArmed=kind==='count'?on:false;window.__tapArmed=kind==='tap'?on:false;window.__sayArmed=kind==='say'?on:false;
+  $('btnSay').classList.toggle('armed',!!window.__sayArmed);$('btnSay').setAttribute('aria-pressed',window.__sayArmed?'true':'false');
+  $('btnSay').textContent=window.__sayArmed?'📣 กำลังวาง':'📣 คำพูด';$('app').classList.toggle('saying',!!window.__sayArmed);
   $('btnCount').classList.toggle('armed',!!window.__countArmed);$('btnTap').classList.toggle('armed',!!window.__tapArmed);
   $('btnCount').setAttribute('aria-pressed',window.__countArmed?'true':'false');
   $('btnCount').textContent=window.__countArmed?'🗣 กำลังนับ (Esc)':'🗣 นับ 1-2-3-4';
-  $('countHint').hidden=!window.__countArmed&&!window.__tapArmed;$('countHint').textContent=window.__tapArmed?'👆 คลิกตรงจังหวะ 1 ของเพลง':'🗣 โหมดนับ — คลิกตรงไหนก็ได้บนไทม์ไลน์ · Esc ออก';
+  $('countHint').hidden=!window.__countArmed&&!window.__tapArmed&&!window.__sayArmed;$('countHint').textContent=window.__tapArmed?'👆 คลิกตรงจังหวะ 1 ของเพลง':window.__sayArmed?'📣 แตะในเลนคำพูด = วางคำของเลนนั้น (แตะที่อื่น = “'+sayLab()+'”) · Esc ออก':'🗣 โหมดนับ — คลิกตรงไหนก็ได้บนไทม์ไลน์ · Esc ออก';
   $('app').classList.toggle('counting',!!window.__countArmed);$('app').classList.toggle('tapping',!!window.__tapArmed);
 }
-function hasMusic(){return studio.state.tracks.some(t=>t.type==='audio'&&t.stem&&t.stem!=='click'&&t.stem!=='countin'&&t.stem!=='mix'&&t.clips.length)}
+function hasMusic(){return studio.state.tracks.some(t=>t.type==='audio'&&t.stem&&!studio.isAuxStem(t.stem)&&t.clips.length)}
 function gridState(){if(aiBusy)return 'split';if(!hasMusic())return 'nosong';return studio.state.beatInfo||studio.state.tracks.some(t=>t.stem==='click')?'ok':'nogrid'}
 $('btnCount').onclick=()=>{const on=!window.__countArmed;setArmed('count',on);if(!on)return;
   const g=gridState(),b=fmtBpm(studio.state.bpm||120);
@@ -884,11 +914,24 @@ $('btnCount').onclick=()=>{const on=!window.__countArmed;setArmed('count',on);if
     :g==='split'?`กำลังแยก AI — วางจุดนับได้เลย (ตอนนี้ใช้ ${b} BPM) จะจัดให้ตรงจังหวะเพลงหลังแยกเสร็จ`
     :g==='nosong'?`ยังไม่มีเพลง — วางจุดนับได้ตาม ${b} BPM · ลากเพลงมาวางเพื่อให้ตรงจังหวะ`
     :`ยังไม่มีจังหวะ — กด 🎯 หรือใส่ BPM (ตอนนี้นับตาม ${b} BPM)`)};
+/* 1.0.67 📣 spoken cues: choose the word → tap the timeline anywhere (snap: beat / bar / free) · tap the blue chip = hear · drag = move · ✕ = delete */
+function sayLab(){return studio.SAY_TEXT?.[$('rSayWord').value]||'เข้าฮุก'}
+try{const u=JSON.parse(localStorage.getItem('ssd-say-ui')||'{}');if(u.w&&studio.SAY_TEXT?.[u.w])$('rSayWord').value=u.w;if(u.snap==='bar'||u.snap==='free'||u.snap==='beat')$('rSaySnap').value=u.snap;if(u.v==='f'||u.v==='m')$('rSayVoice').value=u.v}catch(e){}
+function saveSayUi(){try{localStorage.setItem('ssd-say-ui',JSON.stringify({w:$('rSayWord').value,snap:$('rSaySnap').value,v:$('rSayVoice').value}))}catch(e){}}
+$('rSayWord').onchange=()=>{saveSayUi();studio.playSay($('rSayWord').value,$('rSayVoice').value);if(window.__sayArmed)setArmed('say',true)};
+$('rSayVoice').onchange=()=>{saveSayUi();studio.playSay($('rSayWord').value,$('rSayVoice').value)};
+$('rSaySnap').onchange=saveSayUi;
+$('btnSayHear').onclick=()=>studio.playSay($('rSayWord').value,$('rSayVoice').value);
+$('btnSay').onclick=()=>{const on=!window.__sayArmed;setArmed('say',on);if(!on)return;
+  toast(hasMusic()?`📣 แตะในเลน เข้าฮุก / เข้าเวิร์ส / เข้าโซโล่ ตรงที่อยากให้พูด · แตะป้าย = ฟัง · ลาก = ย้าย · ✕ = ลบ · M ปิดทั้งเลน`:'📣 ยังไม่มีเพลง — วางได้ แต่ลากเพลงมาวางก่อนจะเห็นตำแหน่งชัดกว่า')};
+window.__onSayLane=w=>{const el=$('rSayWord');if(el&&el.value!==w){el.value=w;saveSayUi()}};
+let _sayMixT=0;window.__onSayMix=()=>{clearTimeout(_sayMixT);_sayMixT=setTimeout(()=>{try{saveSong()}catch(e){}},300)};
+window.__onSayAdded=m=>{if(m)$('sRecipe').textContent=`📣 ${studio.SAY_TEXT[m.w]} @ ${fmtMmSs(m.t)} · ${markerStatus()}`};
 $('btnTap').onclick=()=>{const on=!window.__tapArmed;setArmed('tap',on);if(on)toast('คลิกบนไทม์ไลน์ตรงจังหวะ 1 ของเพลง (หรือกด T ระหว่างเล่น)')};
 window.__onTapAt=r=>{setArmed('tap',false);saveRecipe();toast('ตั้งจังหวะ 1 แล้ว · t0='+r.t0.toFixed(3)+'s');$('sRecipe').textContent=`นอม ${fmtBpm(studio.state.bpm)} BPM · จังหวะ 1 @ ${r.t0.toFixed(2)}s`};
 addEventListener('keydown',e=>{if(e.code!=='KeyT'||e.target.closest?.('input,select,textarea'))return;if(!studio.state.playing)return;e.preventDefault();const r=studio.tapNow();window.__onTapAt(r)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setArmed('',false)});
-window.__onMarkers=()=>{saveRecipe();refreshGuides();$('sRecipe').textContent=markerStatus()||'ไม่มีจุดนับ'};
+window.__onMarkers=()=>{saveRecipe();refreshGuides();$('sRecipe').textContent=markerStatus()||'ไม่มีจุดนับ / คำพูด'};
 window.__onStemMute=()=>{syncMutesFromTracks();$('sRecipe').textContent=muteStatus();saveRecipe()}; // 1.0.37/1.0.54: the studio already changed that one lane
 function syncMetroBtn(){const on=!!$('chkMetro').checked;$('btnMetro').classList.toggle('on',on);$('metroIco').textContent=on?'🔔':'🔕';$('btnMetro').title=on?'เสียงนอมตอนฟัง: เปิด (คลิกเพื่อปิด)':'เสียงนอมตอนฟัง: ปิดอยู่ (คลิกเพื่อเปิด)'}
 $('chkMetro').addEventListener('change',syncMetroBtn);syncMetroBtn();
@@ -974,7 +1017,7 @@ async function queueStemsPending130(title,files,meta){
 }
 async function sendStemsToSetsod(files,meta){
   const title=studio.state.title;const bc=new BroadcastChannel('bp-stems');let ok=false;
-  bc.onmessage=e=>{if(e.data?.t==='ack'){ok=true;toast('ส่งเข้า SetSod แล้ว');$('sRecipe').textContent='ส่งแล้ว · เปิดคลังใน SetSod'}}
+  bc.onmessage=e=>{if(e.data?.t==='ack'){ok=true;toast('ส่งเข้า SetSod แล้ว');{const rc=$('sRecipe');if(!rc.querySelector('a'))rc.textContent='ส่งแล้ว · เปิดคลังใน SetSod'}}}
   bc.postMessage({t:'stems',title,files,meta:meta||{}});
   setTimeout(async()=>{if(ok)return;
     try{await queueStemsPending130(title,files,meta||{});toast('เก็บไว้รอแล้ว — เปิด/กลับไปแท็บ SetSod เพลงจะขึ้นเอง');$('sRecipe').textContent='รอแท็บ SetSod · กลับไปคลังแล้วเพลงจะขึ้น'}
@@ -987,12 +1030,12 @@ async function makeDataNow(){
   // 1.0.33 (t315u): the studio's M/S/volume ARE the recipe — never re-apply the chips over them (that un-muted stems)
   // 1.0.34: also snapshot mute/solo/vol so refreshGuides → applyRecipeMutes cannot unmute a sub-stem (กระเดื่อง etc. have no chip)
   const keptMix=studio.state.tracks.map(t=>({id:t.id,mute:!!t.mute,solo:!!t.solo,vol:t.vol,stem:t.stem}));
-  {const muted=studio.state.tracks.filter(t=>t.type==='audio'&&t.stem&&!['click','countin','mix'].includes(t.stem)&&t.mute).map(t=>t.stem);setMuteUI(muted)}
+  {const muted=studio.state.tracks.filter(t=>t.type==='audio'&&t.stem&&!studio.isAuxStem(t.stem)&&t.mute).map(t=>t.stem);setMuteUI(muted)}
   {const ck=studio.state.tracks.find(t=>t.stem==='click');if(ck)ck.mute=!document.getElementById('chkMetro')?.checked}
   saveRecipe();refreshGuides();
-  for(const k of keptMix){const t=studio.state.tracks.find(x=>x.id===k.id);if(!t||t.stem==='click'||t.stem==='countin'||t.stem==='mix')continue;t.mute=k.mute;t.solo=k.solo;if(k.vol!=null)t.vol=k.vol}
+  for(const k of keptMix){const t=studio.state.tracks.find(x=>x.id===k.id);if(!t||studio.isAuxStem(t.stem))continue;t.mute=k.mute;t.solo=k.solo;if(k.vol!=null)t.vol=k.vol}
   studio.applyLiveMix?.();
-  const allMusic=studio.state.tracks.filter(t=>t.type==='audio'&&t.clips.length&&t.stem&&t.stem!=='click'&&t.stem!=='countin'&&t.stem!=='mix');
+  const allMusic=studio.state.tracks.filter(t=>t.type==='audio'&&t.clips.length&&t.stem&&!studio.isAuxStem(t.stem));
   const music=allMusic.filter(t=>t.clips.some(c=>studio.heardGain(t,c)>0));
   if(!music.length){toast('ยังไม่มีแทร็กเสียง — ลากเพลงแยก AI ก่อน หรือเปิดอย่างน้อย 1 แทร็ก');return}
   $('btnMakeData').disabled=true;$('sRecipe').textContent='⏳ เรนเดอร์ดาต้า…';
@@ -1037,11 +1080,16 @@ async function makeDataNow(){
       out.push(new File([musicCh],`${title} (เพลง · โมโน).wav`,{type:'audio/wav'}));
       out.push(new File([nomCh],`${title} (คลิก นอม · โมโน).wav`,{type:'audio/wav'}));
     }catch(e){console.warn('dual-mono',e)}
+    // 1.0.67 📣 each spoken word = its own mono stem (same length / start as เพลง + นอม). SetSod lists every file as its own lane
+    // with its own M / level / pan. Named by the word alone so the lane label is the word (the app labels a lane from the file name).
+    let sayFiles=[];
+    try{sayFiles=(studio.renderSayStems(total,pad,sr)||[]).map(x=>({...x,file:new File([x.blob],`${x.label}.wav`,{type:'audio/wav'}),dl:new File([x.blob],`${title} (${x.label}).wav`,{type:'audio/wav'})}))}catch(e){console.warn('say stems',e)}
+    for(const x of sayFiles)out.push(x.file);
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.66',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
-      ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,endT:endT!=null?Math.round(endT*1000)/1000:null};
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.67',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+      ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:Object.fromEntries(sayFiles.map(x=>[x.w,x.count])),sayStems:sayFiles.length,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
     const feelTh={normal:'ปกติ',ref:'บี๊บ',rock:'ร็อค',samcha:'สามช่า',slow:'ช้า'}[feel]||feel;
@@ -1049,6 +1097,7 @@ async function makeDataNow(){
     const sEl=$('sRecipe');
     const fmtLab=wantDual?'สเตอริโอ dual-mono':'โมโน ×2';
     sEl.textContent=`ส่ง ${out.length} ไฟล์ (${fmtLab}) · นอม${nomSide==='R'?'ขวา':'ซ้าย'}${r.rate===2?' ทุก 2 จังหวะ':''} · ${r.ciMode==='over'?'นับทับอินโทร':'นับก่อนเพลง'} ${ci} · ${feelTh} · ${Math.round(sr/100)/10}k${report&&report.lufs!=null?' · '+report.lufs.toFixed(1)+' LUFS':''} · ${markerStatus()} (~${mb}MB) `;
+    for(const x of sayFiles){const a=document.createElement('a');a.className='btn dlsay';a.dataset.say=x.w;a.textContent='⬇ '+x.label;a.title='ไฟล์เสียงพูดคำนี้ (โมโน เต็มความยาวเพลง)';a.download=x.dl.name;a.href=URL.createObjectURL(x.dl);sEl.appendChild(a)}
     if(dualFile){const a=document.createElement('a');a.className='btn';a.id='dlDual';a.textContent='⬇ ไฟล์พร้อมใช้ (สเตอริโอ)';a.download=dualFile.name;a.href=URL.createObjectURL(dualFile);sEl.appendChild(a)}
     updateChPill();
   }catch(e){toast('❌ '+(e.message||e));$('sRecipe').textContent='❌ ส่งไม่สำเร็จ'}
