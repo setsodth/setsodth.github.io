@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.69">
+<meta name="bp-data" content="1.0.70">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -27,7 +27,7 @@ button,input{font:inherit;color:inherit}
 .tb.on{background:#3a2a2a;color:#f88}
 .tb.play{color:var(--acc);font-size:10px}
 .tb.play.on{background:#1a3a2a;color:#6fdfb0;border-color:#2a5a40}
-.shell{display:grid;grid-template-rows:auto auto 1fr auto auto;flex:1 1 auto;min-height:0;width:100%;max-width:100vw;overflow:hidden}
+.shell{display:grid;grid-template-rows:auto auto auto 1fr auto auto;flex:1 1 auto;min-height:0;width:100%;max-width:100vw;overflow:hidden}
 body{display:flex;flex-direction:column;height:100vh}
 .top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:6px 10px;background:linear-gradient(180deg,#171c22,#10141a);border-bottom:1px solid var(--line);min-width:0;max-width:100%}
 .top .btn,.top label,.top select,.top .status{flex:0 0 auto}
@@ -262,6 +262,45 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
 .eqpop .eqh{display:flex;justify-content:space-between;align-items:center;gap:6px}.eqpop .eqsub{opacity:.75;font-size:11.5px;margin:2px 0 6px}
 .eqpop .eqr{display:grid;grid-template-columns:70px 1fr 52px;align-items:center;gap:6px;margin:4px 0}.eqpop .eqr output{text-align:right;font-variant-numeric:tabular-nums}
 .eqpop input[type=range]{width:100%}.eqpop .eqf{text-align:right;margin-top:4px}.thead .tb.eqb.on{background:#2f6b4a}
+/* Data 1.0.70 — 🎚 มุมมองสเต็ม (stem view) */
+.sv{flex:0 0 auto;border-bottom:1px solid var(--line);background:#0f141a;max-height:46vh;overflow:auto;min-width:0}
+.sv.empty{max-height:0;border:0;overflow:hidden} /* stays a grid row (the .shell rows are fixed) */
+.sv-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;position:sticky;top:0;background:#0f141a;z-index:2}
+.sv-fold{background:none;border:0;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;padding:4px 2px;display:inline-flex;gap:6px;align-items:center}
+.sv-fold small{color:var(--mut);font-weight:400}
+.sv-fold .chev{color:var(--acc);width:10px}
+.sv-chips{display:inline-flex;gap:4px;flex-wrap:wrap}
+.sv-chip{min-height:28px;padding:2px 10px;border-radius:14px;border:1px solid var(--line);background:#161c23;color:var(--tx);font:inherit;font-size:12px;cursor:pointer}
+.sv-chip.on{background:#173328;border-color:var(--acc);color:#bff0da}
+.sv-tog{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--mut);cursor:pointer}
+.sv-tog input{accent-color:var(--acc)}
+.sv-sp{flex:1 1 0}
+.sv .btn.sm{min-height:28px;padding:2px 10px;font-size:12px}
+.sv .btn.pri{background:var(--acc2);border-color:var(--acc)}
+.sv-list{display:flex;flex-direction:column;gap:6px;padding:4px 10px 10px}
+.sv-row{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;background:#131a21;padding:6px 8px;border-left:4px solid var(--c)}
+.sv-row.sub{margin-left:22px;background:#11171d;padding:4px 8px}
+.sv-row.muted .sv-wave{opacity:.35}
+.sv-row.quiet .sv-nm b{color:var(--mut)}
+.sv-h{display:flex;gap:8px;align-items:center;min-width:0;flex-wrap:wrap}
+.sv-ico{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;background:color-mix(in srgb,var(--c) 22%,#0b0d10);flex:0 0 34px}
+.sv-sub-ind{color:var(--mut);width:14px}
+.sv-nm{min-width:0;flex:1 1 90px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sv-nm b{color:var(--tx);font-size:13px}
+.sv-q{font-style:normal;font-size:10px;color:#e0b060;border:1px solid #5a4a30;border-radius:6px;padding:0 4px}
+.sv-subtg{background:none;border:0;color:#e0a96a;font:inherit;font-size:11px;cursor:pointer;padding:2px 0}
+.sv-btns{display:inline-flex;gap:4px;align-items:center}
+.sv-btns .tb{min-height:28px;min-width:30px;font-size:12px;font-weight:600}
+.sv-btns .tb.sv-s.on{background:#2a3a22;color:#bfe39a}
+.sv-wave{position:relative;height:44px;border-radius:7px;background:#0c1116;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.sv-row.sub .sv-wave{height:32px}
+.sv-wave canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sv-ph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;opacity:.85;pointer-events:none}
+@media (max-width:760px){
+  .sv{max-height:34vh} /* phones: folded by default — the timeline below keeps its space (the page does not scroll here) */
+  .sv-row{grid-template-columns:1fr}
+  .sv-row.sub{margin-left:12px}
+}
 </style>
 </head>
 <body>
@@ -389,6 +428,8 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
     <span class="status" id="sRecipe">ลากเพลงมาวางเพื่อเริ่ม</span>
   </div>
 
+  <section class="sv empty" id="stemView" aria-label="มุมมองสเต็ม"></section>
+
   <div class="main">
     <div class="corner"><span class="count-hint" id="countHint" hidden></span></div>
     <div class="ruler-wrap"><canvas id="ruler" height="28"></canvas></div>
@@ -436,11 +477,12 @@ fetch('dl/data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():nul
   const n=s=>String(s).split('.').map(x=>+x||0),a=n(v),b=n(_DV);let newer=false;for(let i=0;i<3;i++){if(a[i]!==b[i]){newer=a[i]>b[i];break}}
   if(!newer)return;const k='ssd-reload-'+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});
-const [{createStudio},{DATAV,DATACHG,dataWhatsNew},{REF_PRESET},{openMetroSongsSheet}]=await Promise.all([
+const [{createStudio},{DATAV,DATACHG,dataWhatsNew},{REF_PRESET},{openMetroSongsSheet},{initStemView}]=await Promise.all([
   import('./data-studio.js?v='+_DV),
   import('./data-ver.js?v='+_DV),
   import('./data-nom.js?v='+_DV),
-  import('./metro.js?v='+_DV)
+  import('./metro.js?v='+_DV),
+  import('./data-stemview.js?v='+_DV)
 ]);
 
 const desk=matchMedia('(pointer:fine)').matches&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)&&innerWidth>=900;
@@ -472,6 +514,7 @@ const studio=createStudio({
     const t=(typeof studio.playheadT==='function')?studio.playheadT():(st.playing?st.ac.currentTime-(st.playT0||0)+st.offset:st.offset);
     document.getElementById('clock').textContent=studio.fmt(t);
     document.getElementById('btnPlay').textContent=st.playing?'❚❚':'▶';
+    window.__sv?.tick();
     document.getElementById('btnRec')?.classList.toggle('on',!!st.recording);
     document.getElementById('pianoRoll').classList.toggle('on',!!(st.tracks[st.sel.track]?.type==='midi'));
   },
@@ -484,6 +527,7 @@ const studio=createStudio({
     if(/^[🎹📢🏠⭐]/.test(el.textContent||''))return;
     el.textContent=p>=1?'🎚 ตัดเสียงที่ปิดออกแบบสะอาดแล้ว (ฟัง = ไฟล์)':`🎚 กำลังตัดเสียงที่ปิดให้สะอาด… ${Math.round(p*100)}%`},
   onStemMute(stem,mute){window.__onStemMute?.(stem,mute)},
+  onTracks(){window.__sv?.refresh()}, // Data 1.0.70: 🎚 มุมมองสเต็ม
   onNomMute(mute){const c=document.getElementById('chkMetro');if(c){c.checked=!mute;c.dispatchEvent(new Event('change',{bubbles:true}))}},
   countArmed(){return !!window.__countArmed},
   countN(){return +(document.getElementById('rCountN')?.value)||8},
@@ -505,6 +549,7 @@ const studio=createStudio({
 await studio.boot();
 window.__ssd=studio;
 window.__DATAV=DATAV;
+window.__sv=initStemView(studio,{toast,root:document.getElementById('stemView')}); // Data 1.0.70
 
 /* AI split → load as tracks */
 const $=id=>document.getElementById(id);
@@ -1098,7 +1143,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.69',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.70',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
