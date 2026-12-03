@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.70">
+<meta name="bp-data" content="1.0.72">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -262,11 +262,11 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
 .eqpop .eqh{display:flex;justify-content:space-between;align-items:center;gap:6px}.eqpop .eqsub{opacity:.75;font-size:11.5px;margin:2px 0 6px}
 .eqpop .eqr{display:grid;grid-template-columns:70px 1fr 52px;align-items:center;gap:6px;margin:4px 0}.eqpop .eqr output{text-align:right;font-variant-numeric:tabular-nums}
 .eqpop input[type=range]{width:100%}.eqpop .eqf{text-align:right;margin-top:4px}.thead .tb.eqb.on{background:#2f6b4a}
-/* Data 1.0.70 — 🎚 มุมมองสเต็ม (stem view) */
-.sv{flex:0 0 auto;border-bottom:1px solid var(--line);background:#0f141a;max-height:46vh;overflow:auto;min-width:0}
+/* Data 1.0.70 — 🎚 มุมมองสเต็ม (stem view) · 1.0.72: ONE section — this bar is the stem toolbar, the cards are the lane heads below */
+.sv{flex:0 0 auto;border-bottom:1px solid var(--line);background:#0f141a;min-width:0}
 .sv.empty{max-height:0;border:0;overflow:hidden} /* stays a grid row (the .shell rows are fixed) */
-.sv-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;position:sticky;top:0;background:#0f141a;z-index:2}
-.sv-fold{background:none;border:0;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;padding:4px 2px;display:inline-flex;gap:6px;align-items:center}
+.sv-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:5px 10px;background:#0f141a}
+.sv-fold{background:none;border:0;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;padding:4px 2px;display:inline-flex;gap:6px;align-items:center;min-height:32px}
 .sv-fold small{color:var(--mut);font-weight:400}
 .sv-fold .chev{color:var(--acc);width:10px}
 .sv-chips{display:inline-flex;gap:4px;flex-wrap:wrap}
@@ -277,29 +277,63 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
 .sv-sp{flex:1 1 0}
 .sv .btn.sm{min-height:28px;padding:2px 10px;font-size:12px}
 .sv .btn.pri{background:var(--acc2);border-color:var(--acc)}
-.sv-list{display:flex;flex-direction:column;gap:6px;padding:4px 10px 10px}
-.sv-row{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;background:#131a21;padding:6px 8px;border-left:4px solid var(--c)}
-.sv-row.sub{margin-left:22px;background:#11171d;padding:4px 8px}
-.sv-row.muted .sv-wave{opacity:.35}
-.sv-row.quiet .sv-nm b{color:var(--mut)}
-.sv-h{display:flex;gap:8px;align-items:center;min-width:0;flex-wrap:wrap}
-.sv-ico{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;background:color-mix(in srgb,var(--c) 22%,#0b0d10);flex:0 0 34px}
-.sv-sub-ind{color:var(--mut);width:14px}
-.sv-nm{min-width:0;flex:1 1 90px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.sv-nm b{color:var(--tx);font-size:13px}
-.sv-q{font-style:normal;font-size:10px;color:#e0b060;border:1px solid #5a4a30;border-radius:6px;padding:0 4px}
-.sv-subtg{background:none;border:0;color:#e0a96a;font:inherit;font-size:11px;cursor:pointer;padding:2px 0}
+.sv-ico{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:color-mix(in srgb,var(--c,#3dba8a) 22%,#0b0d10);flex:0 0 28px}
+.sv-ico.sm{width:22px;height:22px;flex-basis:22px;font-size:12px;background:#1a2129}
+.sv-sub-ind{color:var(--mut);width:12px;flex:0 0 12px}
+.sv-q{font-style:normal;font-size:10px;color:#e0b060;border:1px solid #5a4a30;border-radius:6px;padding:0 4px;white-space:nowrap}
+.sv-subtg{background:none;border:0;color:#e0a96a;font:inherit;font-size:11px;cursor:pointer;padding:2px 0;white-space:nowrap;min-height:24px}
 .sv-btns{display:inline-flex;gap:4px;align-items:center}
-.sv-btns .tb{min-height:28px;min-width:30px;font-size:12px;font-weight:600}
-.sv-btns .tb.sv-s.on{background:#2a3a22;color:#bfe39a}
-.sv-wave{position:relative;height:44px;border-radius:7px;background:#0c1116;overflow:hidden;cursor:pointer;touch-action:manipulation}
-.sv-row.sub .sv-wave{height:32px}
-.sv-wave canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sv-ph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;opacity:.85;pointer-events:none}
+.sv-gh .sv-btns{flex-basis:100%}
+.sv-btns .tb{min-height:26px;min-width:28px;font-size:12px;font-weight:600}
+.tb.on[data-s],.sv-btns .tb.sv-s.on{background:#2a3a22;color:#bfe39a}
+.thead .btn.sm.sv-dl,.sv-gh .btn.sm.sv-dl{min-height:24px;padding:1px 6px;font-size:11px;white-space:nowrap}
+/* stem cards = lane heads (one time axis: the clip waveform on the right IS the card's waveform) */
+.thead.sv-card{border-left:4px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,#101419),#101419 75%)}
+.thead.sv-card .tn>i{display:none} /* the card colour + icon replace the dot */
+.thead.sv-card .tn input{font-weight:700;font-size:13px}
+.thead.sv-card.sv-sub{padding-left:10px}
+.thead.sv-card.muted .tn input{opacity:.6;text-decoration:line-through}
+.lane.sv-card.muted .clip{opacity:.4}
+.sv-gh,.sv-gl{height:58px;box-sizing:border-box;border-bottom:1px solid #1a222b}
+body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little more room than the old 160 px */
+.sv-gh{display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:3px 6px;padding:3px 8px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 18%,#101419);min-width:0}
+.sv-gh .sv-gn{font-size:13px;color:var(--tx);white-space:nowrap}
+.sv-gh.muted .sv-gn{opacity:.6;text-decoration:line-through}
+.sv-gl{position:relative;background:color-mix(in srgb,var(--c) 9%,#0d1116);border-top:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.sv-gl span{position:sticky;left:8px;display:inline-block;margin-top:20px;font-size:11px;color:color-mix(in srgb,var(--c) 60%,#cfd6dd);white-space:nowrap;pointer-events:none}
+/* closed ส่วนย่อย = compact sub-lanes: name + M + S (EQ · ⬇ WAV · ✕ · ✂ come back with ▾) */
+.thead.svc,.lane.svc{height:52px}
+.thead.svc{flex-direction:row;align-items:center;gap:6px;padding-top:2px;padding-bottom:2px}
+.thead.svc .tn{width:auto;flex:1 1 auto;min-width:0}
+.thead.svc .tn b,.thead.svc .tb.del,.thead.svc .eqb,.thead.svc .sv-dl,.thead.svc .tb.fine,.thead.svc .sv-q{display:none}
+.thead.svc .tops{flex-wrap:nowrap}
+.lane.svc .clip{top:4px;height:43px}
+.lane .clip .cw{width:100%!important;height:100%!important}
+/* นับเข้า + 📣 cue lanes: shorter rows in the same section (blocks and chips are full-height, placement unchanged) */
+.thead.sv-aux,.lane.sv-aux{height:72px}
+.lane.sv-aux .clip{top:6px;height:60px}
 @media (max-width:760px){
-  .sv{max-height:34vh} /* phones: folded by default — the timeline below keeps its space (the page does not scroll here) */
-  .sv-row{grid-template-columns:1fr}
-  .sv-row.sub{margin-left:12px}
+  /* phones (1.0.72): the page scrolls and the ONE stem/timeline section keeps a real height (it was squeezed under the
+     tall recipe bar); the transport bar stays on top · the stem toolbar is one sideways-scrolling row */
+  html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+  body{min-height:100vh}
+  .shell{height:auto;overflow:visible}
+  .top{position:sticky;top:0;z-index:15}
+  body.sv-on .main{height:max(380px,70vh);min-height:0}
+  .sv-top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .sv-top>*{flex:0 0 auto}
+  .sv-chips{flex-wrap:nowrap}
+  .sv-sp{display:none}
+  .sv-fold small{display:none}
+  .main,body.sv-on .main{grid-template-columns:132px 1fr}
+  .thead.sv-card{padding:4px 5px}
+  .thead.sv-card .tn{gap:4px}
+  .thead.sv-card .tn b{display:none}
+  .thead .tops .tb{min-width:28px}
+  .sv-gh,.sv-gl{height:62px}
+  .sv-gh{gap:2px 4px;padding:3px 5px}
+  .sv-gl span{margin-top:22px}
+  .thead.svc .tn input{font-size:12px}
 }
 </style>
 </head>
@@ -528,6 +562,8 @@ const studio=createStudio({
     el.textContent=p>=1?'🎚 ตัดเสียงที่ปิดออกแบบสะอาดแล้ว (ฟัง = ไฟล์)':`🎚 กำลังตัดเสียงที่ปิดให้สะอาด… ${Math.round(p*100)}%`},
   onStemMute(stem,mute){window.__onStemMute?.(stem,mute)},
   onTracks(){window.__sv?.refresh()}, // Data 1.0.70: 🎚 มุมมองสเต็ม
+  laneOrder(tracks){return window.__sv?.laneOrder(tracks)}, // Data 1.0.72: stem cards = the lane heads (one section)
+  laneDeco(tr,i){return window.__sv?.laneDeco(tr,i)},
   onNomMute(mute){const c=document.getElementById('chkMetro');if(c){c.checked=!mute;c.dispatchEvent(new Event('change',{bubbles:true}))}},
   countArmed(){return !!window.__countArmed},
   countN(){return +(document.getElementById('rCountN')?.value)||8},
@@ -550,6 +586,7 @@ await studio.boot();
 window.__ssd=studio;
 window.__DATAV=DATAV;
 window.__sv=initStemView(studio,{toast,root:document.getElementById('stemView')}); // Data 1.0.70
+try{studio.renderTracks();studio.renderArrange()}catch(e){console.warn('stem lanes',e)} // 1.0.72: restored project → card order/look
 
 /* AI split → load as tracks */
 const $=id=>document.getElementById(id);
@@ -1143,7 +1180,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.70',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.72',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
