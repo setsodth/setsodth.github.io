@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.72">
+<meta name="bp-data" content="1.0.73">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -434,7 +434,7 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
 
   <div class="recipe" id="recipe">
     <div class="drop" id="dropAi" title="ลากไฟล์เพลงมาวาง หรือคลิกเพื่อเลือก — แยก AI อัตโนมัติ">🎵 <b>ลากเพลงมาวาง</b> / คลิกเลือก<input id="fAi" type="file" accept="audio/*" hidden></div>
-    <button type="button" class="btn tog" id="btnHq" aria-pressed="false" hidden title="💎 คุณภาพสูง (BS-RoFormer) — แยกเสียงชัดกว่า เสียงรั่วน้อยกว่า · โหลดโมเดลครั้งแรก ~336 MB · ช้ากว่าปกติ · พีซีเท่านั้น">💎 HQ</button>
+    <button type="button" class="btn tog" id="btnHq" aria-pressed="false" hidden title="💎 คุณภาพสูง (BS-RoFormer) — แยกเสียงชัดกว่า เสียงรั่วน้อยกว่า · โหลดโมเดลครั้งแรก ~336–676 MB · ช้ากว่าปกติ · พีซีเท่านั้น">💎 HQ</button>
     <button class="btn" id="goAi" hidden>↻ ลองแยกใหม่</button>
     <span class="status" id="sAi"></span>
     <button type="button" class="btn pri" id="btnRefPreset" title="ตั้งทุกอย่างเหมือนไฟล์ตัวอย่าง: บี๊บทุก 2 จังหวะ · นับเข้าตอนต้นเพลง · 48k · −11 LUFS">📄 แบบไฟล์ตัวอย่าง</button>
@@ -635,12 +635,16 @@ async function startAi(){
     if(!(secIn>1))throw new Error('ไฟล์สั้นเกินไปหรือถอดรหัสไม่ครบ');
     $('sAi').textContent=`⏳ ไฟล์ ${fmtMmSs(secIn)} · เริ่มแยก…`;
     const hq=useHq();const hqT0=performance.now(); // Data 1.0.41: 💎 HQ = BS-RoFormer-SW (same protocol / stem names)
-    const w=new Worker(hq?'stems-ai-hq-worker.js':'stems-ai-worker.js');window.__aiRun={hq,t0:hqT0};
+    let w=new Worker(hq?'stems-ai-hq-worker.js':'stems-ai-worker.js');window.__aiRun={hq,t0:hqT0};
     const d=await new Promise((ok,no)=>{
       const stems=[];let src=null;let nExp=0;
       w.onmessage=({data:m})=>{
-        if(m.t==='dl')$('sAi').textContent=`⏳ ${hq?'💎 ':''}โหลดโมเดล ${(m.p*100|0)}%${hq?` · ${(m.p*336|0)}/336 MB`:''}`;
-        else if(m.t==='ready'){$('sAi').textContent=`⏳ ${hq?'💎 ':''}กำลังแยก ${fmtMmSs(secIn)}…`;if(hq){try{if(!window.__aiRun.nocache)localStorage.setItem('ssd-hq-dl','1')}catch(e){}window.__aiRun.ep=m.ep;window.__aiRun.readyMs=performance.now()-hqT0}}
+        if(m.t==='dl'){const mb=m.mb||336;$('sAi').textContent=`⏳ ${hq?'💎 ':''}โหลดโมเดล ${(m.p*100|0)}%${hq?` · ${(m.p*mb|0)}/${mb} MB`:''}`}
+        else if(m.t==='ready'){$('sAi').textContent=`⏳ ${hq?'💎 ':''}กำลังแยก ${fmtMmSs(secIn)}…`;if(hq){try{if(!window.__aiRun.nocache)localStorage.setItem('ssd-hq-dl',m.model==='sw13'?'2':'1')}catch(e){}window.__aiRun.ep=m.ep;window.__aiRun.model=m.model;window.__aiRun.readyMs=performance.now()-hqT0}}
+        else if(m.t==='fallback'){window.__aiRun.fallback=m.why;toast('💎 เครื่องนี้ใช้โมเดลใหญ่ไม่ได้ — สลับไปใช้ 💎 แบบ 4 วินาทีให้อัตโนมัติ');
+          if(m.restart){const h=w.onmessage,he=w.onerror;w.terminate();w=new Worker('stems-ai-hq-worker.js');w.onmessage=h;w.onerror=he; // fresh worker = clean memory
+            const L2=Float32Array.from(buf.getChannelData(0)),R2=buf.numberOfChannels>1?Float32Array.from(buf.getChannelData(1)):L2.slice();
+            w.postMessage({opt:{...opt,noBig:1},L:L2,R:R2,sr},[L2.buffer,R2.buffer])}}
         else if(m.t==='nocache')window.__aiRun.nocache=1;
         else if(m.t==='prog'&&hq&&m.ms){const left=m.ms/1000*(1-m.p)/Math.max(m.p,1e-3);$('sAi').textContent=`⏳ 💎 แยก ${(m.p*100|0)}% · เหลือ ~${fmtMmSs(Math.round(left))}`}
         else if(m.t==='sepStart'){src=m.src;nExp=m.n;$('sAi').textContent=`⏳ แยก ${fmtMmSs(m.sec)}…`}
@@ -698,9 +702,10 @@ if(!desk)$('btnHq').style.display='none';else{$('btnHq').hidden=false;let v=null
 $('btnHq').onclick=async()=>{
   if(aiBusy)return toast('รอให้แยกเพลงนี้เสร็จก่อน');
   if(useHq()){setHq(false);toast('ใช้โหมดปกติ (เร็ว)');if(aiFile){$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่โหมดปกติ'}return}
-  let cached=false;try{cached=localStorage.getItem('ssd-hq-dl')==='1'}catch(e){}
-  const gpu=gpuF16; // same rule as the normal split: WebGPU only on a real GPU with fp16 shaders, else CPU (WASM)
-  if(!cached&&!confirm('💎 โหมดคุณภาพสูง (BS-RoFormer)\n\n• โหลดโมเดลครั้งแรก ~336 MB (ครั้งเดียว เก็บไว้ในเครื่อง)\n• แยกเพลง 4 นาที: '+(gpu?'ประมาณ 2–10 นาที (ใช้การ์ดจอ · ขึ้นกับรุ่น)':'⚠️ เครื่องนี้ไม่มีการ์ดจอที่รองรับ (WebGPU) — ใช้ CPU อาจนาน 1 ชม.+ ต่อเพลง')+'\n• ระหว่างแยกจะบอกเวลาที่เหลือ\n• เสียงชัดกว่า เสียงรั่วน้อยกว่าโหมดปกติ\n\nเปิดใช้?'))return;
+  const gpu=gpuF16;
+  // Data 1.0.71: on WebGPU the 💎 split uses the 13.35 s graph (~676 MB, closest to the reference); CPU keeps the 336 MB 4 s graph
+  let cached=false;try{const v=localStorage.getItem('ssd-hq-dl');cached=v==='2'||(v==='1'&&!gpu)}catch(e){} // same rule as the normal split: WebGPU only on a real GPU with fp16 shaders, else CPU (WASM)
+  if(!cached&&!confirm('💎 โหมดคุณภาพสูง (BS-RoFormer)\n\n• โหลดโมเดลครั้งแรก ~'+(gpu?'676':'336')+' MB (ครั้งเดียว เก็บไว้ในเครื่อง)\n• แยกเพลง 4 นาที: '+(gpu?'ประมาณ 2–10 นาที (ใช้การ์ดจอ · ขึ้นกับรุ่น)':'⚠️ เครื่องนี้ไม่มีการ์ดจอที่รองรับ (WebGPU) — ใช้ CPU อาจนาน 1 ชม.+ ต่อเพลง')+'\n• ระหว่างแยกจะบอกเวลาที่เหลือ\n• เสียงชัดกว่า เสียงรั่วน้อยกว่าโหมดปกติ\n\nเปิดใช้?'))return;
   if(cached&&!gpu)toast('⚠️ ไม่มี WebGPU — โหมด 💎 ใช้ CPU จะช้ามาก');
   setHq(true);toast('💎 เปิดโหมดคุณภาพสูง — เพลงถัดไปจะใช้โหมดนี้');
   if(aiFile){$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่ด้วย 💎'}
@@ -1180,7 +1185,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.72',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.73',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
