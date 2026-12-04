@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.78">
+<meta name="bp-data" content="1.0.79">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -353,6 +353,16 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
 /* Data 1.0.77 ▭ sections (PC): toolbar group + selected-bars overlay on the lanes */
 .secbar{display:inline-flex;align-items:center;gap:2px;padding:0 2px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .secbar[hidden]{display:none}
+/* Data 1.0.79 ➕ several songs in one project (PC) */
+.songbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.songbar[hidden]{display:none}
+.songbar .song{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:#11151c}
+.songbar .song b{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songbar .song input{width:70px;background:#0c0f14;color:inherit;border:1px solid var(--line);border-radius:6px;padding:2px 4px}
+.songbar .song .st{color:var(--mut,#9aa)}
+.songbar .gap{display:inline-flex;align-items:center;gap:4px;color:var(--mut,#9aa)}
+.songq{font-size:11px;color:#64d2ff}
+.songq[hidden]{display:none}
 /* Data 1.0.78 ⏩ tempo / key (PC desk gate) */
 .tmpbar{display:inline-flex;align-items:center;gap:3px;padding:0 4px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .tmpbar[hidden],.tmpbar [hidden]{display:none}
@@ -493,12 +503,15 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
     </div>
   </header>
 
+  <div class="songbar" id="songBar" hidden role="list" aria-label="เพลงในโปรเจกต์นี้"></div>
   <div class="recipe" id="recipe">
-    <div class="drop" id="dropAi" title="ลากไฟล์เพลงมาวาง หรือคลิกเพื่อเลือก — แยก AI อัตโนมัติ">🎵 <b>ลากเพลงมาวาง</b> / คลิกเลือก<input id="fAi" type="file" accept="audio/*" hidden></div>
+    <div class="drop" id="dropAi" title="ลากไฟล์เพลงมาวาง หรือคลิกเพื่อเลือก — แยก AI อัตโนมัติ">🎵 <b>ลากเพลงมาวาง</b> / คลิกเลือก<input id="fAi" type="file" accept="audio/*" multiple hidden></div>
+    <button type="button" class="btn" id="btnAddSong" hidden title="➕ เพิ่มเพลงต่อท้าย — เลือก/ลากได้หลายไฟล์ แต่ละเพลงแยก AI ของตัวเอง แล้วต่อท้ายไทม์ไลน์ (เมดเลย์ / เซ็ต) · นอมตามจังหวะของแต่ละเพลง">➕ เพลง</button><input id="fAdd" type="file" accept="audio/*" multiple hidden>
     <button type="button" class="btn tog" id="btnHq" aria-pressed="false" hidden title="💎 คุณภาพสูง (BS-RoFormer) — แยกเสียงชัดกว่า เสียงรั่วน้อยกว่า · โหลดโมเดลครั้งแรก ~336–676 MB · ช้ากว่าปกติ · พีซีเท่านั้น">💎 HQ</button>
     <button type="button" class="btn tog icon" id="btnGate" aria-pressed="false" hidden title="🔇 ตัดสเต็มที่เพลงนี้ไม่มี (ใช้กับ 💎 HQ) — ปิดอยู่: เก็บเสียงเบาทุกเลนตามที่แยกได้ · เปิด: สเต็มที่เบาไม่ถึง −50 dBFS ทั้งเพลงกลายเป็นเงียบสนิท (เลนยังอยู่ ไม่ลบ) · มีผลตอนแยกเพลงถัดไป">🔇</button>
     <button class="btn" id="goAi" hidden>↻ ลองแยกใหม่</button>
     <span class="status" id="sAi"></span>
+    <span class="songq" id="songQ" hidden></span>
     <span class="aiprog" id="aiProg" hidden><i class="aibar" aria-hidden="true"><b id="aiBar"></b></i><button type="button" class="btn icon sm" id="aiCancel" title="ยกเลิกการแยก" aria-label="ยกเลิกการแยก">✕</button></span>
     <details class="menu cachem" id="mnuCache"><summary class="btn sm" id="btnCache" title="💾 เก็บในเครื่องนี้: สเต็มของเพลงที่แยกแล้ว (เปิดซ้ำไม่ต้องแยกใหม่) + โมเดล AI">💾 <span id="cacheSz">–</span></summary><div class="pop">
       <b>💾 เก็บในเครื่องนี้</b>
@@ -626,6 +639,7 @@ const studio=createStudio({
   onMarkers(list){window.__onMarkers?.(list)},
   onSection(sel){window.__onSection?.(sel)}, // Data 1.0.77
   onTempo(e){window.__onTempo?.(e)}, // Data 1.0.78
+  onSongs(){window.__paintSongs?.()}, // Data 1.0.79
   onUnmix(p){const el=document.getElementById('sRecipe');if(!el)return; // 1.0.35: clean-mute render progress
     if(p<0)return;
     // 1.0.55: don't overwrite 🎹/📢/🏠/⭐ status (heard-clean used to hide the preset line)
@@ -674,8 +688,8 @@ function setAi(f){
   if(!f||!(AUD.test(f.name)||/^audio\//.test(f.type||''))){$('sAi').textContent='❌ เลือกไฟล์เสียง';return}
   aiFile=f;$('goAi').hidden=true;$('sAi').textContent='✅ '+f.name;startAi();
 }
-$('fAi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)setAi(f)};
-bindDrop($('dropAi'),fs=>setAi(fs[0]));
+$('fAi').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length>1&&desk)songQueue(fs.slice(1));if(fs[0])setAi(fs[0])};
+bindDrop($('dropAi'),fs=>{const a=[...fs].filter(f=>AUD.test(f.name)||/^audio\//.test(f.type||''));if(a.length>1&&desk){songQueue(a.slice(1));}setAi(a[0]||fs[0])});
 $('dropAi').addEventListener('click',e=>{if(e.target.closest('button,label,input'))return;$('fAi').click()});
 
 // Data 1.0.75 — split progress: ⬇ model download (MB done/total) · ⚙ loading the model · ✂ separating (chunk i/N), each with
@@ -698,8 +712,17 @@ $('btnModelClr').onclick=async()=>{if(aiBusy)return toast('รอให้แย
 $('mnuCache').addEventListener('toggle',()=>{const m=$('mnuCache'),pp=m.querySelector('.pop');if(!m.open)return;refreshCache();
   pp.style.left='0px';const r=pp.getBoundingClientRect(),vw=document.documentElement.clientWidth;if(r.right>vw-8)pp.style.left=Math.round(vw-8-r.right)+'px'}); // keep the menu on screen (390 px)
 refreshCache().catch(()=>{});
+/* Data 1.0.79 ➕ songs: queued files are split one by one (each with its own 💾 cache entry) and appended to the timeline */
+let aiAppend=false;const aiQueue=[];
+function songQueue(files){for(const f of files)if(f&&(AUD.test(f.name)||/^audio\//.test(f.type||'')))aiQueue.push(f);paintSongQ()}
+function paintSongQ(){const q=$('songQ');if(!q)return;q.hidden=!aiQueue.length;q.textContent=aiQueue.length?`➕ รอแยกอีก ${aiQueue.length} เพลง`:''}
+function nextQueued(){if(aiBusy||!aiQueue.length)return;if(!studio.hasSong()){aiFile=aiQueue.shift();aiAppend=false}else{aiFile=aiQueue.shift();aiAppend=true}paintSongQ();startAi()}
+function addSongs(files){files=[...files].filter(f=>AUD.test(f.name)||/^audio\//.test(f.type||''));if(!files.length)return;
+  if(!studio.hasSong()){songQueue(files.slice(1));setAi(files[0]);return}
+  songQueue(files);if(!aiBusy)nextQueued()}
 async function startAi(){
   if(!aiFile||aiBusy||!desk){if(!desk)$('sAi').textContent='❌ ใช้พีซีเท่านั้น';return}
+  const appendMode=aiAppend&&studio.hasSong();aiAppend=false;
   aiBusy=true;$('goAi').hidden=true;$('goAi').textContent='↻ ลองแยกใหม่';$('sAi').textContent='⏳ ถอดรหัส…';
   let cancelled=false;const CANCEL=()=>Object.assign(new Error('ยกเลิกแล้ว'),{cancel:1});
   aiCancelFn=()=>{cancelled=true};aiBar(-1);
@@ -730,6 +753,9 @@ async function startAi(){
     const sr=buf.sampleRate||44100;
     const secIn=buf.duration;
     if(!(secIn>1))throw new Error('ไฟล์สั้นเกินไปหรือถอดรหัสไม่ครบ');
+    if(appendMode){const ti=studio.tempoInfo();if(ti.ratio!==1||ti.semi)throw new Error('กด 1× (กลับความเร็ว/คีย์เดิม) ก่อนเพิ่มเพลง');
+      const est=studio.songMemEstimate(secIn,7);window.__songMem=est;
+      if(est.warn&&!confirm(`➕ เพิ่ม "${aiFile.name}" (${fmtMmSs(secIn)})\n\nเสียงในโปรเจกต์จะใช้หน่วยความจำประมาณ ${(est.after/1e9).toFixed(1)} GB (รวมสำเนาสำหรับ ↶ ย้อน)\nเครื่องอาจช้าหรือแท็บค้างได้ — ต่อไหม?`))throw Object.assign(new Error('ยกเลิกแล้ว'),{cancel:1})}
     if(cancelled)throw CANCEL();
     $('sAi').textContent=`⏳ ไฟล์ ${fmtMmSs(secIn)} · เริ่มแยก…`;
     const hq=useHq();const hqT0=performance.now(); // Data 1.0.41: 💎 HQ = BS-RoFormer-SW (same protocol / stem names)
@@ -789,6 +815,18 @@ async function startAi(){
       const chans=d.src.map((_,k)=>({L:d.out[k][0],R:d.out[k][1]}));
       setTimeout(async()=>{let r;try{r=await SC.putStems(cKey,info,chans)}catch(e){r={ok:false,why:String(e)}}run.cachePut=r;
         if(!r.ok&&(r.why==='quota'||r.why==='too-big'))toast('💾 พื้นที่ในเครื่องไม่พอ — ไม่ได้เก็บสเต็มเพลงนี้ (ใช้งานได้ปกติ)');refreshCache().catch(()=>{})},400)}
+    if(appendMode){
+      const r=studio.appendSong({title,src:d.src,channels:d.src.map((_,k)=>({L:d.out[k][0],R:d.out[k][1]})),sampleRate:sr,
+        mix:{L:Float32Array.from(buf.getChannelData(0)),R:buf.numberOfChannels>1?Float32Array.from(buf.getChannelData(1)):null},gap:songGap(),hash:fileHash});
+      if(!r.ok)throw new Error(r.why);
+      const g=studio.detectSongBeat(r.k);
+      refreshGuides();paintSongs();updateChPill();
+      const mem=studio.audioBytes();
+      $('sAi').textContent=`✅ ➕ เพลงที่ ${r.k+1}: ${title} · ${fmtMmSs(d.outSec||secIn)}${g?` · นอม ${fmtBpm(g.bpm)} BPM`:''}${d.cached?' · 💾':''}`;
+      $('sRecipe').textContent=`พร้อม · ${studio.songsInfo().length} เพลง · รวม ${fmtMmSs(studio.musicEndT()-studio.musicStart())} · เสียงในหน่วยความจำ ${(mem/1e9).toFixed(2)} GB`;
+      if(mem>1.5e9)toast(`⚠️ เสียงในโปรเจกต์ใช้หน่วยความจำ ${(mem/1e9).toFixed(1)} GB — ถ้าเครื่องช้า ลองบันทึกแล้วเปิดใหม่`);
+      return;
+    }
     studio.state.title=title;
     const pend=(studio.state.markers||[]).filter(m=>(m.kind==='count'||m.kind==='say')&&m.src==='manual').map(m=>({...m}));
     studio.setMarkers([]);studio.setSayMix(null); // new song → its own markers + 📣 lane levels (restored below if saved before)
@@ -813,7 +851,7 @@ async function startAi(){
     }catch(e){applyRecipeMutes();updateChPill();toast('ได้แทร็กแล้ว — กด 🎯 จับจังหวะ หรือพิมพ์ BPM');$('sRecipe').textContent='พร้อมทำดาต้า · '+title}
   }catch(e){if(e&&e.cancel){$('sAi').textContent='⏹ ยกเลิกการแยกแล้ว';$('goAi').textContent='↻ แยกใหม่';$('goAi').hidden=!aiFile}
     else{$('sAi').textContent='❌ '+(e.message||e);$('goAi').hidden=!aiFile}}
-  finally{aiBusy=false;aiCancelFn=null;aiBar(null)}
+  finally{aiBusy=false;aiCancelFn=null;aiBar(null);paintSongs();if(aiQueue.length)setTimeout(nextQueued,60)}
 }
 $('goAi').onclick=()=>{aiForce=$('goAi').dataset.force==='1';delete $('goAi').dataset.force;startAi()};
 // Data 1.0.41 — 💎 HQ (BS-RoFormer-SW 6-stem) toggle: PC only, default off (htdemucs_6s), remembered; confirm before the 336 MB download
@@ -1058,6 +1096,30 @@ $('btnProfDel').onclick=()=>{
   saveProfiles(loadProfiles().filter(p=>p.id!==id));fillProfSelect();toast('ลบแล้ว')};
 const SET_DRAFT_IDS=['rNom','rSr','rLoud','rLufs','rGuide','rGuideDb','rFeel','rFlourish','rRate','rAccent','rEndAuto','rOutFmt','chkSnap','chkListenLR','nomVol'];
 SET_DRAFT_IDS.forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=>{markSetDirty();if(id==='rOutFmt'){updateOutFmtHint();updateChPill()}})});
+/* Data 1.0.79 ➕ songs strip (PC): every song keeps its own BPM; ▭ selects a whole song for the 1.0.77 section tools */
+const songGap=()=>{const g=$('songGapSel');return g?+g.value||0:0};
+function paintSongs(){const bar=$('songBar');if(!bar)return;
+  const rows=studio.songsInfo?studio.songsInfo():[];const add=$('btnAddSong');if(add)add.hidden=!(desk&&studio.hasSong());
+  if(!desk||rows.length<2){bar.hidden=true;bar.innerHTML='';return}
+  const gapV=String(songGap());
+  bar.hidden=false;
+  const ord=rows.slice().sort((a,b)=>(a.T==null?1e9:a.T)-(b.T==null?1e9:b.T));
+  bar.innerHTML='<span class="st">🎼 '+rows.length+' เพลง</span>'+ord.map((r,i)=>`<span class="song" role="listitem" data-k="${r.k}" title="${(r.title||'').replace(/"/g,'&quot;')}">
+    <span class="st">${i+1}</span><b>${(r.title||'').replace(/</g,'&lt;')}</b><span class="st">${r.T==null?'(ลบแล้ว)':fmtMmSs(Math.max(0,r.T))}</span>
+    <input type="number" min="40" max="240" step="0.01" class="songBpm" value="${r.bpm?fmtBpm(r.bpm):''}" title="BPM นอมของเพลงนี้ (จังหวะของเพลงนี้เท่านั้น)" aria-label="BPM เพลง ${i+1}">
+    <button type="button" class="btn icon sm songLock" title="จับจังหวะเพลงนี้ใหม่ (BPM + จังหวะ 1)">🎯</button>
+    <button type="button" class="btn icon sm songSel" title="เลือกทั้งเพลง — แล้วใช้ ⇥ ย้าย / 🗑 ลบ / ⧉ ทำซ้ำ ของแถบท่อน" ${r.T==null?'disabled':''}>▭</button></span>`).join('')+
+    `<label class="gap" title="เว้นช่องว่างก่อนเพลงที่เพิ่มต่อจากนี้">เว้น <select id="songGapSel"><option value="0">0 วิ</option><option value="1">1 วิ</option><option value="2">2 วิ</option><option value="4">4 วิ</option></select></label>`;
+  $('songGapSel').value=gapV;
+  bar.querySelectorAll('.song').forEach(el=>{const k=+el.dataset.k;
+    el.querySelector('.songBpm').addEventListener('change',e=>{const v=+e.target.value;if(v>=40&&v<=240){studio.setSongGrid(k,v,null);if(k===0)setBpmField(v);refreshGuides();paintSongs()}});
+    el.querySelector('.songLock').addEventListener('click',()=>{const g=studio.detectSongBeat(k);if(g){if(k===0)setBpmField(g.bpm);refreshGuides();paintSongs();toast(`🎯 เพลงที่ ${k+1}: ${fmtBpm(g.bpm)} BPM`)}});
+    el.querySelector('.songSel').addEventListener('click',()=>{const q=studio.selectSong(k);if(q){studio.setSecArm(true);window.__onSection?.(studio.getSection());toast('▭ เลือกทั้งเพลงแล้ว — ⇥ ย้าย (วางหัวเล่นก่อน) · 🗑 ลบ · ⧉ ทำซ้ำ')}})});
+}
+window.__paintSongs=paintSongs;
+if(desk){const ab=$('btnAddSong');ab.addEventListener('click',()=>$('fAdd').click());
+  $('fAdd').onchange=e=>{const fs=[...e.target.files];e.target.value='';addSongs(fs)};bindDrop(ab,fs=>addSongs(fs))}
+paintSongs();
 /* Data 1.0.78 ⏩ tempo without pitch change + key shift (PC desk gate). The BPM box on the left stays nom-only. */
 {const tb=$('tempoBar');
  if(tb&&desk){tb.hidden=false;
@@ -1334,7 +1396,8 @@ async function makeDataNow(){
     const musicDur=Math.max(1,(()=>{const ms=studio.musicStart();let e=0;for(const tr of allMusic)for(const c of tr.clips)e=Math.max(e,(+c.start||0)+(+c.dur||0)-ms);return e})()); // 1.0.77: arrangement end
     try{await studio.loadCiVoices()}catch(e){}
     const padPace=(r.countPace===.5||r.countPace===0.5||r.countPace===2||r.countPace===4)?r.countPace:1;
-    const pad=r.ciMode==='pre'?ci*4*(60/bpm)*padPace:0,total=pad+musicDur;
+    const ciBpm=(studio.songSegs&&studio.songSegs()||[{bpm}])[0].bpm; // 1.0.79: count-in at the first song's tempo
+    const pad=r.ciMode==='pre'?ci*4*(60/ciBpm)*padPace:0,total=pad+musicDur;
     // music bed first (needed for auto end-of-click)
     // 1.0.69 (MUS-23b): in ⏪ นับก่อน the studio already sits the music at the count gap (clip.start = pad) — only add what is missing,
     // the old pad + clip.start put the song a 2nd count-in late (2×pad) against the clicks in the file / SetSod
@@ -1371,8 +1434,8 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.78',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
-      ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.79',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+      ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null,...(guide.tm?{tm:guide.tm,songs:guide.tm.length}:{})};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
     const feelTh={normal:'ปกติ',ref:'บี๊บ',rock:'ร็อค',samcha:'สามช่า',slow:'ช้า'}[feel]||feel;
