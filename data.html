@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.73">
+<meta name="bp-data" content="1.0.74">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -132,6 +132,9 @@ select{-webkit-appearance:none;appearance:none;background:#0c0f14 url("data:imag
 .set-save{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .set-save .dirt{font:600 11px NotoThai,system-ui,sans-serif;color:#c96}
 .set-save .dirt[hidden]{display:none}
+#mnuSet>summary{position:relative}
+#mnuSet.dirty>summary::after{content:"";position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:#e07070;box-shadow:0 0 0 2px #10141a;pointer-events:none}
+
 .btn.setpri{background:#1e3a2a;color:#9e9;border:1px solid #2a5a3c}
 .btn.setpri:disabled{opacity:.45;cursor:default}
 .mixer-fold:hover{color:var(--tx);background:#1a222c}
@@ -320,9 +323,10 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
   .shell{height:auto;overflow:visible}
   .top{position:sticky;top:0;z-index:15}
   body.sv-on .main{height:max(380px,70vh);min-height:0}
-  .sv-top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .sv-top{flex-wrap:wrap;gap:4px 8px} /* 1.0.74: wraps (no sideways scroll) → the «กีตาร์ + เบส» chip is never cut off */
   .sv-top>*{flex:0 0 auto}
-  .sv-chips{flex-wrap:nowrap}
+  .sv-chips{flex:1 1 100%;flex-wrap:wrap;gap:4px}
+  .sv-chip{padding:2px 8px;min-height:32px}
   .sv-sp{display:none}
   .sv-fold small{display:none}
   .main,body.sv-on .main{grid-template-columns:132px 1fr}
@@ -334,6 +338,16 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
   .sv-gh{gap:2px 4px;padding:3px 5px}
   .sv-gl span{margin-top:22px}
   .thead.svc .tn input{font-size:12px}
+}
+/* Data 1.0.74 (item 1): level slider on the 📣 cue-lane heads (same tr.vol as the mixer fader) — 32 px tall touch target */
+.thead .lvl{display:inline-flex;align-items:center;gap:2px;flex:1 1 72px;min-width:0;font-size:12px;color:var(--mut);cursor:pointer}
+.thead .lvr{flex:1 1 auto;min-width:44px;width:100%;height:32px;margin:0;padding:0;accent-color:var(--c,#64d2ff);background:transparent;touch-action:pan-y}
+/* Data 1.0.74 (item 3): phones ≤430 px — tighter transport bar so ⚙ 🏠 stay on the zoom row instead of dropping to a row of their own */
+@media (max-width:430px){
+  .top{gap:5px 5px;padding:6px 8px}
+  .top .btn.icon{min-width:34px;padding-left:6px;padding-right:6px}
+  .zoombox input{width:64px}
+  .top .spacer{display:none}
 }
 </style>
 </head>
@@ -435,6 +449,7 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
   <div class="recipe" id="recipe">
     <div class="drop" id="dropAi" title="ลากไฟล์เพลงมาวาง หรือคลิกเพื่อเลือก — แยก AI อัตโนมัติ">🎵 <b>ลากเพลงมาวาง</b> / คลิกเลือก<input id="fAi" type="file" accept="audio/*" hidden></div>
     <button type="button" class="btn tog" id="btnHq" aria-pressed="false" hidden title="💎 คุณภาพสูง (BS-RoFormer) — แยกเสียงชัดกว่า เสียงรั่วน้อยกว่า · โหลดโมเดลครั้งแรก ~336–676 MB · ช้ากว่าปกติ · พีซีเท่านั้น">💎 HQ</button>
+    <button type="button" class="btn tog icon" id="btnGate" aria-pressed="false" hidden title="🔇 ตัดสเต็มที่เพลงนี้ไม่มี (ใช้กับ 💎 HQ) — ปิดอยู่: เก็บเสียงเบาทุกเลนตามที่แยกได้ · เปิด: สเต็มที่เบาไม่ถึง −50 dBFS ทั้งเพลงกลายเป็นเงียบสนิท (เลนยังอยู่ ไม่ลบ) · มีผลตอนแยกเพลงถัดไป">🔇</button>
     <button class="btn" id="goAi" hidden>↻ ลองแยกใหม่</button>
     <span class="status" id="sAi"></span>
     <button type="button" class="btn pri" id="btnRefPreset" title="ตั้งทุกอย่างเหมือนไฟล์ตัวอย่าง: บี๊บทุก 2 จังหวะ · นับเข้าตอนต้นเพลง · 48k · −11 LUFS">📄 แบบไฟล์ตัวอย่าง</button>
@@ -454,10 +469,9 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
       <button type="button" class="btn lb" id="btnCutSolo" title="✂ ตัดโซโล่กีตาร์ (ปิดเต็ม) — แยกโซโล่ด้วย AI (ครั้งแรกโหลด 51 MB) แล้วปิดเลนโซโล่ · กดซ้ำ = เปิดโซโล่คืน">✂🎸</button>
       <button type="button" class="btn lb keep" id="btnKeep" title="🎹 เก็บคีย์ ประดับ ริธึม — ปิด กลอง เบส ร้องนำ กีตาร์โซโล่ · เก็บ คอรัส คีย์/เปียโน ดนตรีอื่นๆ กีตาร์ริธึม · คอรัสชัดขึ้น (ดันกลางแหลมนิด + หลบคีย์/อื่นๆตอนคอรัสร้อง) · แยกโซโล่ด้วย AI ถ้ายังไม่แยก (ครั้งแรกโหลด 51 MB) · กดซ้ำ = คืนค่าเดิม · แนะนำ 💎 HQ บนพีซี">🎹 เก็บคีย์</button>
       <button type="button" class="btn lb push" id="btnPush" title="📢 ดันสู้วง — ปิด กลอง เบส กีตาร์ ร้องนำ (วงเล่นสดเอง) · ดัน คีย์ คอรัส ดนตรีอื่นๆ +3 dB · บีบเสียงเบาๆ 2:1 ตอนทำไฟล์ · เพลง −11 LUFS ไม่แตก · กดซ้ำ = คืนค่าเดิม">📢</button>
-      <button type="button" class="btn lb house on" id="btnHouse" aria-pressed="true" title="🏠 ซาวด์ SetSod (เปิดอยู่) — มาสเตอร์ฝั่งเพลงตอนทำดาต้า: ตัดต่ำ 40 Hz + ลดเบสนิดหน่อยให้เบสสดมีที่ · ดันกลางแหลมเล็กน้อย (คีย์/ริธึม/คอรัส) · บีบเบาๆ · −12 LUFS ไม่เกิน −11 · TP ≤ −1 dB ไม่แตก · ไม่แตะฝั่งนอม · กดเพื่อปิด">🏠</button>
+      <button type="button" class="btn lb house on" id="btnHouse" aria-pressed="true" title="🎛️ ซาวด์ SetSod (เปิดอยู่) — มาสเตอร์ฝั่งเพลงตอนทำดาต้า: ตัดต่ำ 40 Hz + ลดเบสนิดหน่อยให้เบสสดมีที่ · ดันกลางแหลมเล็กน้อย (คีย์/ริธึม/คอรัส) · บีบเบาๆ · −12 LUFS ไม่เกิน −11 · TP ≤ −1 dB ไม่แตก · ไม่แตะฝั่งนอม · กดเพื่อปิด">🎛️</button>
     </div>
     <span class="chpill" id="chPill" title="ต้นทาง = ไฟล์ที่ลากเข้า · ส่งออก = รูปแบบที่ตั้งใน ⚙"><b>—</b> <span id="chPillTxt">ยังไม่มีไฟล์</span></span>
-    <button type="button" class="btn setpri" id="btnSetSaveBar" hidden disabled title="ยืนยันการตั้งค่าที่แก้ไว้">💾 บันทึก</button>
     <button type="button" class="btn pri" id="btnMakeData">ทำดาต้า → ส่ง SetSod</button>
     <span class="status" id="sRecipe">ลากเพลงมาวางเพื่อเริ่ม</span>
   </div>
@@ -558,7 +572,7 @@ const studio=createStudio({
   onUnmix(p){const el=document.getElementById('sRecipe');if(!el)return; // 1.0.35: clean-mute render progress
     if(p<0)return;
     // 1.0.55: don't overwrite 🎹/📢/🏠/⭐ status (heard-clean used to hide the preset line)
-    if(/^[🎹📢🏠⭐]/.test(el.textContent||''))return;
+    if(/^[🎹📢🏠🎛️⭐]/.test(el.textContent||''))return;
     el.textContent=p>=1?'🎚 ตัดเสียงที่ปิดออกแบบสะอาดแล้ว (ฟัง = ไฟล์)':`🎚 กำลังตัดเสียงที่ปิดให้สะอาด… ${Math.round(p*100)}%`},
   onStemMute(stem,mute){window.__onStemMute?.(stem,mute)},
   onTracks(){window.__sv?.refresh()}, // Data 1.0.70: 🎚 มุมมองสเต็ม
@@ -662,7 +676,7 @@ async function startAi(){
         }
       };
       w.onerror=e=>{w.terminate();no(e.error||e)};
-      const opt=hq?{wasmOnly:!gpuF16,eps:gpuF16?['webgpu','wasm']:['wasm']}:{wasmOnly:!gpuF16,eps:gpuF16?['webgpu']:['wasm']};
+      const opt=hq?{wasmOnly:!gpuF16,eps:gpuF16?['webgpu','wasm']:['wasm'],gate:gateOn()?1:0}:{wasmOnly:!gpuF16,eps:gpuF16?['webgpu']:['wasm']};
       w.postMessage({opt,L,R,sr},[L.buffer,R.buffer]);
     });
     if(Math.abs((d.outSec||0)-secIn)>0.5){
@@ -697,7 +711,11 @@ async function startAi(){
 $('goAi').onclick=startAi;
 // Data 1.0.41 — 💎 HQ (BS-RoFormer-SW 6-stem) toggle: PC only, default off (htdemucs_6s), remembered; confirm before the 336 MB download
 const useHq=()=>desk&&$('btnHq').getAttribute('aria-pressed')==='true';
-function setHq(on){const b=$('btnHq');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);try{localStorage.setItem('ssd-hq',on?'1':'0')}catch(e){}}
+function setHq(on){const b=$('btnHq');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);try{localStorage.setItem('ssd-hq',on?'1':'0')}catch(e){}paintGate()}
+/* Data 1.0.74: 🔇 silence gate for stems the song does not have (HQ worker, peak < −50 dBFS → digital silence). OFF by default, remembered like 💎 */
+const gateOn=()=>{try{return localStorage.getItem('ssd-hq-gate')==='1'}catch(e){return false}};
+function paintGate(){const g=$('btnGate');if(!g)return;const on=gateOn();g.setAttribute('aria-pressed',on?'true':'false');g.classList.toggle('on',on);g.hidden=!(desk&&$('btnHq').getAttribute('aria-pressed')==='true')}
+$('btnGate').onclick=()=>{if(aiBusy)return toast('รอให้แยกเพลงนี้เสร็จก่อน');const on=!gateOn();try{localStorage.setItem('ssd-hq-gate',on?'1':'0')}catch(e){}paintGate();toast(on?'🔇 เปิด: สเต็มที่เพลงนี้ไม่มี (เบาไม่ถึง −50 dBFS) จะเงียบสนิท — มีผลกับเพลงถัดไป':'🔇 ปิด: เก็บเสียงเบาทุกเลนตามที่แยกได้ (ค่าเดิม)');if(aiFile){$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่ด้วย 💎'}};
 if(!desk)$('btnHq').style.display='none';else{$('btnHq').hidden=false;let v=null;try{v=localStorage.getItem('ssd-hq')}catch(e){}setHq(v==='1')}
 $('btnHq').onclick=async()=>{
   if(aiBusy)return toast('รอให้แยกเพลงนี้เสร็จก่อน');
@@ -789,7 +807,7 @@ $('rLead').addEventListener('click',async e=>{
     else{const gl=musicLanes().find(t=>t.stem==='glead');if(gl&&!muteKeysFromUI().includes('guitar'))gl.mute=false;leadDone('✂🎸 เปิดโซโล่กีตาร์คืน')}
     return}
   if(e.target.closest('#btnHouse')){LP.house=!LP.house;paintLead();saveRecipe();
-    $('sRecipe').textContent=LP.house?'🏠 ซาวด์ SetSod เปิด — มาสเตอร์ฝั่งเพลงตอนทำดาต้า':'🏠 ปิดซาวด์ SetSod — มาสเตอร์แบบเดิม (−11 LUFS)';toast($('sRecipe').textContent);return}
+    $('sRecipe').textContent=LP.house?'🎛️ ซาวด์ SetSod เปิด — มาสเตอร์ฝั่งเพลงตอนทำดาต้า':'🎛️ ปิดซาวด์ SetSod — มาสเตอร์แบบเดิม (−11 LUFS)';toast($('sRecipe').textContent);return}
   if(e.target.closest('#btnKeep')){
     if(!LP.keep){
       try{
@@ -895,9 +913,9 @@ function fillProfSelect(){const sel=$('rProf'),cur=sel.value,list=loadProfiles()
 let _setDirty=false;
 function saveRecipe(){syncNomOpt();try{localStorage.setItem('ssd-recipe',JSON.stringify(recipeState()))}catch(e){}saveSong();_setDirty=false;paintSetDirty()}
 function paintSetDirty(){
-  const d=$('setDirty'),b=$('btnSetSave'),r=$('btnSetRevert'),bar=$('btnSetSaveBar');
+  const d=$('setDirty'),b=$('btnSetSave'),r=$('btnSetRevert'),m=$('mnuSet');
   if(d)d.hidden=!_setDirty;if(b)b.disabled=!_setDirty;if(r)r.disabled=!_setDirty;
-  if(bar){bar.hidden=!_setDirty;bar.disabled=!_setDirty}}
+  if(m){m.classList.toggle('dirty',!!_setDirty);const sm=m.querySelector('summary');if(sm)sm.title=_setDirty?'ตั้งค่าดาต้า · ยังไม่บันทึก':'ตั้งค่าดาต้า'}}
 function markSetDirty(){_setDirty=true;paintSetDirty()}
 function commitSettings(msg){
   saveRecipe();refreshGuides();updateOutFmtHint();updateChPill();
@@ -936,7 +954,6 @@ SET_DRAFT_IDS.forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=
 ['rGuideDb','nomVol'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',markSetDirty)});
 $('rGuideBox').addEventListener('change',markSetDirty);
 $('btnSetSave').onclick=()=>commitSettings();
-$('btnSetSaveBar').onclick=()=>commitSettings();
 $('btnSetRevert').onclick=()=>{try{const raw=localStorage.getItem('ssd-recipe');if(raw)applyRecipeState(JSON.parse(raw));else applyRecipeState({outFmt:'dual',nom:'R',sr:48000,loud:true,feel:'ref',rate:2,accent:true,endAuto:true,ci:1,ciMode:'over',guide:{on:false,stems:[],db:-28}})}catch(e){}
   _setDirty=false;paintSetDirty();toast('คืนค่าที่บันทึกไว้แล้ว')};
 /* 1.0.40 (t339u): guide level slider (−40…−12 dB, default −28) + 8 s preview of exactly what ทำดาต้า puts in the files */
@@ -1155,7 +1172,8 @@ async function makeDataNow(){
     // the old pad + clip.start put the song a 2nd count-in late (2×pad) against the clicks in the file / SetSod
     const lead=Math.max(0,pad-studio.musicStart());
     const mono=await studio.renderMusicMono(music,sr,lead,total); // exactly what is heard (mute/solo/volume)
-    const endT=r.endAuto?studio.autoEndT(mono,t0,bpm,r.rate,pad):undefined;
+    studio.fadeHardStarts(mono,sr,0.004,pad);
+    const endT=r.endAuto?studio.musicEndSec(mono,sr,pad):undefined;
     const guide=studio.makeExportClickBuf(musicDur,bpm,sr,{ci,style:feel,flourish,t0,rate:r.rate,accent:r.accent,ciMode:r.ciMode,
       cues:r.cues,markers:studio.state.markers,endT,countPace:r.countPace,ciGain:studio.ciRelGain()}); // 1.0.69: pace + นับเข้า level = the preview
     // 1.0.68 (MUS-23) 📣 เข้าฮุก / เข้าเวิร์ส / เข้าโซโล่ are IN the นอม channel like the spoken วัน ทู ทรี โฟร์ (not separate files) —
@@ -1173,9 +1191,9 @@ async function makeDataNow(){
       let dual;
       if(r.loud||r.guide.on){
         const gbuf=r.guide.on?await studio.renderStemsMono(r.guide.stems,sr,lead,total):null;
-        const res=studio.makeRefDualBlob(mono,guide.buf,nomSide,{loud:r.loud,house:!!r.house,houseGlue:!r.push,lufs:(r.lufs===-14||r.lufs===-10||r.lufs===-12)?r.lufs:-12,tpDb:-1,clickPeakDb:-0.5,guideBuf:gbuf,guideDb:r.guide.db});
+        const res=studio.makeRefDualBlob(mono,guide.buf,nomSide,{loud:r.loud,house:!!r.house,houseGlue:!r.push,lufs:(r.lufs===-14||r.lufs===-10||r.lufs===-12)?r.lufs:-12,tpDb:-1,clickPeakDb:-0.5,guideBuf:gbuf,guideDb:r.guide.db,lead:pad,trimEnd:r.endAuto!==false});
         dual=res.blob;report=res.report;
-      }else{if(r.house){try{const hy=studio.houseSound(Float32Array.from(mono.getChannelData(0)),mono.sampleRate,{glue:!r.push,clamp:!r.push}).y;mono.getChannelData(0).set(hy)}catch(e){console.warn('house',e)}}dual=studio.makeDualMonoBlob(mono,guide.buf,nomSide,{targetPeak:0.97,maxGain:1.6})}
+      }else{if(r.house){try{const hy=studio.houseSound(Float32Array.from(mono.getChannelData(0)),mono.sampleRate,{glue:!r.push,clamp:!r.push}).y;mono.getChannelData(0).set(hy)}catch(e){console.warn('house',e)}}dual=studio.makeDualMonoBlob(mono,guide.buf,nomSide,{targetPeak:0.97,maxGain:1.6,lead:pad,trimEnd:r.endAuto!==false})}
       if(wantDual)dualFile=new File([studio.wavInfoTag(new Uint8Array(await dual.arrayBuffer()),'พร้อมใช้ '+sideLab)],`${title} (พร้อมใช้ ${sideLab}).wav`,{type:'audio/wav'});
       const [chL,chR]=await studio.splitDualWav(dual);
       const musicCh=nomSide==='R'?chL:chR,nomCh=nomSide==='R'?chR:chL;
@@ -1185,7 +1203,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.73',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.74',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
