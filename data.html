@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.77">
+<meta name="bp-data" content="1.0.78">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -353,6 +353,16 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
 /* Data 1.0.77 ▭ sections (PC): toolbar group + selected-bars overlay on the lanes */
 .secbar{display:inline-flex;align-items:center;gap:2px;padding:0 2px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .secbar[hidden]{display:none}
+/* Data 1.0.78 ⏩ tempo / key (PC desk gate) */
+.tmpbar{display:inline-flex;align-items:center;gap:3px;padding:0 4px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.tmpbar[hidden],.tmpbar [hidden]{display:none}
+.top .tmpbar input{width:64px;background:#0c0f14;color:inherit;border:1px solid var(--line);border-radius:6px;padding:4px}
+.tmpbar select{max-width:58px}
+.tmpbar .tmppct{font-size:11px;color:var(--mut,#9aa);min-width:34px;text-align:right}
+.tmpbar .tmppct.warn{color:#ff9f0a}
+.tmpbar .tmpprog{display:inline-flex;align-items:center;gap:2px;font-size:11px;color:#64d2ff}
+.tmpbar .tmpprog[hidden]{display:none}
+.tmpbar .btn:disabled{opacity:.35;cursor:default}
 .secbar .btn:disabled{opacity:.35;cursor:default}
 .secbar .seclbl{font-size:11px;color:#64d2ff;white-space:nowrap;min-width:0;max-width:90px;overflow:hidden;text-overflow:ellipsis}
 .secsel{position:absolute;top:0;z-index:6;pointer-events:none;background:rgba(100,210,255,.13);border-left:2px solid #64d2ff;border-right:2px solid #64d2ff;box-sizing:border-box}
@@ -382,6 +392,15 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
     <div class="clock" id="clock">0:00.0</div>
     <label class="bpmbox" title="จังหวะนอม (BPM) — จับให้อัตโนมัติหลังแยก AI · พิมพ์แก้เองได้">BPM <input id="bpm" type="number" min="40" max="240" step="0.01" value="120"></label>
     <span class="msname" id="msName" hidden></span>
+    <span class="tmpbar" id="tempoBar" hidden role="group" aria-label="ความเร็วเพลงจริง (ยืดเสียง) และคีย์">
+      <span class="tmpico" title="ความเร็วเพลงจริง — ยืด/หดเสียงทุกเลน คีย์ไม่เปลี่ยน (ต่างจากช่อง BPM ทางซ้ายที่แก้แค่นอม)">⏩</span>
+      <input id="tmpBpm" type="number" min="20" max="400" step="0.1" value="120" title="BPM ใหม่ของเพลง — กด ✓ เพื่อยืด/หดเสียงจริงทุกเลน (คุณภาพสูง)" aria-label="BPM ใหม่ (ยืดเสียง)">
+      <span class="tmppct" id="tmpPct" title="ความเร็วเทียบเพลงต้นฉบับ">100%</span>
+      <select id="tmpKey" title="ขยับคีย์ (ครึ่งเสียง) — 0 = คีย์เดิม ไม่เปลี่ยนเสียง" aria-label="ขยับคีย์"></select>
+      <button type="button" class="btn icon sm" id="btnTempoGo" title="ยืดเสียงเป็น BPM / คีย์นี้ (ทุกเลน + มิกซ์ · ย้อนได้)" aria-label="ใช้ความเร็วนี้">✓</button>
+      <button type="button" class="btn icon sm" id="btnTempoReset" title="กลับความเร็วและคีย์เดิม (1×)" aria-label="กลับ 1×" disabled>1×</button>
+      <span class="tmpprog" id="tmpProg" hidden><span id="tmpProgT">0%</span><button type="button" class="btn icon sm" id="btnTempoCancel" title="ยกเลิกการยืดเสียง" aria-label="ยกเลิก">✕</button></span>
+    </span>
     <button type="button" class="btn icon" id="btnMetroSongs" title="รายการเพลงนอมสด (ชื่อ + BPM)" aria-label="รายการเพลงนอมสด"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
     <button type="button" class="btn icon" id="btnLockBeat" title="จับจังหวะใหม่จากเพลง (BPM + จังหวะ 1)">🎯</button>
     <button type="button" class="btn icon" id="btnTap" title="แตะจังหวะ 1: กดปุ่มนี้แล้วคลิกบนไทม์ไลน์ตรงจังหวะ 1 — หรือกด T ระหว่างเล่นตรงจังหวะ 1">👆</button>
@@ -606,6 +625,7 @@ const studio=createStudio({
   onNewProject(){window.__resetSongFace?.()},
   onMarkers(list){window.__onMarkers?.(list)},
   onSection(sel){window.__onSection?.(sel)}, // Data 1.0.77
+  onTempo(e){window.__onTempo?.(e)}, // Data 1.0.78
   onUnmix(p){const el=document.getElementById('sRecipe');if(!el)return; // 1.0.35: clean-mute render progress
     if(p<0)return;
     // 1.0.55: don't overwrite 🎹/📢/🏠/⭐ status (heard-clean used to hide the preset line)
@@ -1038,6 +1058,28 @@ $('btnProfDel').onclick=()=>{
   saveProfiles(loadProfiles().filter(p=>p.id!==id));fillProfSelect();toast('ลบแล้ว')};
 const SET_DRAFT_IDS=['rNom','rSr','rLoud','rLufs','rGuide','rGuideDb','rFeel','rFlourish','rRate','rAccent','rEndAuto','rOutFmt','chkSnap','chkListenLR','nomVol'];
 SET_DRAFT_IDS.forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=>{markSetDirty();if(id==='rOutFmt'){updateOutFmtHint();updateChPill()}})});
+/* Data 1.0.78 ⏩ tempo without pitch change + key shift (PC desk gate). The BPM box on the left stays nom-only. */
+{const tb=$('tempoBar');
+ if(tb&&desk){tb.hidden=false;
+  const inp=$('tmpBpm'),pct=$('tmpPct'),key=$('tmpKey'),go=$('btnTempoGo'),rst=$('btnTempoReset'),prog=$('tmpProg'),progT=$('tmpProgT');
+  for(let k=-12;k<=12;k++){const o=document.createElement('option');o.value=k;o.textContent=k===0?'คีย์ 0':(k>0?'+':'')+k;key.appendChild(o)}
+  const fmt=v=>String(Math.round(v*100)/100);
+  const showPct=()=>{const i=studio.tempoInfo(),r=(+inp.value||i.bpm)/i.origBpm;pct.textContent=Math.round(r*100)+'%';
+    const bad=r<0.75||r>1.33;pct.classList.toggle('warn',bad);pct.title=bad?'เกิน 0.75–1.33× — คุณภาพเสียงอาจลดลง (ยังทำได้)':'ความเร็วเทียบเพลงต้นฉบับ'};
+  const sync=(force)=>{const i=studio.tempoInfo();if(force||document.activeElement!==inp)inp.value=fmt(i.bpm);if(force||document.activeElement!==key)key.value=String(i.semi);
+    rst.disabled=i.busy||(i.ratio===1&&!i.semi);go.disabled=i.busy;showPct()};
+  window.__syncTempo=sync;
+  window.__onTempo=e=>{
+    if(e.phase==='run'){prog.hidden=false;progT.textContent='⏳ '+Math.round((e.p||0)*100)+'%';go.disabled=rst.disabled=true;return}
+    prog.hidden=true;if(e.phase==='done'||e.phase==='set')setBpmField(studio.tempoInfo().bpm);sync(true)};
+  inp.addEventListener('input',showPct);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go.click()}});
+  go.addEventListener('click',()=>studio.applyTempo(+inp.value,+key.value));
+  rst.addEventListener('click',()=>studio.resetTempo());
+  $('btnTempoCancel').addEventListener('click',()=>studio.cancelTempo());
+  $('bpm').addEventListener('change',()=>sync(false));
+  sync(true);
+ }}
 /* Data 1.0.77 ▭ section editing (PC first — same desk gate as the AI split) + join crossfade in ⚙ (applies at once, not a 💾 draft) */
 {const xf=$('rXfade'),xv=$('rXfadeV');
  const showXf=v=>{if(xf)xf.value=v;if(xv)xv.textContent=v};showXf(studio.getXfade());
@@ -1156,7 +1198,7 @@ window.__onStemMute=()=>{syncMutesFromTracks();$('sRecipe').textContent=muteStat
 function syncMetroBtn(){const on=!!$('chkMetro').checked;$('btnMetro').classList.toggle('on',on);$('metroIco').textContent=on?'🔔':'🔕';$('btnMetro').title=on?'เสียงนอมตอนฟัง: เปิด (คลิกเพื่อปิด)':'เสียงนอมตอนฟัง: ปิดอยู่ (คลิกเพื่อเปิด)'}
 $('chkMetro').addEventListener('change',syncMetroBtn);syncMetroBtn();
 function fmtBpm(b){return String(Math.round((+b||0)*100)/100)}
-function setBpmField(b){const el=$('bpm');if(el)el.value=fmtBpm(b)}
+function setBpmField(b){const el=$('bpm');if(el)el.value=fmtBpm(b);window.__syncTempo?.()}
 function beatToast(g){const low=g.conf!=null&&g.conf<0.9;toast(`นอม ${fmtBpm(g.bpm)} BPM · จังหวะ 1 @ ${(g.t0||0).toFixed(2)}s`+(low?' · ⚠️ จับไม่ค่อยชัด — ฟังแล้วกด 👆 ตรงจังหวะ 1 หรือแก้ BPM':''))}
 document.addEventListener('click',e=>{document.querySelectorAll('details.menu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 /** โปรเจกต์ใหม่: ล้างค่าบนจอของเพลงก่อน — ไม่แตะค่าหลังบ้าน (LUFS, SR, รูปแบบไฟล์, เสียงนอม, โปรไฟล์, สูตรที่เซฟไว้ต่อชื่อเพลง) */
@@ -1329,7 +1371,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.77',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.78',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
