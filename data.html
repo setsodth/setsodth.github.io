@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.76">
+<meta name="bp-data" content="1.0.77">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -350,6 +350,14 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
   .sv-gl span{margin-top:22px}
   .thead.svc .tn input{font-size:12px}
 }
+/* Data 1.0.77 ▭ sections (PC): toolbar group + selected-bars overlay on the lanes */
+.secbar{display:inline-flex;align-items:center;gap:2px;padding:0 2px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.secbar[hidden]{display:none}
+.secbar .btn:disabled{opacity:.35;cursor:default}
+.secbar .seclbl{font-size:11px;color:#64d2ff;white-space:nowrap;min-width:0;max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.secsel{position:absolute;top:0;z-index:6;pointer-events:none;background:rgba(100,210,255,.13);border-left:2px solid #64d2ff;border-right:2px solid #64d2ff;box-sizing:border-box}
+.secsel .seclab{position:sticky;left:4px;display:inline-block;margin:2px 4px;padding:1px 6px;border-radius:999px;background:#64d2ff;color:#06202b;font:700 11px NotoThai,sans-serif}
+.secarm .lanes{cursor:col-resize}
 /* Data 1.0.74 (item 1): level slider on the 📣 cue-lane heads (same tr.vol as the mixer fader) — 32 px tall touch target */
 .thead .lvl{display:inline-flex;align-items:center;gap:2px;flex:1 1 72px;min-width:0;font-size:12px;color:var(--mut);cursor:pointer}
 .thead .lvr{flex:1 1 auto;min-width:44px;width:100%;height:32px;margin:0;padding:0;accent-color:var(--c,#64d2ff);background:transparent;touch-action:pan-y}
@@ -382,6 +390,14 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
     <label class="zoombox" title="ซูมไทม์ไลน์">🔍 <input id="zoom" type="range" min="40" max="200" value="80"></label>
     <button type="button" class="btn icon" id="btnUndo" title="ย้อน (Ctrl+Z)">↶</button>
     <button type="button" class="btn icon" id="btnRedo" title="ทำซ้ำ">↷</button>
+    <span class="secbar" id="secBar" hidden role="group" aria-label="แก้ท่อนเพลง (ทุกเลน)">
+      <button type="button" class="btn icon tog" id="btnSec" aria-pressed="false" title="เลือกท่อน: ลากบนไทม์ไลน์ (ติดห้องตามนอม) · คลิก = 1 ห้อง · ดับเบิลคลิก = ระหว่างหมุด · Esc = ล้าง">▭</button>
+      <button type="button" class="btn icon" id="btnSecSplit" title="ผ่าทุกเลนพร้อมกัน — ที่ขอบท่อนที่เลือก หรือห้องที่หัวเล่น">✂</button>
+      <button type="button" class="btn icon" id="btnSecDup" title="ทำซ้ำท่อน — วางต่อท้ายท่อน เพลงที่เหลือเลื่อนออก" aria-label="ทำซ้ำท่อน" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+      <button type="button" class="btn icon" id="btnSecMove" title="ย้ายท่อนไปห้องที่หัวเล่น (คลิกไม้บรรทัดวางหัวเล่นก่อน)" disabled>⇥</button>
+      <button type="button" class="btn icon" id="btnSecDel" title="ลบท่อน — เพลงที่เหลือเลื่อนมาชิด" disabled>🗑</button>
+      <span class="seclbl" id="secLbl"></span>
+    </span>
     <div class="spacer"></div>
     <details class="menu" id="mnuProj"><summary class="btn icon" title="โปรเจกต์">📁</summary><div class="pop">
       <button type="button" class="btn" id="btnNew">🆕 โปรเจกต์ใหม่</button>
@@ -437,7 +453,8 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
       <b>โปรไฟล์สูตร</b>
       <div class="row"><select id="rProf"><option value="">— เลือก —</option></select><button type="button" class="btn" id="btnProfSave">บันทึกเป็นโปรไฟล์</button><button type="button" class="btn" id="btnProfDel">ลบโปรไฟล์</button></div>
       <b>ไทม์ไลน์</b>
-      <div class="row"><label class="chk"><input type="checkbox" id="chkSnap" checked> สแนปคลิป</label></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="chkSnap" checked> สแนปคลิป</label>
+        <label class="chk" title="ครอสเฟดตรงรอยตัด/รอยต่อท่อน (ผ่า ลบ ย้าย ทำซ้ำ) — ฟังและไฟล์ใช้ค่าเดียวกัน · มีผลทันที">ครอสเฟดรอยต่อ <input id="rXfade" type="range" min="5" max="30" step="1" value="10" style="width:110px;vertical-align:middle"> <b id="rXfadeV">10</b> ms</label></div>
       <p class="credits">แยกเสียงในเครื่องนี้: HT-Demucs 6s (MIT) · DrumSep v2 (inagoy / Gridshift, MIT) ที่เลนกลอง · UVR-MDX-NET KARA 2 (Ultimate Vocal Remover, MIT) ที่เลนร้อง · AudioSep แยกกีตาร์โซโล่/ริธึม (น้ำหนัก Apache-2.0, โค้ด MIT — โหลดครั้งแรก 51 MB) — เครดิตผู้พัฒนาโมเดล</p>
       <div class="set-save">
         <button type="button" class="btn setpri" id="btnSetSave" disabled title="ยืนยันการตั้งค่าที่แก้ไว้">💾 บันทึกการตั้งค่า</button>
@@ -585,9 +602,10 @@ const studio=createStudio({
     document.getElementById('btnRec')?.classList.toggle('on',!!st.recording);
     document.getElementById('pianoRoll').classList.toggle('on',!!(st.tracks[st.sel.track]?.type==='midi'));
   },
-  onProjectLoaded(proj){if(window.__recipeReady)window.__applyProj?.(proj);else window.__pendProj=proj},
+  onProjectLoaded(proj){window.__syncXfade?.();if(window.__recipeReady)window.__applyProj?.(proj);else window.__pendProj=proj},
   onNewProject(){window.__resetSongFace?.()},
   onMarkers(list){window.__onMarkers?.(list)},
+  onSection(sel){window.__onSection?.(sel)}, // Data 1.0.77
   onUnmix(p){const el=document.getElementById('sRecipe');if(!el)return; // 1.0.35: clean-mute render progress
     if(p<0)return;
     // 1.0.55: don't overwrite 🎹/📢/🏠/⭐ status (heard-clean used to hide the preset line)
@@ -1020,6 +1038,26 @@ $('btnProfDel').onclick=()=>{
   saveProfiles(loadProfiles().filter(p=>p.id!==id));fillProfSelect();toast('ลบแล้ว')};
 const SET_DRAFT_IDS=['rNom','rSr','rLoud','rLufs','rGuide','rGuideDb','rFeel','rFlourish','rRate','rAccent','rEndAuto','rOutFmt','chkSnap','chkListenLR','nomVol'];
 SET_DRAFT_IDS.forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=>{markSetDirty();if(id==='rOutFmt'){updateOutFmtHint();updateChPill()}})});
+/* Data 1.0.77 ▭ section editing (PC first — same desk gate as the AI split) + join crossfade in ⚙ (applies at once, not a 💾 draft) */
+{const xf=$('rXfade'),xv=$('rXfadeV');
+ const showXf=v=>{if(xf)xf.value=v;if(xv)xv.textContent=v};showXf(studio.getXfade());
+ if(xf)xf.addEventListener('input',()=>showXf(studio.setXfade(+xf.value)));
+ window.__syncXfade=()=>showXf(studio.getXfade());
+ const bar=$('secBar');
+ if(bar&&desk){bar.hidden=false;
+  const arm=$('btnSec'),lbl=$('secLbl');
+  const paint=sel=>{['btnSecDup','btnSecMove','btnSecDel'].forEach(id=>{const b=$(id);if(b)b.disabled=!sel});
+    const on=studio.secArmed();arm.classList.toggle('on',on);arm.setAttribute('aria-pressed',on?'true':'false');
+    if(lbl)lbl.textContent=sel&&sel.label?sel.label:''};
+  window.__onSection=paint;
+  arm.addEventListener('click',()=>{const on=studio.setSecArm(!studio.secArmed());paint(studio.getSection()?{label:lbl.textContent}:null);
+    toast(on?'▭ ลากบนไทม์ไลน์เพื่อเลือกท่อน (ติดห้อง) · ดับเบิลคลิก = ระหว่างหมุด · Esc ล้าง':'ปิดโหมดเลือกท่อน (ท่อนยังเลือกอยู่) — คลิกไม้บรรทัดวางหัวเล่น แล้วกด ⇥ ย้าย')});
+  $('btnSecSplit').addEventListener('click',()=>studio.sectionSplit());
+  $('btnSecDup').addEventListener('click',()=>studio.sectionDuplicate());
+  $('btnSecMove').addEventListener('click',()=>studio.sectionMove());
+  $('btnSecDel').addEventListener('click',()=>studio.sectionDelete());
+  paint(null);
+ }}
 ['rGuideDb','nomVol'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',markSetDirty)});
 $('rGuideBox').addEventListener('change',markSetDirty);
 $('btnSetSave').onclick=()=>commitSettings();
@@ -1251,7 +1289,7 @@ async function makeDataNow(){
     const title=studio.state.title||'track';
     const sr=r.sr||studio.nativeSr();
     const out=[];
-    const musicDur=Math.max(1,...music.map(tr=>tr.clips.reduce((m,c)=>Math.max(m,(c.dur||0)),0)));
+    const musicDur=Math.max(1,(()=>{const ms=studio.musicStart();let e=0;for(const tr of allMusic)for(const c of tr.clips)e=Math.max(e,(+c.start||0)+(+c.dur||0)-ms);return e})()); // 1.0.77: arrangement end
     try{await studio.loadCiVoices()}catch(e){}
     const padPace=(r.countPace===.5||r.countPace===0.5||r.countPace===2||r.countPace===4)?r.countPace:1;
     const pad=r.ciMode==='pre'?ci*4*(60/bpm)*padPace:0,total=pad+musicDur;
@@ -1291,7 +1329,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.76',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.77',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
