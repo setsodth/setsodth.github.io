@@ -16,7 +16,7 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.165"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.167"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-512.png">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
@@ -855,16 +855,16 @@ body.live #livelist .lvc{font:500 clamp(15px,4.4vw,18px)/1.3 "JetBrains Mono",ui
 <link rel="stylesheet" href="op36.css">
 <style id="v149">
 /* v1.0.149 MUS-27: library/import actions on a second row like #setul .lictl; unfloat ♪ */
-#main>ul:not(#setul)>li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;grid-template-rows:auto;grid-auto-flow:row;grid-auto-columns:unset;column-gap:10px;row-gap:0;align-items:center}
-#main>ul:not(#setul)>li>.pbtn{grid-row:1;grid-column:1;align-self:center}
-#main>ul:not(#setul)>li>.i{grid-row:1;grid-column:2;min-width:0;overflow:hidden;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:8px;align-items:center}
-#main>ul:not(#setul)>li>.i>.th65{float:none;margin:0;width:40px;height:40px;grid-column:1;grid-row:1/4}
+#main>ul:not(#setul)>li{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:row;grid-auto-columns:unset;column-gap:8px;row-gap:4px;align-items:start}
+#main>ul:not(#setul)>li>.pbtn{grid-row:1;grid-column:1;align-self:start}
+#main>ul:not(#setul)>li>.i{grid-row:1;grid-column:2;min-width:0;overflow:hidden;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:8px;align-items:start}
+#main>ul:not(#setul)>li>.i>.th65{float:none;margin:0;width:36px;height:36px;grid-column:1;grid-row:1/4}
 #main>ul:not(#setul)>li>.i>.t,#main>ul:not(#setul)>li>.i>.a,#main>ul:not(#setul)>li>.i>.m{grid-column:2;min-width:0}
-#main>ul:not(#setul)>li>.lictl{grid-row:1;grid-column:3;justify-self:end;align-self:center;display:flex!important;flex-direction:row!important;flex-wrap:nowrap;gap:6px;align-items:center}
+#main>ul:not(#setul)>li>.lictl{grid-row:2;grid-column:2;justify-self:end;display:flex;gap:6px;align-items:center}
 #main>ul:not(#setul)>li>.lictl>button,#main>ul:not(#setul)>li>.lictl>.add{width:40px;min-width:40px;height:40px;min-height:40px!important;padding:0!important;flex:0 0 auto}
-#main[data-v66="F"] ul:not(.fldl)>li{grid-template-columns:56px minmax(0,1fr) auto!important;grid-template-rows:auto}
+#main[data-v66="F"] ul:not(.fldl)>li{grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto}
 #main[data-v66="F"] ul:not(.fldl)>li>.i{grid-row:1;grid-column:2!important}
-#main[data-v66="F"] ul:not(.fldl)>li>.lictl{grid-row:1;grid-column:3;justify-self:end;align-self:center;flex-direction:row!important}
+#main[data-v66="F"] ul:not(.fldl)>li>.lictl{grid-row:2;grid-column:2;justify-self:end}
 #hd.q-all #seg,#hd.q-all .chipw{opacity:.42;transition:opacity .15s}
 #qallh{display:none;font-size:12px;color:#c9c9ce;margin:4px 0 2px;padding:0 4px;line-height:1.35}
 #hd.q-all #qallh{display:block}
@@ -950,7 +950,7 @@ function show(old){if(shown||!document.body)return;shown=1;var d=document.create
 d.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#5a1d00;color:#ffe3cf;padding:12px 16px calc(12px + env(safe-area-inset-top,0px));font:16px/1.45 -apple-system,system-ui,sans-serif;text-align:center');
 var v=ver();d.innerHTML=(old?'\u26a0\ufe0f เครื่องหรือ iPadOS รุ่นนี้เก่าเกินไปสำหรับ SetSod'+(v?' (ตอนนี้ '+esc(v)+')':'')+' \u2014 กรุณาอัปเดตเป็น iPadOS / iOS 14 ขึ้นไป หรือเปิดใน Chrome/Safari เวอร์ชันใหม่':'\u26a0\ufe0f แอปเริ่มทำงานไม่สำเร็จ หน้าจอเลยขึ้นไม่ครบ \u2014 กด "โหลดใหม่" ถ้ายังเป็นอีก ส่งภาพหน้านี้ให้ผู้ดูแล')
 +'<br><button id="bgreload" style="margin:8px 6px 0;padding:8px 18px;border-radius:10px;border:0;font:inherit;background:#ff9f0a;color:#000">โหลดใหม่</button><button id="bgclose" style="margin:8px 6px 0;padding:8px 18px;border-radius:10px;border:1px solid #ffe3cf;font:inherit;background:none;color:inherit">ปิด</button>'
-+'<div style="font:11px/1.3 monospace;opacity:.7;margin-top:8px;word-break:break-all">SetSod 1.0.165 \u00b7 '+esc((navigator.userAgent||'').slice(0,120))+(errs.length?' \u00b7 '+esc(errs[0]).slice(0,200):'')+'</div>';
++'<div style="font:11px/1.3 monospace;opacity:.7;margin-top:8px;word-break:break-all">SetSod 1.0.167 \u00b7 '+esc((navigator.userAgent||'').slice(0,120))+(errs.length?' \u00b7 '+esc(errs[0]).slice(0,200):'')+'</div>';
 document.body.appendChild(d);
 document.getElementById('bgclose').onclick=function(){d.parentNode&&d.parentNode.removeChild(d)};
 document.getElementById('bgreload').onclick=function(){var go=function(){location.reload()};try{if(window.caches&&caches.keys){caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('bp-v')==0}).map(function(x){return caches.delete(x)}))}).then(go,go);return}}catch(e){}go()}}
@@ -961,6 +961,38 @@ function chk(){if(old){show(true);return}if(!built())show(false)}
 setTimeout(function(){if(document.body)chk();else document.addEventListener('DOMContentLoaded',chk)},old?1500:12000);
 })();</script>
 <script type="module" src="app.js"></script>
+<style id="v167">
+/* v1.0.167 MUS-27b: keep library actions on a SECOND row (1.0.149).
+   1.0.155 moved .lictl beside the title (grid-row:1 / column 3) and squeezed
+   the name + chips on a phone / the PC library rail. These rules live
+   in-document (before </body>) and pin placement with !important so a later
+   one-row tweak cannot eat the title width again. Thumbnail stays small. */
+#main>ul:not(#setul)>li{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto!important;grid-auto-flow:row!important;grid-auto-columns:unset!important;column-gap:8px!important;row-gap:4px!important;align-items:start!important}
+#main>ul:not(#setul)>li>.pbtn{grid-row:1!important;grid-column:1!important;align-self:start!important;margin-top:2px}
+#main>ul:not(#setul)>li>.i{grid-row:1!important;grid-column:2!important;min-width:0!important;overflow:hidden!important;display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;column-gap:8px!important;align-items:start!important;width:auto!important;max-width:none!important}
+#main>ul:not(#setul)>li>.i>.th65{float:none!important;margin:0!important;width:36px!important;height:36px!important;grid-column:1!important;grid-row:1/4!important;flex:none!important}
+#main>ul:not(#setul)>li>.i>.t,#main>ul:not(#setul)>li>.i>.a,#main>ul:not(#setul)>li>.i>.m{grid-column:2!important;min-width:0!important;max-width:100%!important}
+#main>ul:not(#setul)>li>.i>.t{font-size:16px!important;font-weight:700!important;line-height:1.3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;white-space:normal!important;word-break:break-word!important;overflow-wrap:anywhere!important}
+#main>ul:not(#setul)>li>.i>.a{font-size:13px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#main>ul:not(#setul)>li>.i>.m{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:3px 6px!important;white-space:normal!important;overflow:visible!important;width:auto!important;max-width:100%!important;font-size:12px!important;line-height:1.35!important}
+#main>ul:not(#setul)>li>.i>.m>*{white-space:nowrap!important;flex:0 0 auto!important;max-width:100%!important;overflow:visible!important;text-overflow:clip!important}
+#main>ul:not(#setul)>li>.i>.m .sb{font-size:11px!important;padding:2px 6px!important;max-width:100%!important}
+#main>ul:not(#setul)>li>.lictl{grid-row:2!important;grid-column:2!important;justify-self:end!important;align-self:center!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:6px!important;align-items:center!important;width:auto!important}
+#main>ul:not(#setul)>li>.lictl>button,#main>ul:not(#setul)>li>.lictl>.add{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;flex:0 0 auto!important}
+#main[data-v66="F"] ul:not(.fldl)>li{grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+#main[data-v66="F"] ul:not(.fldl)>li>.i{grid-row:1!important;grid-column:2!important}
+#main[data-v66="F"] ul:not(.fldl)>li>.lictl{grid-row:2!important;grid-column:2!important;justify-self:end!important}
+/* mini player: title keeps leftover width; hide thumb / shrink chrome on a narrow phone */
+#pl .mini .mi{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+#pl .mini #pt{font-size:15px!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important;max-width:100%!important}
+#pl .mini #psd{max-width:100%!important;overflow:hidden!important}
+#pl .mini #psd .sb{font-size:11px!important;padding:1px 6px!important;max-width:100%!important}
+@media (max-width:500px){
+  #pl .mini .thp{display:none!important}
+  #pl .mini .barb,#pl .mini #exp,#pl .mini #rs831{width:40px!important;min-width:40px!important;height:40px!important;margin-left:0!important}
+  #pl .mini>#big{width:48px!important;height:48px!important;flex:0 0 48px!important}
+}
+</style>
 <script src="imp77.js?v=158"></script></body></html>
 <style>/* v39 PC mode · v1.0.64/74: pin studio tools/graph on ≥900×501 two-pane (not only .pcm; not phone landscape) */
 .ovl.on{display:flex}
