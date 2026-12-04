@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.75">
+<meta name="bp-data" content="1.0.76">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -398,7 +398,7 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
       <b>แทร็ก</b>
       <div class="row"><button type="button" class="btn" id="btnAddAud">+ ช่องเสียงว่าง</button><label class="btn" id="btnAddAudFile" title="ไฟล์ที่ไม่ได้แยก AI จะไม่ถูกส่งเป็นดาต้า">+ นำเข้าไฟล์เสียง<input id="fAudNew" type="file" accept="audio/*" hidden></label><button type="button" class="btn" id="btnAddMidi">+ แทร็ก MIDI</button><button type="button" class="btn" id="btnDraw">วาดโน้ต</button></div>
       <b>ไฟล์</b>
-      <div class="row"><button type="button" class="btn" id="btnMixdown">↓ มิกซ์ดาวน์ WAV</button></div>
+      <div class="row"><button type="button" class="btn" id="btnMixdown" title="มิกซ์ดาวน์เป็นสเตอริโอรวมสำหรับฟังเสมอ · ไฟล์โมโนแยกกด ทำดาต้า">↓ มิกซ์ดาวน์ WAV (สเตอริโอ)</button></div>
     </div></details>
     <details class="menu" id="mnuSet"><summary class="btn icon" title="ตั้งค่าดาต้า">⚙</summary><div class="pop wide">
       <b>นอม</b>
@@ -428,7 +428,7 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
           <option value="-10">−10 LUFS</option>
         </select>
       </div>
-      <p class="credits" id="outFmtHint">ส่งเข้า SetSod เป็นไฟล์โมโนแยก (เพลง + นอม) เสมอ · เลือกสเตอริโอ = มีไฟล์พร้อมใช้ L/R เพิ่มสำหรับหูฟัง</p>
+      <p class="credits" id="outFmtHint">โหมดโมโน: ส่งเข้า SetSod เป็นไฟล์โมโนแยก (เพลง + นอม) · ไม่สร้างไฟล์พร้อมใช้สเตอริโอ — เหมาะสายเดี่ยว/FOH · รูปแบบนี้ใช้กับทำดาต้าเท่านั้น (มิกซ์ดาวน์เป็นสเตอริโอรวมสำหรับฟังเสมอ)</p>
       <div class="row rguide" id="rGuideBox">
         <label class="chk" title="เสียงต้นฉบับเบาๆ ในหูฝั่งนอม จากแทร็กที่ติ๊กข้างๆ (ไม่ขึ้นกับปุ่ม M — ติ๊ก ร้อง = มีเสียงร้องนำ+คอรัสในหูนอมด้วย แม้ปิดร้องนำไว้)"><input type="checkbox" id="rGuide"> ไกด์เบาฝั่งนอม</label>
         <label class="chk"><input type="checkbox" data-guide="drums"> กลอง</label><label class="chk"><input type="checkbox" data-guide="bass"> เบส</label><label class="chk"><input type="checkbox" data-guide="guitar" checked> กีตาร์</label><label class="chk"><input type="checkbox" data-guide="keys"> คีย์</label><label class="chk"><input type="checkbox" data-guide="other"> อื่นๆ</label><label class="chk"><input type="checkbox" data-guide="vocals" checked> ร้อง</label>
@@ -557,7 +557,7 @@ if(!desk)document.getElementById('gate').classList.add('on');
 let gpuF16=false;
 (async()=>{try{const p=navigator.gpu?.requestAdapter?.();if(!p)return;const a=await Promise.race([p,new Promise(r=>setTimeout(()=>r(null),2000))]);gpuF16=!!(a&&a.features?.has('shader-f16'))}catch(e){}})();
 
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._);toast._=setTimeout(()=>t.classList.remove('on'),2800)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');window.__lastToast=m;(window.__toasts||(window.__toasts=[])).push(m);clearTimeout(toast._);toast._=setTimeout(()=>t.classList.remove('on'),2800)}
 function fmtMmSs(sec){sec=Math.max(0,+sec||0);const m=Math.floor(sec/60),s=Math.round(sec%60);return m+':'+String(s).padStart(2,'0')}
 
 /* Own version line — independent of SetSod APPV / APK */
@@ -994,8 +994,8 @@ function commitSettings(msg){
 function updateOutFmtHint(){
   const h=$('outFmtHint'),fmt=$('rOutFmt')?.value||'dual';if(!h)return;
   h.textContent=fmt==='mono'
-    ?'โหมดโมโน: ส่งเข้า SetSod เป็นไฟล์โมโนแยก (เพลง + นอม) · ไม่สร้างไฟล์พร้อมใช้สเตอริโอ — เหมาะสายเดี่ยว/FOH'
-    :'โหมดสเตอริโอ dual-mono: ข้างหนึ่งเพลงโมโน อีกข้างนอม · ส่ง SetSod เป็นโมโนแยก + มีปุ่ม ⬇ ไฟล์พร้อมใช้ (แนะนำ IEM)';
+    ?'โหมดโมโน: ส่งเข้า SetSod เป็นไฟล์โมโนแยก (เพลง + นอม) · ไม่สร้างไฟล์พร้อมใช้สเตอริโอ — เหมาะสายเดี่ยว/FOH · รูปแบบนี้ใช้กับทำดาต้าเท่านั้น (มิกซ์ดาวน์เป็นสเตอริโอรวมสำหรับฟังเสมอ)'
+    :'โหมดสเตอริโอ dual-mono: ข้างหนึ่งเพลงโมโน อีกข้างนอม · ส่ง SetSod เป็นโมโนแยก + มีปุ่ม ⬇ ไฟล์พร้อมใช้ (แนะนำ IEM) · รูปแบบนี้ใช้กับทำดาต้าเท่านั้น (มิกซ์ดาวน์เป็นสเตอริโอรวมสำหรับฟังเสมอ)';
 }
 function updateChPill(){
   const pill=$('chPill'),txt=$('chPillTxt');if(!pill||!txt)return;
@@ -1206,6 +1206,25 @@ async function sendStemsToSetsod(files,meta){
     catch(e){toast('เปิดแท็บ SetSod ไว้ แล้วกดส่งอีกครั้ง')}},1800);
 }
 
+// 1.0.76: ⬇ export files — <a download> on PC/Android; iOS/iPad uses the share sheet (Safari ignores download=).
+function isiOSShare(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&(navigator.maxTouchPoints||0)>1)}
+async function dlExportFile(file,ev){
+  const f=file instanceof File?file:new File([file],(file&&file.name)||'export.wav',{type:(file&&file.type)||'audio/wav'});
+  if(isiOSShare()){
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){if(ev)ev.preventDefault();await navigator.share({files:[f],title:f.name});return true}}
+    catch(e){if(e&&e.name==='AbortError'){if(ev)ev.preventDefault();return true}}
+  }
+  if(ev&&ev.currentTarget&&ev.currentTarget.hasAttribute('download')&&ev.currentTarget.href)return false;
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.rel='noopener';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return true}
+function addExportDl(parent,file,id,label){
+  const a=document.createElement('a');a.className='btn';a.id=id;a.textContent=label;a.download=file.name;
+  a.href=URL.createObjectURL(file);a.rel='noopener';
+  a.addEventListener('click',ev=>dlExportFile(file,ev));
+  if(parent.lastChild)parent.appendChild(document.createTextNode(' '));
+  parent.appendChild(a);return a}
+window.__dlExportFile=dlExportFile;
+
 async function makeDataNow(){
   if(!desk){toast('ใช้พีซีเท่านั้น');return}
   if(_setDirty){toast('กด 💾 บันทึกการตั้งค่าก่อน แล้วค่อยทำดาต้า');const m=$('mnuSet');if(m)m.open=true;return}
@@ -1272,7 +1291,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.75',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.76',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
@@ -1283,7 +1302,8 @@ async function makeDataNow(){
     sEl.textContent=`ส่ง ${out.length} ไฟล์ (${fmtLab}) · นอม${nomSide==='R'?'ขวา':'ซ้าย'}${r.rate===2?' ทุก 2 จังหวะ':''} · ${r.ciMode==='over'?'นับทับอินโทร':'นับก่อนเพลง'} ${ci} · ${feelTh} · ${Math.round(sr/100)/10}k${report&&report.lufs!=null?' · '+report.lufs.toFixed(1)+' LUFS':''} · ${markerStatus()} (~${mb}MB) `;
     {const nSay=Object.values(sayCount).reduce((a,b)=>a+b,0);if(nSay)sEl.textContent+=`· 📣 ${nSay} คำในช่องนอม `;
      if(r.guide&&r.guide.on&&r.guide.stems.length)sEl.textContent+=`· ⚠️ ไกด์เบาฝั่งนอมเปิดอยู่ (${r.guide.stems.join('+')}) — หูนอมจะได้ยินแทร็กนี้แม้กด M `}
-    if(dualFile){const a=document.createElement('a');a.className='btn';a.id='dlDual';a.textContent='⬇ ไฟล์พร้อมใช้ (สเตอริโอ)';a.download=dualFile.name;a.href=URL.createObjectURL(dualFile);sEl.appendChild(a)}
+    if(dualFile)addExportDl(sEl,dualFile,'dlDual','⬇ ไฟล์พร้อมใช้ (สเตอริโอ)');
+    if(!wantDual){addExportDl(sEl,out[0],'dlMonoMusic','⬇ เพลง · โมโน');addExportDl(sEl,out[1],'dlMonoNom','⬇ คลิก นอม · โมโน')}
     updateChPill();
   }catch(e){toast('❌ '+(e.message||e));$('sRecipe').textContent='❌ ส่งไม่สำเร็จ'}
   finally{$('btnMakeData').disabled=false}
