@@ -16,7 +16,7 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.167"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.168"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-512.png">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
@@ -241,7 +241,7 @@ li.dragging{position:relative;z-index:5;opacity:.9;box-shadow:0 8px 24px rgba(0,
  header .tabs{position:fixed;left:0;top:0;bottom:0;width:var(--rail);box-sizing:border-box;display:flex!important;flex-direction:column;gap:6px;
   padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));background:#0b0b0f;border-right:1px solid var(--line);z-index:60}
  header .tab{flex:1;min-height:0!important;font-size:12px!important;padding:2px!important}header .tab .ti{font-size:20px}
- #hd{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center}#hd .chipw{grid-column:1/-1}
+ #hd{display:grid;grid-template-columns:1fr;gap:6px;align-items:center}#hd .chipw{grid-column:1/-1}
  #seg{margin-top:0}#seg button{min-height:38px;font-size:14px;padding:4px 10px}
  #q{min-height:38px!important;height:38px;font-size:15px;margin:0!important}
  .chips button{min-height:36px;font-size:14px;padding:4px 12px}
@@ -865,7 +865,7 @@ body.live #livelist .lvc{font:500 clamp(15px,4.4vw,18px)/1.3 "JetBrains Mono",ui
 #main[data-v66="F"] ul:not(.fldl)>li{grid-template-columns:56px minmax(0,1fr)!important;grid-template-rows:auto auto}
 #main[data-v66="F"] ul:not(.fldl)>li>.i{grid-row:1;grid-column:2!important}
 #main[data-v66="F"] ul:not(.fldl)>li>.lictl{grid-row:2;grid-column:2;justify-self:end}
-#hd.q-all #seg,#hd.q-all .chipw{opacity:.42;transition:opacity .15s}
+#left.q-all #seg,#hd.q-all #seg,#hd.q-all .chipw{opacity:.42;transition:opacity .15s}
 #qallh{display:none;font-size:12px;color:#c9c9ce;margin:4px 0 2px;padding:0 4px;line-height:1.35}
 #hd.q-all #qallh{display:block}
 .qcat{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#2a2a36;color:#ddd;margin-right:4px;white-space:nowrap;vertical-align:middle}
@@ -901,8 +901,9 @@ body.sheet-open #bp-top{bottom:calc(78px + env(safe-area-inset-bottom))}
 <div id="left">
 <header>
 <div class="tabs"><button class="tab on" data-v="P" aria-label="คลังเพลง" title="คลังเพลง"><span class="ti"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="M15.5 5.2l3.8-1 3.2 15.6-3.8 1z"/></svg></span><span class="tl16" data-noi18n>คลัง</span></button><button class="tab" data-v="S" aria-label="ลิสต์คืนนี้" title="ลิสต์คืนนี้"><span class="ti"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg></span><span class="tl16" data-noi18n>คืนนี้</span></button><button class="tab" data-v="M" aria-label="เมโทรนอม" title="เมโทรนอม"><span class="ti"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"/><path d="M12 16l5-10"/><path d="M7.5 15h9"/></svg></span><span class="tl16" data-noi18n>Metronome</span></button><button class="tab" data-v="F" aria-label="นำเข้าเพลง" title="นำเข้าเพลง"><span class="ti"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 9.5L12 14l4.5-4.5"/><path d="M3 14v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg></span><span class="tl16" data-noi18n>Import</span></button></div>
-<div id="hd"><div id="seg"></div><span class="qw16"><input id="q" type="search" placeholder="ค้นชื่อเพลง / ศิลปิน / ชื่อไฟล์"><button type="button" id="qf16" aria-label="ตัวกรองหมวด" title="ตัวกรองหมวด"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></button></span><div id="qallh" class="qallh" hidden>🔍 ค้นทุกหมวด — แท็บและชิปไม่จำกัดผลลัพธ์ · ล้างช่องค้นหาเพื่อกลับหมวดที่เลือก</div><div class="chipw"><div class="chips" id="chips"></div></div></div>
+<div id="seg" role="tablist" aria-label="จังหวะ"></div>
 </header>
+<div id="hd"><span class="qw16"><input id="q" type="search" placeholder="ค้นชื่อเพลง / ศิลปิน / ชื่อไฟล์"><button type="button" id="qf16" aria-label="ตัวกรองหมวด" title="ตัวกรองหมวด"><svg class="ic16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></button></span><div id="qallh" class="qallh" hidden>🔍 ค้นทุกหมวด — แท็บและชิปไม่จำกัดผลลัพธ์ · ล้างช่องค้นหาเพื่อกลับหมวดที่เลือก</div><div class="chipw"><div class="chips" id="chips"></div></div></div>
 <div id="qb" style="display:none;background:#5a1d00;color:#ffd0b0;padding:10px 14px;font-size:16px"></div>
 <div id="main"></div>
 </div>
@@ -950,7 +951,7 @@ function show(old){if(shown||!document.body)return;shown=1;var d=document.create
 d.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#5a1d00;color:#ffe3cf;padding:12px 16px calc(12px + env(safe-area-inset-top,0px));font:16px/1.45 -apple-system,system-ui,sans-serif;text-align:center');
 var v=ver();d.innerHTML=(old?'\u26a0\ufe0f เครื่องหรือ iPadOS รุ่นนี้เก่าเกินไปสำหรับ SetSod'+(v?' (ตอนนี้ '+esc(v)+')':'')+' \u2014 กรุณาอัปเดตเป็น iPadOS / iOS 14 ขึ้นไป หรือเปิดใน Chrome/Safari เวอร์ชันใหม่':'\u26a0\ufe0f แอปเริ่มทำงานไม่สำเร็จ หน้าจอเลยขึ้นไม่ครบ \u2014 กด "โหลดใหม่" ถ้ายังเป็นอีก ส่งภาพหน้านี้ให้ผู้ดูแล')
 +'<br><button id="bgreload" style="margin:8px 6px 0;padding:8px 18px;border-radius:10px;border:0;font:inherit;background:#ff9f0a;color:#000">โหลดใหม่</button><button id="bgclose" style="margin:8px 6px 0;padding:8px 18px;border-radius:10px;border:1px solid #ffe3cf;font:inherit;background:none;color:inherit">ปิด</button>'
-+'<div style="font:11px/1.3 monospace;opacity:.7;margin-top:8px;word-break:break-all">SetSod 1.0.167 \u00b7 '+esc((navigator.userAgent||'').slice(0,120))+(errs.length?' \u00b7 '+esc(errs[0]).slice(0,200):'')+'</div>';
++'<div style="font:11px/1.3 monospace;opacity:.7;margin-top:8px;word-break:break-all">SetSod 1.0.168 \u00b7 '+esc((navigator.userAgent||'').slice(0,120))+(errs.length?' \u00b7 '+esc(errs[0]).slice(0,200):'')+'</div>';
 document.body.appendChild(d);
 document.getElementById('bgclose').onclick=function(){d.parentNode&&d.parentNode.removeChild(d)};
 document.getElementById('bgreload').onclick=function(){var go=function(){location.reload()};try{if(window.caches&&caches.keys){caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('bp-v')==0}).map(function(x){return caches.delete(x)}))}).then(go,go);return}}catch(e){}go()}}
@@ -991,6 +992,86 @@ setTimeout(function(){if(document.body)chk();else document.addEventListener('DOM
   #pl .mini .thp{display:none!important}
   #pl .mini .barb,#pl .mini #exp,#pl .mini #rs831{width:40px!important;min-width:40px!important;height:40px!important;margin-left:0!important}
   #pl .mini>#big{width:48px!important;height:48px!important;flex:0 0 48px!important}
+}
+</style>
+<style id="v168">
+/* v1.0.168 MUS-30: pin tab bar + tempo tabs; search/chips/hide-band hide on scroll-down
+   and slide back under the pin on a slight scroll-up. CSS sticky + rAF direction toggle. */
+#left>header{position:sticky;top:0;z-index:22;background:rgb(11,11,15);
+  padding:calc(8px + env(safe-area-inset-top)) 12px 6px;border-bottom:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(255,255,255,.04)}
+#left>#hd{position:sticky;top:var(--libpin-h,0px);z-index:21;background:rgb(11,11,15);
+  padding:0 12px 8px;margin:0;box-sizing:border-box;width:100%;
+  transition:transform .2s ease,opacity .18s ease;will-change:transform;
+  border-bottom:1px solid transparent}
+#left>#hd .qw16{display:block;min-width:0}
+body.lib-tools-hide #left>#hd{
+  transform:translateY(calc(-100% - 6px));
+  opacity:0;pointer-events:none;border-bottom-color:transparent}
+body.lib-q-lock #left>#hd,body.lib-tools-hide.lib-q-lock #left>#hd{
+  transform:none!important;opacity:1!important;pointer-events:auto!important}
+/* slimmer tempo tabs once the list has been scrolled (pin is compact) */
+body.lib-pin-slim #seg{margin-top:4px!important;padding:2px 3px!important;gap:3px!important}
+body.lib-pin-slim #seg button{min-height:30px!important;font-size:12px!important;padding:2px 6px!important;line-height:1.15}
+/* phone landscape + iPad / short pin */
+@media (orientation:landscape) and (max-height:500px){
+  #left>header{padding:4px 10px 4px}
+  #seg button{min-height:32px!important;font-size:13px!important;padding:2px 8px!important}
+  body.lib-pin-slim #seg button{min-height:26px!important;font-size:12px!important}
+  #left>#hd{padding:0 10px 6px}
+  #q{min-height:36px!important;height:36px}
+}
+@media (min-width:768px) and (min-height:501px){
+  #left>header{padding:calc(4px + env(safe-area-inset-top)) 10px 2px}
+  #left .tabs .tab{min-height:44px!important;padding:2px 1px!important}
+  #left .tabs .tab .ti{font-size:18px}
+  #left .tabs .tab .tl16{font-size:11px}
+  #seg{margin-top:4px}
+  #seg button{min-height:30px!important;font-size:13px!important;padding:2px 6px!important}
+  body.lib-pin-slim #seg button{min-height:26px!important}
+}
+/* last library row must clear the bottom mini-player (phone / short landscape) */
+body.op18:not(.live) #main>ul:not(#setul){padding-bottom:calc(var(--mini) + 28px + env(safe-area-inset-bottom))}
+@media (min-width:900px) and (min-height:501px){
+  body.op18:not(.live) #main>ul:not(#setul){padding-bottom:28px}
+}
+/* online-row download lives in .lictl — keep the meta line text-only */
+#main>ul:not(#setul)>li>.i>.m [data-dl]{display:none!important}
+#main>ul:not(#setul)>li>.lictl [data-dl]{display:inline-flex!important;align-items:center;justify-content:center}
+/* iOS: keep sticky header attached to the visual top; keyboard must not jump the pin */
+@supports (-webkit-touch-callout:none){
+  #left>header{top:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  #left>#hd{top:var(--libpin-h,0px);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+}
+
+/* v1.0.168: #left is the scroller on phone/narrow too so CSS sticky works on iOS Safari
+   (overflow-x:hidden on html/body from 1.0.26 page-scroll makes position:sticky a no-op).
+   Overlays (#op-overlay, live sheet) stay their own scrollers. */
+@media (max-width:899px), (orientation:landscape) and (max-height:500px){
+  html.op18:not(.op18-live),
+  html.op18:not(.op18-live) body,
+  body.op18:not(.live){
+    overflow:hidden !important;
+    height:100% !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+  }
+  html body.op18:not(.live) #left{
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    height:100% !important;
+    max-height:100% !important;
+    min-height:0 !important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    padding-bottom:calc(var(--mini) + 28px + env(safe-area-inset-bottom));
+    box-sizing:border-box;
+  }
+  html body.op18:not(.live) #main{
+    overflow:visible !important;
+    height:auto !important;
+    max-height:none !important;
+  }
 }
 </style>
 <script src="imp77.js?v=158"></script></body></html>
