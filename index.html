@@ -16,7 +16,7 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.168"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.169"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-512.png">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
@@ -305,7 +305,7 @@ input,select,textarea{font-size:16px!important}
 #toast.ok{background:#0f3a1c;color:#d6ffe0;border-color:#30d158}
 .sw{position:relative;display:block;width:100%}.sw>input{width:100%;box-sizing:border-box;padding-right:46px!important}
 .sclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0!important;padding:0!important;border-radius:50%;border:0;background:#3a3d45;color:#fff;font-size:16px;line-height:34px;display:none;z-index:2}
-.sw.has .sclr{display:block}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.sw.has .sclr{display:block}input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none!important;appearance:none!important;display:none!important}
 #hd .sw{min-width:0}
 .beatcard .brow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.beatcard .brow button{min-height:40px;font-size:14px;padding:2px 4px}
 #btap.hit{background:linear-gradient(180deg,#6d5cff,#4234c9)}
@@ -1074,6 +1074,20 @@ body.op18:not(.live) #main>ul:not(#setul){padding-bottom:calc(var(--mini) + 28px
   }
 }
 </style>
+<style id="v169">
+/* v1.0.169: hide the native type=search ✕ (Android WebView/Chrome often ignores the weaker rule). Keep the app's #dd-qx / .sclr. */
+input[type=search]::-webkit-search-cancel-button,
+input[type=search]::-webkit-search-decoration,
+input[type=search]::-webkit-search-results-button,
+input[type=search]::-webkit-search-results-decoration,
+#op-dualui .dd-sbox input::-webkit-search-cancel-button,
+#op-dualui .dd-sbox input::-webkit-search-decoration{
+  -webkit-appearance:none!important;appearance:none!important;display:none!important;width:0!important;height:0!important
+}
+#op-dualui .dd-qx[hidden]{display:none!important}
+#op-dualui .dd-sbox .sw .sclr{display:none!important} /* belt: #dd-q must not get a second app ✕ */
+</style>
+
 <script src="imp77.js?v=158"></script></body></html>
 <style>/* v39 PC mode · v1.0.64/74: pin studio tools/graph on ≥900×501 two-pane (not only .pcm; not phone landscape) */
 .ovl.on{display:flex}
