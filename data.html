@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.79">
+<meta name="bp-data" content="1.0.80">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -219,8 +219,12 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
 .menu .pop{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:#151b22;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:260px;box-shadow:0 10px 30px #000a}
 .menu .pop.wide{min-width:520px}
 @media (max-width:640px){
-  .menu .pop.wide{left:0;right:auto;min-width:0;width:min(520px,calc(100vw - 16px));max-height:72vh;overflow:auto}
+  .menu .pop.wide{min-width:0;width:min(520px,calc(100vw - 16px));max-height:72vh;overflow:auto}
 }
+/* Data 1.0.80 ⚙ 📁 ⋯ menus: never run off the screen — width ≤ viewport − 16 px; fitMenuPop() shifts the panel sideways into the viewport */
+.menu .pop{max-width:calc(100vw - 16px);overscroll-behavior:contain}
+.menu .pop .row>*{max-width:100%}
+.menu .pop select{max-width:100%}
 .menu .pop b{font-size:11px;color:var(--acc);margin-top:4px}
 .menu .pop .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .menu .pop input[type=number]{width:56px;background:#0c0f14;border:1px solid var(--line);border-radius:6px;color:var(--tx);padding:2px 4px}
@@ -710,7 +714,25 @@ $('chkStemCache').onchange=e=>{try{localStorage.setItem('ssd-stemcache',e.target
 $('btnCacheClr').onclick=async()=>{if(!confirm('ล้างสเต็มที่เก็บไว้ในเครื่องนี้?\nเพลงที่เปิดครั้งหน้าจะแยกใหม่ (โมเดล AI ยังอยู่)'))return;await SC.clearStems();await refreshCache();toast('🗑 ล้างสเต็มที่เก็บไว้แล้ว')};
 $('btnModelClr').onclick=async()=>{if(aiBusy)return toast('รอให้แยกเพลงนี้เสร็จก่อน');if(!confirm('ลบโมเดล AI ที่โหลดไว้?\nครั้งหน้าที่แยกเพลงต้องโหลดใหม่ (140–676 MB)'))return;await SC.clearModels();await refreshCache();toast('🗑 ลบโมเดล AI แล้ว')};
 $('mnuCache').addEventListener('toggle',()=>{const m=$('mnuCache'),pp=m.querySelector('.pop');if(!m.open)return;refreshCache();
-  pp.style.left='0px';const r=pp.getBoundingClientRect(),vw=document.documentElement.clientWidth;if(r.right>vw-8)pp.style.left=Math.round(vw-8-r.right)+'px'}); // keep the menu on screen (390 px)
+  fitMenuPop(m)}); // keep the menu on screen (390 px) — Data 1.0.80: shared with 📁 ⋯ ⚙
+/* ===== Data 1.0.80: toolbar menus (📁 ⋯ ⚙ 💾) always fully inside the viewport =====
+   ≤640 px the ⚙ panel was left-anchored to its button (left:0) although the button sits near the right edge → its right part ran off the screen.
+   📁 ⋯ are right-anchored (right:0) → on narrow phones their left part ran off the left edge. Now: reset to the CSS anchor, measure, and shift the
+   panel so left ≥ 8 and right ≤ viewport − 8; too tall → max-height to the space below the button and scroll inside. Re-fits on resize / rotate. */
+function fitMenuPop(m){const pp=m&&m.querySelector(':scope > .pop');if(!pp||!m.open)return;
+  const M=8,vw=document.documentElement.clientWidth,vv=window.visualViewport,vh=vv?vv.height:innerHeight,vTop=vv?vv.offsetTop:0;
+  pp.style.left='';pp.style.right='';pp.style.top='';pp.style.bottom='';pp.style.maxHeight='';pp.style.minWidth='';
+  pp.style.width='';
+  if(pp.getBoundingClientRect().width>vw-2*M){pp.style.minWidth='0px';pp.style.width=(vw-2*M)+'px'}
+  const mr=m.getBoundingClientRect();let r=pp.getBoundingClientRect();
+  let want=r.left;if(want+r.width>vw-M)want=vw-M-r.width;if(want<M)want=M;
+  if(Math.abs(want-r.left)>0.5)pp.style.left=Math.round(want-mr.left)+'px';
+  r=pp.getBoundingClientRect();const below=vTop+vh-M-r.top;
+  if(r.height>below&&below>120){pp.style.maxHeight=Math.floor(below)+'px';pp.style.overflowY='auto'}}
+function fitOpenMenus(){document.querySelectorAll('details.menu[open]').forEach(fitMenuPop)}
+document.querySelectorAll('details.menu').forEach(d=>{if(d.id!=='mnuCache')d.addEventListener('toggle',()=>fitMenuPop(d))});
+addEventListener('resize',fitOpenMenus);addEventListener('orientationchange',()=>setTimeout(fitOpenMenus,150));
+if(window.visualViewport)visualViewport.addEventListener('resize',fitOpenMenus);
 refreshCache().catch(()=>{});
 /* Data 1.0.79 ➕ songs: queued files are split one by one (each with its own 💾 cache entry) and appended to the timeline */
 let aiAppend=false;const aiQueue=[];
@@ -1434,7 +1456,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.79',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.80',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null,...(guide.tm?{tm:guide.tm,songs:guide.tm.length}:{})};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
