@@ -16,7 +16,7 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.169"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.170"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-512.png">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
@@ -951,7 +951,7 @@ function show(old){if(shown||!document.body)return;shown=1;var d=document.create
 d.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#5a1d00;color:#ffe3cf;padding:12px 16px calc(12px + env(safe-area-inset-top,0px));font:16px/1.45 -apple-system,system-ui,sans-serif;text-align:center');
 var v=ver();d.innerHTML=(old?'\u26a0\ufe0f เครื่องหรือ iPadOS รุ่นนี้เก่าเกินไปสำหรับ SetSod'+(v?' (ตอนนี้ '+esc(v)+')':'')+' \u2014 กรุณาอัปเดตเป็น iPadOS / iOS 14 ขึ้นไป หรือเปิดใน Chrome/Safari เวอร์ชันใหม่':'\u26a0\ufe0f แอปเริ่มทำงานไม่สำเร็จ หน้าจอเลยขึ้นไม่ครบ \u2014 กด "โหลดใหม่" ถ้ายังเป็นอีก ส่งภาพหน้านี้ให้ผู้ดูแล')
 +'<br><button id="bgreload" style="margin:8px 6px 0;padding:8px 18px;border-radius:10px;border:0;font:inherit;background:#ff9f0a;color:#000">โหลดใหม่</button><button id="bgclose" style="margin:8px 6px 0;padding:8px 18px;border-radius:10px;border:1px solid #ffe3cf;font:inherit;background:none;color:inherit">ปิด</button>'
-+'<div style="font:11px/1.3 monospace;opacity:.7;margin-top:8px;word-break:break-all">SetSod 1.0.168 \u00b7 '+esc((navigator.userAgent||'').slice(0,120))+(errs.length?' \u00b7 '+esc(errs[0]).slice(0,200):'')+'</div>';
++'<div style="font:11px/1.3 monospace;opacity:.7;margin-top:8px;word-break:break-all">SetSod 1.0.170 \u00b7 '+esc((navigator.userAgent||'').slice(0,120))+(errs.length?' \u00b7 '+esc(errs[0]).slice(0,200):'')+'</div>';
 document.body.appendChild(d);
 document.getElementById('bgclose').onclick=function(){d.parentNode&&d.parentNode.removeChild(d)};
 document.getElementById('bgreload').onclick=function(){var go=function(){location.reload()};try{if(window.caches&&caches.keys){caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('bp-v')==0}).map(function(x){return caches.delete(x)}))}).then(go,go);return}}catch(e){}go()}}
@@ -1088,7 +1088,13 @@ input[type=search]::-webkit-search-results-decoration,
 #op-dualui .dd-sbox .sw .sclr{display:none!important} /* belt: #dd-q must not get a second app ✕ */
 </style>
 
-<script src="imp77.js?v=158"></script></body></html>
+<script src="imp77.js?v=158"></script><style>/* v1.0.170: empty named list → add-songs state */
+.snc-empty{padding:14px 10px;text-align:center}.snc-empty .snc-ic{font-size:26px;line-height:1}.snc-empty .snc-t{font-size:15px;font-weight:700;margin:6px 0 2px}.snc-empty .snc-s{opacity:.75;margin-bottom:10px}
+.snc-add{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:#ff9f0a;color:#000;font:inherit;font-weight:800;cursor:pointer}
+#setul li.empty .snc-empty{list-style:none;grid-column:1/-1;width:100%;box-sizing:border-box}
+#main #setul>li.empty{grid-template-columns:minmax(0,1fr)!important;display:block!important}
+</style>
+</body></html>
 <style>/* v39 PC mode · v1.0.64/74: pin studio tools/graph on ≥900×501 two-pane (not only .pcm; not phone landscape) */
 .ovl.on{display:flex}
 /* Fallback — pcmCss() in app.js is authoritative (last-word). */
