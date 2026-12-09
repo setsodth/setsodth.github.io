@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.80">
+<meta name="bp-data" content="1.0.84">
 <title>SetSod Data Studio</title>
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="favicon-data.png" sizes="64x64" type="image/png">
+<link rel="icon" href="data-icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="data-icon-512.png">
 <style>
 @font-face{font-family:NotoThai;src:url(fonts/noto-sans-thai-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:JetMono;src:url(fonts/jetbrains-mono-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -37,8 +39,13 @@ body{display:flex;flex-direction:column;height:100vh}
 .mvol output{font:600 12px JetMono,ui-monospace,monospace;color:var(--tx);min-width:4.6ch;text-align:right}
 .mvol .btn{min-height:28px;padding:0 8px}
 .top .spacer{flex:1 1 40px;min-width:8px}
-.brand{font-size:16px;font-weight:700;letter-spacing:-.02em;flex:0 0 auto}
-.brand small{display:none} /* save horizontal room — version pill already shows Data */}
+.brand{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;text-decoration:none;color:inherit;min-width:0;padding:2px 2px 2px 0;border-radius:10px}
+.brand:hover .brand-word b{color:#c8f5e0}
+.brand-mark{width:38px;height:38px;border-radius:11px;flex:0 0 38px;object-fit:cover;box-shadow:0 3px 12px rgba(0,0,0,.55),0 0 0 1px rgba(61,186,138,.28);background:#14181c}
+.brand-word{display:flex;flex-direction:column;line-height:1.05;min-width:0;gap:1px}
+.brand-word b{font-size:15px;font-weight:800;letter-spacing:-.03em;color:#e8edf1;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+.brand-word span{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.brand small{display:none} /* save horizontal room — version pill already shows Data */
 .verpill{font-family:JetMono,ui-monospace,monospace;font-size:11px;color:var(--acc);border:1px solid #2a4a3c;background:#12201a;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .verpill b{font-weight:600}
 .spacer{flex:1}
@@ -399,7 +406,10 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
 <div class="wn" id="dataWn"></div>
 <div class="shell" id="app">
   <header class="top">
-    <div class="brand">SetSod Data</div>
+    <a class="brand" href="data.html" aria-label="SetSod Data">
+      <img class="brand-mark" src="setsod-mark.png" width="38" height="38" alt="" decoding="async">
+      <span class="brand-word"><b>SetSod</b><span>Data</span></span>
+    </a>
     <span class="verpill" id="dataVer" title="เวอร์ชัน SetSod Data (แยกจากแอป SetSod)">Data <b>—</b></span>
     <button type="button" class="btn icon" id="btnPlay" title="เล่น/หยุดชั่วคราว (Space)">▶</button>
     <button type="button" class="btn icon" id="btnStop" title="หยุด กลับต้นเพลง">■</button>
