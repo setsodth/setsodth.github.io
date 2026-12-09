@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.84">
+<meta name="bp-data" content="1.0.85">
 <title>SetSod Data Studio</title>
-<link rel="icon" href="favicon-data.png" sizes="64x64" type="image/png">
-<link rel="icon" href="data-icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="data-icon-512.png">
+<link rel="icon" href="favicon-mixer.png?v=1.0.85" sizes="64x64" type="image/png">
+<link rel="icon" href="data-icon-mixer-192.png?v=1.0.85" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="data-icon-mixer-512.png?v=1.0.85">
+<script>
+/* Data 1.0.85: new mixer filenames + ?v= — Chrome often ignores query alone on favicons */
+(function(){var v=(document.querySelector('meta[name="bp-data"]')||{}).content||'';if(!v)return;
+ document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))});
+})();
+</script>
 <style>
 @font-face{font-family:NotoThai;src:url(fonts/noto-sans-thai-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:JetMono;src:url(fonts/jetbrains-mono-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -407,7 +413,7 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
 <div class="shell" id="app">
   <header class="top">
     <a class="brand" href="data.html" aria-label="SetSod Data">
-      <img class="brand-mark" src="setsod-mark.png" width="38" height="38" alt="" decoding="async">
+      <img class="brand-mark" src="setsod-mark-mixer.png?v=1.0.85" width="38" height="38" alt="" decoding="async">
       <span class="brand-word"><b>SetSod</b><span>Data</span></span>
     </a>
     <span class="verpill" id="dataVer" title="เวอร์ชัน SetSod Data (แยกจากแอป SetSod)">Data <b>—</b></span>
