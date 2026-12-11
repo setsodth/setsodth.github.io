@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0f1014">
+<title>คู่มือ SetSod</title>
+<style>
+@font-face{font-family:"Noto Sans Thai";src:url(../fonts/noto-sans-thai-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{background:#0f1014;color:#e9e9ee;-webkit-text-size-adjust:100%;scroll-behavior:auto}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.65 "Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;background:#0f1014;overflow-x:hidden;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
+a{color:#ffb020}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}
+.sub{color:#a9a9b3;font-size:15px;margin:0 0 14px}
+.back{display:none;margin:4px 0 10px}.solo .back{display:inline-block}
+#toc{background:#17181e;border:1px solid #2a2a36;border-radius:16px;padding:12px 12px 6px;margin:12px 0 22px;scroll-margin-top:8px}
+#toc h2{margin:0 0 8px;font-size:19px}
+#toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px}
+@media (min-width:620px){#toc ol{grid-template-columns:1fr 1fr}}
+#toc a{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 10px;border-radius:12px;background:#1f2027;color:#f2f2f5;text-decoration:none;font-weight:600;font-size:16px;line-height:1.3}
+#toc a:active{background:#2b2c35}
+.n{flex:none;display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:#ff9f0a;color:#111;font-weight:800;font-size:14px;margin-right:2px}
+section{border-top:1px solid #262733;padding-top:14px;margin-top:20px;scroll-margin-top:8px}
+section h2{display:flex;align-items:center;gap:10px;font-size:21px;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:18px 0 6px;color:#ffd38a}
+p,li{overflow-wrap:anywhere}
+ul,ol{padding-left:22px;margin:6px 0}li{margin:5px 0}
+b{color:#fff}
+.lead{font-size:17px;color:#d8d8de}
+.warn,.key{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:16px}
+.warn{background:#3a2a10;border:1px solid #6b4a12}.key{background:#11301f;border:1px solid #1f5c39}
+figure{margin:12px auto 16px;text-align:center}
+figure img{display:block;margin:0 auto;max-width:100%;height:auto;border-radius:14px;border:1px solid #2a2a36;background:#16171c}
+figure.ph img{width:min(300px,78vw)}
+figure.sh img{width:min(560px,100%)}
+figure.wd img{width:100%}
+figcaption{color:#a9a9b3;font-size:14px;line-height:1.45;margin-top:6px}
+.up{text-align:right;margin:8px 0 0;font-size:15px}
+.foot{color:#8a8a95;font-size:13px;text-align:center;margin-top:30px}
+</style></head>
+<body>
+<main>
+<a class="back" href="../index.html">‹ กลับไปแอป SetSod</a>
+<h1>📖 คู่มือ SetSod แบบละเอียด</h1>
+<p class="sub">สำหรับนักดนตรีที่ใช้ SetSod เล่นงานกลางคืน — อ่านทีละหัวข้อ แตะสารบัญเพื่อกระโดดไปหัวข้อที่ต้องการ · ภาพทั้งหมดจากแอปจริง (เพลงในภาพเป็นเพลงตัวอย่าง)</p>
+<nav id="toc" aria-label="สารบัญ"><h2>สารบัญ</h2><ol>
+<li><a href="#s-start"><span class="n">1</span>เริ่มต้น: ติดตั้งแอปไว้บนหน้าจอ</a></li>
+<li><a href="#s-screen"><span class="n">2</span>รู้จักหน้าจอ: โหมดสตูดิโอ กับ โหมด Live</a></li>
+<li><a href="#s-files"><span class="n">3</span>ไฟล์เพลงอยู่ที่ไหน · สำรองและกู้คืน</a></li>
+<li><a href="#s-import"><span class="n">4</span>นำเข้าเพลง</a></li>
+<li><a href="#s-library"><span class="n">5</span>คลังเพลง · หมวด · ค้นหา</a></li>
+<li><a href="#s-tonight"><span class="n">6</span>ลิสต์ “คืนนี้” · เพิ่ม แทรก เรียง บันทึก แชร์</a></li>
+<li><a href="#s-play"><span class="n">7</span>เล่นเพลง และปุ่ม ▶ ใหญ่</a></li>
+<li><a href="#s-countin"><span class="n">8</span>นับเข้า 1-2-3-4 ก่อนเพลง</a></li>
+<li><a href="#s-key"><span class="n">9</span>คีย์ / ความเร็ว</a></li>
+<li><a href="#s-mixer"><span class="n">10</span>มิกเซอร์: นอม / เพลง · L C R · เฟดเดอร์ · ข้างนอม</a></li>
+<li><a href="#s-pad"><span class="n">11</span>🎹 Pad (เสียงปูพื้น)</a></li>
+<li><a href="#s-markers"><span class="n">12</span>มาร์กท่อนเพลง</a></li>
+<li><a href="#s-fade"><span class="n">13</span>จบเพลงสวย ๆ · เฟด</a></li>
+<li><a href="#s-tools"><span class="n">14</span>เครื่องมืออื่นของแต่ละเพลง</a></li>
+<li><a href="#s-live"><span class="n">15</span>โหมด Live / Dual deck</a></li>
+<li><a href="#s-metro"><span class="n">16</span>เมโทรนอม และ นอมสด</a></li>
+<li><a href="#s-sfx"><span class="n">17</span>SFX เสียงประกอบ</a></li>
+<li><a href="#s-bell"><span class="n">18</span>🔔 กระดิ่ง การแจ้งเตือน</a></li>
+<li><a href="#s-account"><span class="n">19</span>บัญชี และ วง</a></li>
+<li><a href="#s-settings"><span class="n">20</span>การตั้งค่า · โหมดเบาเครื่อง</a></li>
+<li><a href="#s-show"><span class="n">21</span>ก่อนขึ้นโชว์ · กันสายเข้า</a></li>
+<li><a href="#s-trouble"><span class="n">22</span>มีปัญหา? แก้ยังไง</a></li>
+</ol></nav>
+<section id="s-start"><h2><span class="n">1</span>เริ่มต้น: ติดตั้งแอปไว้บนหน้าจอ</h2>
+<p class="lead">ติดตั้งครั้งเดียว แล้วเปิดจากไอคอนทุกครั้ง เพลงกับลิสต์จะอยู่ครบทุกครั้งที่เปิด</p>
+<h3>iPhone / iPad (Safari)</h3>
+<ol>
+<li>เปิดเว็บ <b>setsodth.github.io</b> ใน <b>Safari</b></li>
+<li>แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) แล้วเลือก <b>เพิ่มไปยังหน้าจอโฮม</b></li>
+<li>ตั้งแต่นี้ไป ให้เปิด SetSod จาก<b>ไอคอนบนหน้าจอโฮม</b>เท่านั้น</li>
+</ol>
+<div class="warn">⚠️ Safari แท็บธรรมดา กับแอปที่เพิ่มบนหน้าจอโฮม <b>เก็บเพลงแยกกันคนละที่</b> ถ้านำเข้าเพลงใน Safari แล้วไปเปิดจากไอคอน จะไม่เห็นเพลง — ให้เพิ่มหน้าจอโฮมก่อนนำเข้าเพลงเยอะ ๆ</div>
+<p>ถ้ายังเปิดใน Safari อยู่ แอปจะขึ้นแถบเตือนด้านบน แตะ <b>วิธีเพิ่ม</b> เพื่อดูวิธี หรือ <b>เข้าใจแล้ว</b> เพื่อปิดแถบ</p>
+<figure class="f ph"><img src="img/install-iphone.webp" width="620" height="1342" loading="lazy" decoding="async" alt="iPhone: แถบเตือนตอนเปิดใน Safari — แตะ “วิธีเพิ่ม”"><figcaption>iPhone: แถบเตือนตอนเปิดใน Safari — แตะ “วิธีเพิ่ม”</figcaption></figure>
+<h3>Android</h3>
+<ol>
+<li>เปิดเว็บใน <b>Chrome</b> ถ้ามีป้าย <b>📲 ติดตั้งแอป</b> ด้านบน แตะเพื่อติดตั้งได้เลย</li>
+<li>หรือดาวน์โหลดแอป Android (ไฟล์ APK) ที่ <a href="https://github.com/paithoonbeer/setsod-app/releases/latest/download/SetSod.apk" target="_blank" rel="noopener">SetSod.apk (ล่าสุด)</a> แล้วกดติดตั้ง — ถ้าเครื่องถาม ให้กดอนุญาต “ติดตั้งจากแหล่งที่ไม่รู้จัก” (เมนูนี้อยู่คนละที่ตามยี่ห้อ เช่น Samsung, Xiaomi, Oppo)</li>
+</ol>
+<figure class="f ph"><img src="img/install-android.webp" width="620" height="1342" loading="lazy" decoding="async" alt="Android: ป้าย “📲 ติดตั้งแอป” ด้านบน (กด ✕ เพื่อซ่อน)"><figcaption>Android: ป้าย “📲 ติดตั้งแอป” ด้านบน (กด ✕ เพื่อซ่อน)</figcaption></figure>
+<h3>เปิดลิงก์จาก LINE / Facebook</h3>
+<p>ถ้าเปิดลิงก์ SetSod จากในแชต LINE หรือ Facebook ให้แตะ <b>⋯</b> แล้วเลือก <b>เปิดใน Chrome / Safari</b> ก่อน <b>อย่าล็อกอินในเบราว์เซอร์ของแอปแชต</b></p>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-screen"><h2><span class="n">2</span>รู้จักหน้าจอ: โหมดสตูดิโอ กับ โหมด Live</h2>
+<p class="lead">SetSod มี 2 หน้าจอ ใช้เพลงและลิสต์ชุดเดียวกัน สลับไปมาได้ตลอด</p>
+<ul>
+<li><b>โหมดสตูดิโอ</b> — ไว้เตรียมงาน: มีแท็บ <b>คลัง · คืนนี้ · Metronome · Import</b> มีมิกเซอร์ รูปคลื่นเสียง และเครื่องมือของแต่ละเพลง</li>
+<li><b>โหมด Live</b> — ไว้เล่นบนเวที: เด็ค A / B ปุ่มเล่นใหญ่ ลิสต์คืนนี้ตรงกลาง นอมสด และ SFX</li>
+</ul>
+<figure class="f wd"><img src="img/overview-studio.webp" width="1000" height="695" loading="lazy" decoding="async" alt="โหมดสตูดิโอ (iPad): แท็บ, กระดิ่ง, บัญชี, ปุ่มเล่น, การ์ดเพลงคืนนี้ และมิกเซอร์"><figcaption>โหมดสตูดิโอ (iPad): แท็บ, กระดิ่ง, บัญชี, ปุ่มเล่น, การ์ดเพลงคืนนี้ และมิกเซอร์</figcaption></figure>
+<figure class="f wd"><img src="img/overview-live.webp" width="1000" height="695" loading="lazy" decoding="async" alt="โหมด Live (iPad): เด็ค A · ลิสต์คืนนี้ · เด็ค B · นอมสด · SFX"><figcaption>โหมด Live (iPad): เด็ค A · ลิสต์คืนนี้ · เด็ค B · นอมสด · SFX</figcaption></figure>
+<h3>สลับโหมด</h3>
+<ul>
+<li>จากสตูดิโอ → Live: แตะปุ่ม <b>‹</b> มุมซ้ายบน (กลับไปหน้าเดียว)</li>
+<li>จาก Live → สตูดิโอ: แตะปุ่ม <b>สตูดิโอ</b> มุมขวาบน</li>
+</ul>
+<p>บนมือถือ หน้าสตูดิโอจะมี<b>แถบเล่นเพลงด้านล่าง</b> แตะ <b>⌃</b> เพื่อขยายดูมิกเซอร์และเครื่องมือ (ดูหัวข้อ “เล่นเพลง”)</p>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-files"><h2><span class="n">3</span>ไฟล์เพลงอยู่ที่ไหน · สำรองและกู้คืน</h2>
+<div class="key">💾 ไฟล์เสียงเก็บอยู่<b>ในเครื่องนี้</b> ไม่ได้อัปขึ้นเซิร์ฟเวอร์เองตอนกดเล่น</div>
+<ul>
+<li><b>สำรองขึ้นคลาวด์</b> (ต้องเข้าสู่ระบบ) เก็บ: ลิสต์ · ข้างนอม · จุดตัด · การตั้งค่าต่าง ๆ — <b>ไม่รวมไฟล์เสียง</b></li>
+<li>เก็บไฟล์ต้นฉบับไว้ในโฟลเดอร์หรือ Drive ด้วยเสมอ</li>
+<li><b>เปลี่ยนเครื่องใหม่:</b> เข้าสู่ระบบบัญชีเดิม → ลิสต์และการตั้งค่ากลับมา → หน้าบัญชีจะบอกรายชื่อเพลงที่ยังต้องนำเข้า → นำเข้าไฟล์<b>ชื่อเดิม</b> หรือดึงจากวง (ถ้าเคยส่งเพลงขึ้นวงไว้)</li>
+<li>Safari แท็บ กับ แอปบนหน้าจอโฮม เป็นคนละคลังกัน (ดูหัวข้อเริ่มต้น)</li>
+<li>การส่งไฟล์ขึ้นวงใช้พื้นที่ของวง — ส่งเฉพาะเพลงที่ต้องแชร์จริง</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-import"><h2><span class="n">4</span>นำเข้าเพลง</h2>
+<ol>
+<li>ไปที่แท็บ <b>Import</b> (นำเข้า) → แตะ <b>นำเพลงเข้าเครื่อง</b></li>
+<li>แตะ <b>📂 เลือกไฟล์เพลงจากแอปไฟล์</b> แล้วเลือกได้หลายไฟล์พร้อมกัน (MP3, WAV, M4A, AAC)</li>
+<li>หลังนำเข้า แอปจะเปิดหน้า <b>✏️ ข้อมูลเพลง</b> ทีละเพลง ให้แก้ชื่อเพลง ศิลปิน หมวด BPM คีย์ และที่สำคัญคือ <b>นอม</b> (นอมอยู่หูซ้ายหรือขวาในไฟล์) แล้วกด <b>💾 บันทึก</b> หรือ <b>ข้าม</b></li>
+</ol>
+<figure class="f ph"><img src="img/import.webp" width="620" height="1342" loading="lazy" decoding="async" alt="แท็บ Import: ปุ่มเลือกไฟล์ และข้อความเตือนว่าไฟล์เสียงอยู่ในเครื่องนี้"><figcaption>แท็บ Import: ปุ่มเลือกไฟล์ และข้อความเตือนว่าไฟล์เสียงอยู่ในเครื่องนี้</figcaption></figure>
+<figure class="f ph"><img src="img/song-info.webp" width="620" height="1342" loading="lazy" decoding="async" alt="✏️ ข้อมูลเพลง: ตั้ง “นอม” ให้ตรงกับไฟล์ (ไม่ทราบ / นอมซ้าย / นอมขวา)"><figcaption>✏️ ข้อมูลเพลง: ตั้ง “นอม” ให้ตรงกับไฟล์ (ไม่ทราบ / นอมซ้าย / นอมขวา)</figcaption></figure>
+<h3>อื่น ๆ ในแท็บ Import</h3>
+<ul>
+<li><b>📁 โฟลเดอร์ของฉัน</b> — สร้างโฟลเดอร์ไว้จัดเพลง (1 เพลงอยู่ได้หลายโฟลเดอร์ ลบโฟลเดอร์ไม่ลบเพลง)</li>
+<li><b>🎚️ นำเข้า Stems</b> — เพลงที่แยกแทร็กมาแล้ว (กลอง เบส กีตาร์ ร้อง คลิก…) เลือกหลายไฟล์หรือไฟล์ .zip จะได้เฟดเดอร์แยกทุกแทร็ก</li>
+<li><b>เพลงที่นำเข้า</b> — ดูรายชื่อไฟล์ในเครื่อง และพื้นที่ที่ใช้ไป</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-library"><h2><span class="n">5</span>คลังเพลง · หมวด · ค้นหา</h2>
+<figure class="f ph"><img src="img/library.webp" width="620" height="1342" loading="lazy" decoding="async" alt="แท็บคลัง: หมวดจังหวะ, ช่องค้นหา, ปุ่ม ＋ เพิ่มเข้าคืนนี้ และ ⚙️ ตั้งค่าเพลง"><figcaption>แท็บคลัง: หมวดจังหวะ, ช่องค้นหา, ปุ่ม ＋ เพิ่มเข้าคืนนี้ และ ⚙️ ตั้งค่าเพลง</figcaption></figure>
+<ul>
+<li><b>หมวดจังหวะ</b> ด้านบน: <b>ช้า · กลาง · เร็ว · สากล</b> แตะเพื่อกรอง แตะหมวดเดิมอีกครั้งเพื่อดูทุกจังหวะ</li>
+<li><b>ช่องค้นหา</b>: พิมพ์ชื่อเพลง ศิลปิน หรือชื่อไฟล์ — ไอคอนกรวยเปิด/ปิดชิปตัวกรอง <b>ทั้งหมด · ของเก่า · ต้องฟังเช็ก · ✅ ในเครื่อง</b></li>
+<li>ในแต่ละแถวเพลง:
+ <ul>
+ <li><b>▶</b> เล่นเพลงนี้</li>
+ <li>รูปเพลง — แตะเพื่อเปลี่ยนรูป</li>
+ <li><b>⚙️ ตั้งค่าเพลง</b> — ตั้งคีย์ สลับ L/R พรีวิว หรือ “ตั้งเป็นเพลงถัดไป” <b>โดยเพลงที่เล่นอยู่ไม่หยุด</b></li>
+ <li><b>📁</b> ใส่เพลงลงโฟลเดอร์</li>
+ <li><b>＋</b> เพิ่มเข้าลิสต์คืนนี้ (ถ้าอยู่แล้วจะเป็น <b>✓</b>)</li>
+ <li><b>🗑</b> ลบออกจากคลัง</li>
+ </ul></li>
+<li>ป้ายใต้ชื่อเพลงบอกข้างนอม เช่น <b>ไม่ทราบข้าง</b> / นอมซ้าย / นอมขวา และ <b>✅ ในเครื่อง</b> = ไฟล์พร้อมเล่น</li>
+</ul>
+<figure class="f sh"><img src="img/song-settings.webp" width="452" height="305" loading="lazy" decoding="async" alt="⚙️ ตั้งค่าเพลงถัดไป: ปรับคีย์ สลับ L/R ใส่ลิสต์ หรือตั้งเป็นเพลงถัดไป — เพลงที่เล่นอยู่ไม่หยุด"><figcaption>⚙️ ตั้งค่าเพลงถัดไป: ปรับคีย์ สลับ L/R ใส่ลิสต์ หรือตั้งเป็นเพลงถัดไป — เพลงที่เล่นอยู่ไม่หยุด</figcaption></figure>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-tonight"><h2><span class="n">6</span>ลิสต์ “คืนนี้” · เพิ่ม แทรก เรียง บันทึก แชร์</h2>
+<p class="lead">ลิสต์ที่ใช้อยู่เรียกว่า <b>คืนนี้</b> — แท็บคืนนี้ในสตูดิโอ กับลิสต์ตรงกลางในโหมด Live คือ<b>ลิสต์เดียวกัน</b></p>
+<figure class="f ph"><img src="img/tonight.webp" width="620" height="1342" loading="lazy" decoding="async" alt="แท็บคืนนี้: ลาก ☰ เพื่อย้าย, ✕ ลบออกจากลิสต์, ช่องค้น/เพิ่มเพลง และเมนูเพิ่มเติม"><figcaption>แท็บคืนนี้: ลาก ☰ เพื่อย้าย, ✕ ลบออกจากลิสต์, ช่องค้น/เพิ่มเพลง และเมนูเพิ่มเติม</figcaption></figure>
+<h3>เพิ่มเพลง</h3>
+<ul>
+<li>จากแท็บ <b>คลัง</b>: แตะ <b>＋</b> ที่เพลง</li>
+<li>ในแท็บ <b>คืนนี้</b>: พิมพ์ในช่อง <b>ค้นเพลงในลิสต์ / เพิ่มเพลงเข้าลิสต์</b> แล้วเลือก <b>แทรกถัดไป</b>, <b>＋ ท้ายลิสต์</b> หรือ <b>แทรกตรง…</b> (เลือกลำดับเอง)</li>
+<li>ในโหมด Live: พิมพ์ในช่อง <b>ค้นเพลงแทรก…</b> หรือแตะไอคอนคลังสีเขียวในช่องค้น</li>
+</ul>
+<h3>เรียงลำดับ / ลบ</h3>
+<ul>
+<li>ลากที่ <b>☰</b> เพื่อย้ายตำแหน่ง (ต้องลากจริง แตะเบา ๆ จะไม่ย้าย)</li>
+<li>แตะ <b>✕</b> เพื่อเอาออกจากลิสต์ (เพลงยังอยู่ในคลัง)</li>
+<li>ในโหมด Live: ลากจุดจับด้านซ้ายของแถว · แตะ <b>⋯</b> ของแถวเพื่อเปิดเมนูเพลง</li>
+</ul>
+<h3>เมนู “เพิ่มเติม”</h3>
+<figure class="f ph"><img src="img/tonight-more.webp" width="620" height="1342" loading="lazy" decoding="async" alt="เมนูเพิ่มเติม: โหลดทั้งลิสต์ · แชร์ · ลิสต์ที่บันทึก · เช็กลิสต์ก่อนขึ้นโชว์"><figcaption>เมนูเพิ่มเติม: โหลดทั้งลิสต์ · แชร์ · ลิสต์ที่บันทึก · เช็กลิสต์ก่อนขึ้นโชว์</figcaption></figure>
+<ul>
+<li><b>⬇️ โหลด</b> (โหลดทั้งลิสต์) — เตรียมไฟล์ทุกเพลงให้พร้อมก่อนขึ้นงาน</li>
+<li><b>แชร์</b> — ส่งลิสต์ให้เพื่อนในวงเป็นลิงก์หรือ QR ใส่ <b>📝 ชื่องาน / โน้ตต่อเพลง</b> ได้</li>
+<li><b>ลิสต์ที่บันทึก</b> — เก็บลิสต์ไว้หลายชุด เช่น “ร้าน A วันศุกร์”</li>
+<li><b>🛡 ก่อนขึ้นโชว์</b> — เช็กลิสต์กันสายเข้า (ดูหัวข้อ “ก่อนขึ้นโชว์”) และ <b>✔️ เช็กเพลงคืนนี้</b></li>
+<li><b>ล้างลิสต์</b> — ล้างทั้งลิสต์ (มีถามยืนยันก่อน)</li>
+</ul>
+<h3>บันทึกลิสต์ / สร้างลิสต์ใหม่</h3>
+<ol>
+<li>เปิด <b>ลิสต์ที่บันทึก</b> → กด <b>＋ สร้างลิสต์ใหม่</b></li>
+<li>ตั้งชื่อ เช่น “ร้าน A วันศุกร์” → จะได้ลิสต์เปล่า</li>
+<li>เพิ่มเพลงเข้าลิสต์นั้นตามปกติ</li>
+</ol>
+<figure class="f ph"><img src="img/saved-lists.webp" width="620" height="1342" loading="lazy" decoding="async" alt="ลิสต์ที่บันทึกไว้: กด “＋ สร้างลิสต์ใหม่”"><figcaption>ลิสต์ที่บันทึกไว้: กด “＋ สร้างลิสต์ใหม่”</figcaption></figure>
+<h3>แชร์ลิสต์ / รับลิสต์จากเพื่อน</h3>
+<figure class="f ph"><img src="img/share.webp" width="620" height="1342" loading="lazy" decoding="async" alt="แชร์ลิสต์: ได้ QR และลิงก์ กด “ส่งอีกครั้ง” หรือเปิด “ชื่องาน / โน้ตต่อเพลง”"><figcaption>แชร์ลิสต์: ได้ QR และลิงก์ กด “ส่งอีกครั้ง” หรือเปิด “ชื่องาน / โน้ตต่อเพลง”</figcaption></figure>
+<ul>
+<li>คนรับเปิดลิงก์ หรือสแกน QR แล้วลิสต์จะเข้ามาในแอป</li>
+<li>หรือวางลิงก์/รหัสที่แท็บคืนนี้ → <b>เพิ่มเติม</b> → ช่องวางลิงก์หรือรหัสลิสต์ / วง</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-play"><h2><span class="n">7</span>เล่นเพลง และปุ่ม ▶ ใหญ่</h2>
+<ul>
+<li>แตะ <b>▶</b> ที่เพลงในคลังหรือในลิสต์คืนนี้ เพื่อเล่นเพลงนั้น</li>
+<li><b>ปุ่ม ▶ ใหญ่สีส้ม</b> = เล่น / หยุดชั่วคราว ถ้ายังไม่ได้เลือกเพลงแต่มีลิสต์คืนนี้ จะ<b>เริ่มเพลงแรกของลิสต์</b>ให้ทันที</li>
+<li>ข้าง ๆ ปุ่มเล่นมีปุ่มลัด <b>🔉 เฟดออก</b> และ <b>🎹 Pad</b> (ซ่อนได้ในการตั้งค่า)</li>
+<li>ถ้ากดเล่นเพลงอื่นตอนที่มีเพลงเล่นอยู่ จะมีหน้าต่างถาม: <b>▶ เล่นทันที</b> (เฟดเพลงเดิมออกเร็ว ๆ) · <b>⏭ ตั้งเป็นเพลงถัดไป</b> · <b>🎧 พรีวิว</b> · <b>ยกเลิก</b></li>
+</ul>
+<h3>บนมือถือ</h3>
+<figure class="f ph"><img src="img/mini-player.webp" width="620" height="1342" loading="lazy" decoding="async" alt="มือถือ: แถบเล่นด้านล่าง — ▶ เล่น/หยุด · 🔉 เฟด · 🎹 Pad · ⌃ ขยาย"><figcaption>มือถือ: แถบเล่นด้านล่าง — ▶ เล่น/หยุด · 🔉 เฟด · 🎹 Pad · ⌃ ขยาย</figcaption></figure>
+<figure class="f ph"><img src="img/player-phone.webp" width="620" height="1342" loading="lazy" decoding="async" alt="มือถือ: แตะ ⌃ เพื่อขยาย จะเห็นการ์ดเพลงคืนนี้ รูปคลื่นเสียง และมิกเซอร์นอม/เพลง"><figcaption>มือถือ: แตะ ⌃ เพื่อขยาย จะเห็นการ์ดเพลงคืนนี้ รูปคลื่นเสียง และมิกเซอร์นอม/เพลง</figcaption></figure>
+<p>แถบใต้รูปคลื่นมีตัวนับเวลา <b>ซูม − / +</b> และ <b>KEY / TEMPO</b> ปรับเร็ว ๆ ได้ และแถบ<b>เครื่องมือเพลง</b> (ท่อนเพลง, คีย์/ความเร็ว, เฟด, Pad, ตัดหัว/ท้าย, นับเข้า, พรีวิว, บาลานซ์, ความดัง/EQ, โน้ต) — อธิบายในหัวข้อถัด ๆ ไป</p>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-countin"><h2><span class="n">8</span>นับเข้า 1-2-3-4 ก่อนเพลง</h2>
+<p class="lead">ก่อนเพลงเริ่ม แอปนับ 1-2-3-4 ให้ทั้งวงเข้าพร้อมกัน — มีตัวเลขใหญ่กระพริบกลางจอด้วย</p>
+<figure class="f wd"><img src="img/countin.webp" width="1000" height="695" loading="lazy" decoding="async" alt="ตอนนับเข้า ตัวเลขจะขึ้นกลางจอทีละจังหวะ"><figcaption>ตอนนับเข้า ตัวเลขจะขึ้นกลางจอทีละจังหวะ</figcaption></figure>
+<ul>
+<li>เปิดที่แถบเครื่องมือ → <b>นับเข้า</b></li>
+<li><b>เพลงนี้</b>: ออโต้ / ตามค่าหลัก · ไม่นับ (ไฟล์มีนับแล้ว) · นับ 1 ห้อง · นับ 2 ห้อง</li>
+<li><b>ค่าหลัก</b> (ใช้กับทุกเพลง): ไม่นับ / 1 ห้อง / 2 ห้อง และเลือก<b>เสียงนับ</b>: พูด one–two–three–four, บี๊บ, เคาะไม้, คลาฟ, ริมช็อต, คาวเบลล์, ดิจิทัล</li>
+<li><b>จังหวะนับ</b>: ทุกจังหวะ (ตามนอม) · เร็ว (2×) · ช้า (½) · ช้ามาก (¼)</li>
+<li>แบบออโต้: ถ้าไฟล์มีนอมนำก่อนดนตรีอยู่แล้ว แอปจะไม่นับซ้ำ ถ้าไม่มี จะนับ 1 ห้อง — ถ้าผิดแก้มือได้</li>
+</ul>
+<figure class="f sh"><img src="img/countin-settings.webp" width="644" height="301" loading="lazy" decoding="async" alt="เครื่องมือ “นับเข้า”: ตั้งต่อเพลง ค่าหลัก เสียงนับ และจังหวะนับ"><figcaption>เครื่องมือ “นับเข้า”: ตั้งต่อเพลง ค่าหลัก เสียงนับ และจังหวะนับ</figcaption></figure>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-key"><h2><span class="n">9</span>คีย์ / ความเร็ว</h2>
+<figure class="f sh"><img src="img/key-tempo.webp" width="644" height="641" loading="lazy" decoding="async" alt="คีย์/ความเร็ว: คีย์ทีละครึ่งเสียง, ความเร็ว (คีย์ไม่เปลี่ยน), ระดับเสียงเพลงนี้"><figcaption>คีย์/ความเร็ว: คีย์ทีละครึ่งเสียง, ความเร็ว (คีย์ไม่เปลี่ยน), ระดับเสียงเพลงนี้</figcaption></figure>
+<ul>
+<li><b>คีย์ − / +</b> ทีละครึ่งเสียง เปลี่ยนได้ขณะเล่น</li>
+<li><b>ความเร็ว − / +</b> ทีละ 1 BPM หรือลากแถบ — คีย์ไม่เปลี่ยนตาม · <b>↺ ความเร็วเดิม</b> คืนค่า</li>
+<li><b>ระดับเสียงเพลงนี้</b> − / + เป็น dB</li>
+<li>ปุ่ม <b>สลับ L/R</b> และ <b>ปรับเสียงให้เท่ากัน</b> (ให้ทุกเพลงดังใกล้เคียงกัน)</li>
+<li>ด้านล่างมี <b>บีท / BPM เพลงนี้</b>: − / + , 👆 แตะตามจังหวะ, 🔍 ตรวจใหม่, เลือกห้อง 1/1 2/4 3/4 4/4 6/8 และ <b>🎯 จุดเริ่มจังหวะที่ 1</b> (ใช้เมื่อเส้นห้องไม่ตรงเพลงเท่านั้น)</li>
+<li>ค่าทั้งหมด<b>จำแยกแต่ละเพลง</b> — ปรับครั้งเดียว ครั้งหน้าเปิดเพลงนี้ก็ได้ค่าเดิม</li>
+<li>ในโหมด Live ปรับคีย์และ BPM ที่ปุ่ม − / + ใต้เด็ค A / B</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-mixer"><h2><span class="n">10</span>มิกเซอร์: นอม / เพลง · L C R · เฟดเดอร์ · ข้างนอม</h2>
+<p class="lead">ไฟล์ซ้อมส่วนใหญ่มี <b>นอม (คลิก)</b> อยู่หูหนึ่ง และ <b>ดนตรี</b> อยู่อีกหู — มิกเซอร์แยกสองอย่างนี้ให้คุมได้เอง</p>
+<figure class="f sh"><img src="img/mixer.webp" width="780" height="348" loading="lazy" decoding="async" alt="มิกเซอร์: 🥁 นอม · 🎵 เพลง · MASTER"><figcaption>มิกเซอร์: 🥁 นอม · 🎵 เพลง · MASTER</figcaption></figure>
+<ul>
+<li><b>🥁 นอม</b> = เสียงคลิก · <b>🎵 เพลง</b> = ดนตรี</li>
+<li><b>L / C / R</b> = ให้เสียงออกหูซ้าย / ทั้งสองหู / หูขวา — เช่น นอมออก L เข้าหูฟังมือกลอง เพลงออก R เข้ามิกซ์ร้าน</li>
+<li><b>เฟดเดอร์</b> = ความดังของแต่ละช่อง (ตัวเลข dB ด้านล่าง)</li>
+<li><b>M</b> = ปิดเสียงช่องนั้น · <b>S</b> = ฟังช่องนั้นช่องเดียว</li>
+<li><b>MASTER</b> = ความดังรวม · <b>↺ รีเซ็ต</b> = คืนค่าเดิม (จำแยกแต่ละเพลง)</li>
+</ul>
+<h3>ตั้ง “ข้างนอม” ให้ถูก</h3>
+<p>ถ้าแอปตรวจเจอว่านอมในไฟล์อยู่คนละข้างกับที่ตั้งไว้ จะมีแถบเหลืองเตือน แตะปุ่มสีเขียวเพื่อแก้ได้ทันที</p>
+<figure class="f sh"><img src="img/nom-warning.webp" width="766" height="86" loading="lazy" decoding="async" alt="แถบเตือนข้างนอม — แตะ “แก้เป็นนอมซ้าย/ขวา”"><figcaption>แถบเตือนข้างนอม — แตะ “แก้เป็นนอมซ้าย/ขวา”</figcaption></figure>
+<p>หรือแก้เองที่ปุ่ม <b>✏️</b> (ข้อมูลเพลง) → ช่อง <b>นอม</b>: ไม่ทราบ / นอมซ้าย / นอมขวา — ค่านี้ติดไปกับเพลง และซิงก์ขึ้นคลาวด์เมื่อเข้าสู่ระบบ</p>
+<p>มีไฟล์แยกแทร็ก (stems)? กด <b>＋ เพิ่มแทร็กแยก (stems)</b> ใต้มิกเซอร์ จะได้เฟดเดอร์แยกทุกแทร็ก</p>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-pad"><h2><span class="n">11</span>🎹 Pad (เสียงปูพื้น)</h2>
+<p class="lead">Pad คือเสียงปูพื้นตามคีย์เพลง ใช้เล่นรองช่วงพูดหรือช่วงต่อเพลง</p>
+<ul>
+<li>กดปุ่ม <b>🎹</b> ข้างปุ่มเล่น เพื่อเปิด/ปิด Pad ได้ทันที — <b>กดระหว่างเพลงได้อิสระ เพลงไม่ดับ ไม่เริ่มใหม่</b></li>
+<li>เครื่องมือ <b>Pad</b> ตั้งค่าเพิ่ม: <b>สไตล์</b> อัตโนมัติ / นุ่ม / สนุก / ลอย ๆ · <b>เมื่อเพลงเริ่ม</b> เฟด Pad ออก หรือเล่น Pad ต่อ · <b>ความดัง Pad</b> · <b>เฟดเข้า</b> 1–8 วิ</li>
+<li>Pad ใช้<b>คีย์ของเพลง</b> (ตั้งที่ ✏️ คีย์เพลง) และเปลี่ยนคีย์สด Pad จะตามให้</li>
+<li>เสียง Pad ออก<b>ฝั่งเพลง</b> ไม่ออกฝั่งนอม</li>
+</ul>
+<figure class="f sh"><img src="img/pad.webp" width="644" height="470" loading="lazy" decoding="async" alt="เครื่องมือ Pad: เปิด/ปิด สไตล์ ความดัง เฟดเข้า"><figcaption>เครื่องมือ Pad: เปิด/ปิด สไตล์ ความดัง เฟดเข้า</figcaption></figure>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-markers"><h2><span class="n">12</span>มาร์กท่อนเพลง</h2>
+<ol>
+<li>เปิดเครื่องมือ <b>ท่อนเพลง</b></li>
+<li>เล่นเพลงไปถึงจุดเริ่มท่อน → เลือกชื่อ (Intro / Verse / Pre / Chorus / Solo / Outro / Ending) → กด <b>＋ มาร์ก</b></li>
+<li>แตะชื่อท่อนเพื่อ<b>กระโดดไป</b>ท่อนนั้น</li>
+<li>แตะท่อนแล้วเลือก: <b>หยุดที่จุดนี้</b> · <b>🔁 วนท่อนนี้</b> (ไว้ซ้อม) · <b>⏭ ข้ามท่อนนี้</b> · เปลี่ยนชื่อ · ลบ</li>
+</ol>
+<figure class="f sh"><img src="img/markers.webp" width="644" height="229" loading="lazy" decoding="async" alt="ท่อนเพลง: ปุ่มท่อนที่มาร์กไว้ และตัวเลือกของท่อนที่เลือก"><figcaption>ท่อนเพลง: ปุ่มท่อนที่มาร์กไว้ และตัวเลือกของท่อนที่เลือก</figcaption></figure>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-fade"><h2><span class="n">13</span>จบเพลงสวย ๆ · เฟด</h2>
+<figure class="f sh"><img src="img/fade.webp" width="644" height="307" loading="lazy" decoding="async" alt="เครื่องมือเฟด: เวลาเฟด, แล้วหยุด/เล่นเพลงถัดไป, เฟดเข้าตอนเริ่ม, เฟดออกตอนจบ"><figcaption>เครื่องมือเฟด: เวลาเฟด, แล้วหยุด/เล่นเพลงถัดไป, เฟดเข้าตอนเริ่ม, เฟดออกตอนจบ</figcaption></figure>
+<ul>
+<li><b>🔉 ปุ่มเฟด</b> (ข้างปุ่มเล่น) — กดแล้วเสียงค่อย ๆ เบาลงทันทีใน 2 / 4 / 6 / 8 วิ แล้ว<b>หยุด</b> หรือ<b>เล่นเพลงถัดไป</b> (เลือกในเครื่องมือเฟด)</li>
+<li><b>เฟดเข้าตอนเริ่ม</b> / <b>เฟดออกตอนจบ</b> — ตั้งเฉพาะเพลงนี้ เฟดออก = เบาลงช่วงท้ายก่อนจบเพลง (ไม่ได้เบาทันทีตอนเลือก)</li>
+<li>เฟดเบาเฉพาะฝั่ง <b>🎵 เพลง</b> — นอมไม่เบา</li>
+<li>เล่นต่อเนื่อง: เปิด <b>∞</b> ในโหมด Live และตั้งการซ้อนเพลงที่ปุ่ม <b>CUT</b> (ดูหัวข้อโหมด Live)</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-tools"><h2><span class="n">14</span>เครื่องมืออื่นของแต่ละเพลง</h2>
+<h3>✂️ ตัดหัว/ท้าย</h3>
+<p>ข้ามช่วงเงียบตอนต้นและท้ายเพลง: กด <b>[ เริ่มตรงนี้</b> / <b>จบตรงนี้ ]</b> ขณะเล่น หรือพิมพ์เวลา หรือลากขีดแดงบนรูปคลื่น · <b>↺</b> คืนค่า</p>
+<figure class="f sh"><img src="img/trim.webp" width="644" height="250" loading="lazy" decoding="async" alt="ตัดหัว/ท้าย"><figcaption>ตัดหัว/ท้าย</figcaption></figure>
+<h3>🎧 พรีวิว</h3>
+<p>ฟังเพลงอื่นล่วงหน้า<b>โดยเพลงที่เล่นอยู่ไม่หยุด</b>: เลือกเพลง → <b>▶ พรีวิว</b> → เลือกให้ออก <b>หูซ้าย / หูขวา / ทั้งสองหู</b> (ใส่หูฟังข้างเดียวฟังได้)</p>
+<figure class="f sh"><img src="img/preview.webp" width="644" height="292" loading="lazy" decoding="async" alt="พรีวิว"><figcaption>พรีวิว</figcaption></figure>
+<h3>⚖️ บาลานซ์</h3>
+<p>ปรับความดังซ้าย/ขวาของเพลงนี้ · <b>↺ กลาง</b> คืนค่า</p>
+<figure class="f sh"><img src="img/balance.webp" width="644" height="246" loading="lazy" decoding="async" alt="บาลานซ์"><figcaption>บาลานซ์</figcaption></figure>
+<h3>🎚 ความดัง/EQ</h3>
+<p>ปรับความดังทีละ 1 dB และ EQ ต่ำ / กลาง / สูง — ปรับเฉพาะฝั่งเพลง ไม่แตะนอม จำแยกแต่ละเพลง</p>
+<figure class="f sh"><img src="img/eq.webp" width="644" height="405" loading="lazy" decoding="async" alt="ความดัง/EQ"><figcaption>ความดัง/EQ</figcaption></figure>
+<h3>📝 โน้ต</h3>
+<p>จดโน้ตของเพลง เช่น “ขึ้นท่อนเดียว” — แสดงบนหัวสตูดิโอและหน้าจอวง</p>
+<figure class="f sh"><img src="img/note.webp" width="644" height="196" loading="lazy" decoding="async" alt="โน้ต"><figcaption>โน้ต</figcaption></figure>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-live"><h2><span class="n">15</span>โหมด Live / Dual deck</h2>
+<figure class="f wd"><img src="img/live-decks.webp" width="1000" height="695" loading="lazy" decoding="async" alt="โหมด Live: เด็ค A กำลังเล่น เด็ค B รอ — ปุ่ม A/B ในลิสต์ใส่เพลงเข้าเด็ค"><figcaption>โหมด Live: เด็ค A กำลังเล่น เด็ค B รอ — ปุ่ม A/B ในลิสต์ใส่เพลงเข้าเด็ค</figcaption></figure>
+<h3>ใส่เพลงเข้าเด็ค</h3>
+<ul>
+<li>ในลิสต์คืนนี้ (ตรงกลาง) แตะ <b>A</b> หรือ <b>B</b> ที่เพลง เพื่อใส่เข้าเด็คนั้น</li>
+<li>หรือแตะไอคอนคลังสีเขียวที่หัวเด็ค เพื่อเลือกจากคลัง</li>
+</ul>
+<h3>ปุ่มของแต่ละเด็ค</h3>
+<ul>
+<li>แตะแผ่นกลม = <b>เล่น / หยุด</b> · <b>↺</b> = คิว เริ่มใหม่</li>
+<li><b>SYNC</b> = ปรับความเร็วให้เท่ากับอีกเด็ค (ต้องมีเพลงทั้งสองเด็ค)</li>
+<li><b>🎹</b> Pad · <b>🔉</b> เฟดออก · <b>คีย์ − / +</b> · <b>BPM − / +</b></li>
+<li><b>⋯</b> = Vol, EQ และเครื่องมือของเด็ค</li>
+</ul>
+<h3>ตรงกลาง</h3>
+<ul>
+<li><b>แถบ A ——— B</b> = ครอสเฟดเดอร์ เลื่อนไปทางเด็คที่จะให้ดัง</li>
+<li><b>∞</b> = เล่นต่อเนื่องอัตโนมัติ — แอปโหลดเพลงถัดไปไว้ก่อน เล่นต่อแม้จอล็อก ถ้าเพลงไหนโหลดไม่ได้จะข้ามไปเพลงถัดไป</li>
+<li><b>CUT</b> = ความยาวการซ้อนเพลง แตะวนเปลี่ยน: CUT (ตัดทันที) → 2 → 4 → 8 วินาที</li>
+<li>หัวลิสต์: เปลี่ยนลิสต์ที่บันทึก · <b>แชร์</b> · <b>❓ วิธีใช้</b> · <b>⋯</b> (โหลดทั้งลิสต์, เช็กเพลงคืนนี้, กู้คืนเพลงที่ซ่อน, ล้างลิสต์)</li>
+</ul>
+<h3>ต่อกับมิกซ์ร้าน</h3>
+<p>แตะไอคอน<b>ปลั๊ก</b>มุมขวาล่าง (ข้างแผง SFX) เพื่อเปิด <b>ต่อกับมิกซ์ร้าน</b>: เลือกว่า <b>นอมสด</b> ออกช่องไหน (ซ้าย L / ทั้งคู่ / ขวา R) และดูวิธีต่อสาย L/R เข้ามิกซ์ 2 ช่อง</p>
+<figure class="f wd"><img src="img/venue-mix.webp" width="1000" height="695" loading="lazy" decoding="async" alt="ต่อกับมิกซ์ร้าน: เลือกช่องออกของนอมสด"><figcaption>ต่อกับมิกซ์ร้าน: เลือกช่องออกของนอมสด</figcaption></figure>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-metro"><h2><span class="n">16</span>เมโทรนอม และ นอมสด</h2>
+<figure class="f ph"><img src="img/metronome.webp" width="620" height="1342" loading="lazy" decoding="async" alt="แท็บ Metronome: หมุนวงนอกปรับ BPM แตะตรงกลางเพื่อจับจังหวะ"><figcaption>แท็บ Metronome: หมุนวงนอกปรับ BPM แตะตรงกลางเพื่อจับจังหวะ</figcaption></figure>
+<ul>
+<li>แท็บ <b>Metronome</b>: <b>หมุนวงนอก</b>ปรับ BPM · <b>แตะตรงกลาง</b>ตามจังหวะเพื่อจับ BPM · ปุ่ม −5 −1 +1 +5</li>
+<li><b>▶ เริ่ม</b> / หยุด · <b>Click</b> = เลือกเสียงคลิก · <b>Room</b> = ห้องเพลง (เช่น 4/4) · <b>Out</b> = ออกหูไหน · <b>Vol</b> = ความดัง</li>
+<li>เมโทรนอมเล่นแยกจากเพลง เปิดพร้อมเพลงได้ และใช้ได้แบบไม่มีเน็ต</li>
+</ul>
+<h3>นอมสด (ในโหมด Live)</h3>
+<ul>
+<li>แถบ <b>นอมสด</b> มุมซ้ายล่าง: <b>▶</b> เริ่ม · <b>− / +</b> BPM · <b>TAP</b> แตะตามจังหวะ</li>
+<li>ปุ่ม <b>ออก L+R</b> แตะเพื่อเปลี่ยนหูที่นอมสดออก</li>
+<li>ปุ่มรายการ = <b>เพลงนอมสด</b> เซฟชื่อเพลงพร้อม BPM ไว้เรียกใช้</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-sfx"><h2><span class="n">17</span>SFX เสียงประกอบ</h2>
+<figure class="f wd"><img src="img/sfx.webp" width="1000" height="695" loading="lazy" decoding="async" alt="SFX: ปรบมือ เชียร์ ตบมือ ฉาบ แตร บาดัมทึส รัวกลอง นกหวีด และเพิ่มเสียงเองได้"><figcaption>SFX: ปรบมือ เชียร์ ตบมือ ฉาบ แตร บาดัมทึส รัวกลอง นกหวีด และเพิ่มเสียงเองได้</figcaption></figure>
+<ul>
+<li>ในโหมด Live แตะ <b>SFX</b> มุมขวาล่าง</li>
+<li>แตะปุ่มเพื่อเล่นเสียง · <b>กดซ้ำเพื่อหยุด</b> · แถบ <b>ระดับ</b> = ความดัง</li>
+<li><b>⋯</b> บนปุ่ม = ตัวเลือก · <b>＋ เพิ่ม</b> = ใส่เสียงของตัวเอง</li>
+<li>ถ้าเข้าสู่ระบบและอยู่ในวง เสียงที่เพิ่มจะแชร์ให้สมาชิกทุกคน</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-bell"><h2><span class="n">18</span>🔔 กระดิ่ง การแจ้งเตือน</h2>
+<figure class="f ph"><img src="img/bell.webp" width="620" height="1342" loading="lazy" decoding="async" alt="กระดิ่ง: การแจ้งเตือน และปุ่มแชทกับทีมงาน"><figcaption>กระดิ่ง: การแจ้งเตือน และปุ่มแชทกับทีมงาน</figcaption></figure>
+<ul>
+<li>แตะ <b>🔔</b> (มุมบน) เพื่อดูเรื่องในวง อัปเดตแอป และประกาศ — ตัวเลขบนกระดิ่ง = เรื่องที่ยังไม่อ่าน</li>
+<li>แตะรายการเพื่อไปยังเพลง/ลิสต์/สมาชิกนั้น · <b>✓ อ่านทั้งหมด</b></li>
+<li>อัปเดตแอปแล้ว จะมีรายการ “อัปเดตเป็นเวอร์ชัน…” แตะเพื่อดูว่ามีอะไรใหม่</li>
+<li><b>💬 แชทกับทีมงาน</b> — ถามหรือแจ้งปัญหาได้</li>
+<li>ต้องเข้าสู่ระบบบัญชีเดียวกันทุกเครื่อง ถึงจะเห็นการแจ้งเตือนของวงเหมือนกัน · ซ่อนกระดิ่งได้ที่ การตั้งค่า › ตั้งค่าเมนู</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-account"><h2><span class="n">19</span>บัญชี และ วง</h2>
+<figure class="f ph"><img src="img/account.webp" width="620" height="1342" loading="lazy" decoding="async" alt="หน้าเข้าสู่ระบบ: Google หรืออีเมล — หรือใช้งานต่อโดยไม่ล็อกอิน"><figcaption>หน้าเข้าสู่ระบบ: Google หรืออีเมล — หรือใช้งานต่อโดยไม่ล็อกอิน</figcaption></figure>
+<ul>
+<li>เปิด: แตะ <b>?</b> (รูปบัญชี) มุมขวาบน → <b>การตั้งค่า</b> → <b>👤 บัญชีและวงของฉัน</b></li>
+<li>เข้าสู่ระบบด้วย <b>Google</b> หรือ <b>อีเมล + รหัสผ่าน</b> (สมัครใหม่ / ลืมรหัส ได้) — หรือ <b>ใช้งานต่อโดยไม่ล็อกอิน</b> ก็เล่นเพลงได้ปกติ</li>
+<li>เข้าสู่ระบบแล้ว: <b>สำรองข้อมูล</b>ขึ้นคลาวด์ (ไม่รวมไฟล์เสียง) และใช้งาน<b>วง</b>ได้</li>
+</ul>
+<h3>วง (ต้องเข้าสู่ระบบ)</h3>
+<ul>
+<li><b>สร้างวง</b> ในหน้าบัญชี แล้วชวนเพื่อนได้ 3 วิธี:
+ <ol>
+ <li>เจ้าของวงกด <b>🔑 สร้างรหัสเชิญ</b> (เลือกสิทธิ์ แก้ไขได้ / ดูอย่างเดียว) → <b>📤 แชร์ลิงก์เชิญ</b> → เพื่อนเปิดลิงก์ เข้าสู่ระบบ แล้วกด <b>👥 เข้าร่วมเลย</b> (ใช้ได้ 7 วัน)</li>
+ <li>เพื่อนใส่<b>รหัสเชิญ 10 ตัว</b> ในหน้าบัญชี → วงของฉัน → <b>👥 เข้าร่วมวง</b></li>
+ <li>เจ้าของวงพิมพ์อีเมลเพื่อนในช่อง <b>✉️</b> แล้วกด <b>✉️ เชิญ</b></li>
+ </ol></li>
+<li>แชร์ลิสต์ให้ทั้งวง — ลิสต์ของวงจะแสดงในแท็บคืนนี้ของทุกคน</li>
+<li>ส่งไฟล์เพลงขึ้นวงได้ (ใช้พื้นที่ของวง ส่งเฉพาะที่จำเป็น)</li>
+</ul>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-settings"><h2><span class="n">20</span>การตั้งค่า · โหมดเบาเครื่อง</h2>
+<figure class="f ph"><img src="img/settings.webp" width="620" height="1342" loading="lazy" decoding="async" alt="การตั้งค่า: บัญชีและวง, ภาษา, ธีม, 🪶 โหมดเบาเครื่อง, ตั้งค่าเมนู"><figcaption>การตั้งค่า: บัญชีและวง, ภาษา, ธีม, 🪶 โหมดเบาเครื่อง, ตั้งค่าเมนู</figcaption></figure>
+<p>เปิด: แตะ <b>?</b> (บัญชี) มุมขวาบน → <b>การตั้งค่า</b> (โหมด Live ก็ใช้ปุ่มเดียวกัน)</p>
+<ul>
+<li><b>แอป</b>: <b>ตรวจหาอัปเดต</b> และเลขเวอร์ชัน</li>
+<li><b>บัญชีและวง</b>: เข้าสู่ระบบ · วง · สำรองข้อมูล</li>
+<li><b>🌐 ภาษา</b> และ <b>🎨 ธีม</b></li>
+<li><b>🪶 โหมดเบาเครื่อง · ประหยัดแบต</b> — เครื่องรุ่นเก่าหรือเล่นแล้วกระตุก ให้เปิดไว้: ปิดเอฟเฟกต์ และเตรียมเพลงที่เปลี่ยนคีย์/ความเร็วไว้ล่วงหน้า แตะ ⓘ เพื่อดูรายละเอียด (แอปอาจถามให้เปิดเองถ้าเครื่องช้า หรือแบตใกล้หมด)</li>
+<li><b>ตั้งค่าเมนู</b> — ซ่อนปุ่มหรือเครื่องมือที่ไม่ได้ใช้ เช่น ปุ่ม Pad, ปุ่มเฟด, แท็บเมโทรนอม</li>
+<li><b>ช่วยเหลือ</b>: 💬 ส่งความเห็น · แชทกับน้องเซ็ต · ❓ วิธีใช้ / แจ้งปัญหา</li>
+</ul>
+<p>สเปกที่แนะนำ: iPhone iOS 16.4 ขึ้นไป · Android 10 ขึ้นไป RAM 4GB+ ใช้ Chrome ล่าสุด · PC ใช้ Chrome / Edge / Safari รุ่นล่าสุด</p>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-show"><h2><span class="n">21</span>ก่อนขึ้นโชว์ · กันสายเข้า</h2>
+<ol>
+<li>แท็บคืนนี้ → <b>เพิ่มเติม</b> → <b>⬇️ โหลด</b> (โหลดทั้งลิสต์) แล้วกด <b>✔️ เช็กเพลงคืนนี้</b> ให้ผ่านทุกเพลง</li>
+<li>เปิด <b>โหมดเครื่องบิน</b> และปิด Wi-Fi — สายโทรและ LINE จะเข้าไม่ได้</li>
+<li>เปิด <b>ห้ามรบกวน / โฟกัส</b> ไม่อนุญาตใคร และปิด “สายโทรซ้ำ”</li>
+<li>ปิดเสียงแจ้งเตือน LINE</li>
+<li>ตั้งเสียงเครื่องให้พอดี (ปิดโหมดเงียบ) และเสียบสายชาร์จ</li>
+<li>ติ๊กเช็กลิสต์ <b>🛡 ก่อนขึ้นโชว์</b> ให้ครบ — มีวิธีตั้งค่าแยก iPhone / Android ให้กดดูในแผ่นนั้น · กด <b>↺ เริ่มโชว์ใหม่</b> เพื่อล้างติ๊กสำหรับงานถัดไป</li>
+</ol>
+<div class="key">✅ เพลงทุกเพลงอยู่ในเครื่อง — เปิดโหมดเครื่องบินแล้ว<b>ยังเล่นได้ปกติ</b> (คู่มือนี้ก็เปิดได้แม้ไม่มีเน็ต)</div>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<section id="s-trouble"><h2><span class="n">22</span>มีปัญหา? แก้ยังไง</h2>
+<ul>
+<li><b>เล่นแล้วเงียบ / ค้าง:</b> ปิดแอปแล้วเปิดใหม่ (ตำแหน่งเพลงจะกลับมา)</li>
+<li><b>แอปยังเป็นรุ่นเก่า:</b> การตั้งค่า → <b>ตรวจหาอัปเดต</b> หรือปิดแล้วเปิดแอปใหม่</li>
+<li><b>ไม่เห็นเพลงที่นำเข้า:</b> เช็กว่าเปิดจากไอคอนหน้าจอโฮม ไม่ใช่ Safari แท็บ (คนละคลังกัน)</li>
+<li><b>นอมกับดนตรีออกผิดหู:</b> ตั้งข้างนอมที่ ✏️ ข้อมูลเพลง หรือแตะปุ่มแก้ในแถบเตือนสีเหลือง แล้วเช็ก L / C / R ในมิกเซอร์</li>
+<li><b>เครื่องกระตุก:</b> เปิด 🪶 โหมดเบาเครื่อง</li>
+<li><b>ไฟล์เสีย:</b> การตั้งค่า → ระบบ (ขั้นสูง) → <b>ตรวจไฟล์ทั้งหมด</b></li>
+</ul>
+<h3>ส่งรายงานปัญหาให้ทีมงาน</h3>
+<ol>
+<li>เปิด <b>❓ วิธีใช้ / แจ้งปัญหา</b> (การตั้งค่า → ช่วยเหลือ หรือปุ่ม ❓ ที่หัวลิสต์คืนนี้ในโหมด Live)</li>
+<li>เปิดหัวข้อ <b>9. มีปัญหา?</b> เขียนอาการ เช่น “กดเล่นแล้วเงียบ ตอนเพลงที่ 3”</li>
+<li>กด <b>📤 ส่งรายงานปัญหา</b> แล้วส่งไฟล์ให้ทีมงานทาง LINE / อีเมล</li>
+</ol>
+<figure class="f ph"><img src="img/settings-help.webp" width="620" height="1342" loading="lazy" decoding="async" alt="การตั้งค่า → ช่วยเหลือ → ❓ วิธีใช้ / แจ้งปัญหา"><figcaption>การตั้งค่า → ช่วยเหลือ → ❓ วิธีใช้ / แจ้งปัญหา</figcaption></figure>
+<p class="up"><a href="#toc">↑ กลับสารบัญ</a></p></section>
+<p class="foot">คู่มือนี้ใช้กับแอป SetSod (ไม่รวมหน้า SetSod Data) · เปิดได้แม้ไม่มีเน็ต</p>
+</main>
+<script>if(window.top===window)document.documentElement.classList.add('solo');</script>
+</body></html>
