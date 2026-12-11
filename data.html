@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.85">
+<meta name="bp-data" content="1.0.86">
 <title>SetSod Data Studio</title>
-<link rel="icon" href="favicon-mixer.png?v=1.0.85" sizes="64x64" type="image/png">
-<link rel="icon" href="data-icon-mixer-192.png?v=1.0.85" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="data-icon-mixer-512.png?v=1.0.85">
+<link rel="icon" href="favicon-mixer.png?v=1.0.86" sizes="64x64" type="image/png">
+<link rel="icon" href="data-icon-mixer-192.png?v=1.0.86" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="data-icon-mixer-512.png?v=1.0.86">
 <script>
 /* Data 1.0.85: new mixer filenames + ?v= — Chrome often ignores query alone on favicons */
 (function(){var v=(document.querySelector('meta[name="bp-data"]')||{}).content||'';if(!v)return;
@@ -405,6 +405,13 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
   .zoombox input{width:64px}
   .top .spacer{display:none}
 }
+/* Data 1.0.86: ≤380 px (e.g. 360) — brand + version chip were ~18 px too wide, the clock wrapped and pushed ⚙ 🏠 onto a row of their own */
+@media (max-width:380px){
+  .top{gap:4px 4px;padding:6px 6px}
+  .brand{gap:5px}
+  #dataVer{font-size:11px;padding-left:6px;padding-right:6px}
+  .zoombox input{width:52px}
+}
 </style>
 </head>
 <body>
@@ -413,7 +420,7 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
 <div class="shell" id="app">
   <header class="top">
     <a class="brand" href="data.html" aria-label="SetSod Data">
-      <img class="brand-mark" src="setsod-mark-mixer.png?v=1.0.85" width="38" height="38" alt="" decoding="async">
+      <img class="brand-mark" src="setsod-mark-mixer.png?v=1.0.86" width="38" height="38" alt="" decoding="async">
       <span class="brand-word"><b>SetSod</b><span>Data</span></span>
     </a>
     <span class="verpill" id="dataVer" title="เวอร์ชัน SetSod Data (แยกจากแอป SetSod)">Data <b>—</b></span>
@@ -1472,7 +1479,7 @@ async function makeDataNow(){
     if(out.length<2){toast('เรนเดอร์ไม่ครบ');return}
     const nCue=(studio.state.markers||[]).filter(m=>m.kind==='count'||m.kind==='section').length;
     // ci:0/cia:0 → นับอยู่ในไฟล์แล้ว (ก่อนเพลงหรือทับอินโทร) แอปอย่านับซ้ำ
-    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-1.0.80',outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
+    const meta={s:nomSide,ci:0,cia:0,b:bpm,t0,feel,flourish:flourish?1:0,sr,from:'data-'+DATAV,outFmt:r.outFmt||'dual',ciBaked:r.ciMode==='pre'?ci:0,
       ciOver:r.ciMode==='over'?ci:0,rate:r.rate,cues:nCue,say:sayCount,endT:endT!=null?Math.round(endT*1000)/1000:null,...(guide.tm?{tm:guide.tm,songs:guide.tm.length}:{})};
     window.__lastExport={files:out,meta,report,endT,dual:dualFile};
     await sendStemsToSetsod(out,meta);
