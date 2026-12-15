@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.89">
+<meta name="bp-data" content="1.0.90">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="favicon-mixer.png?v=1.0.86" sizes="64x64" type="image/png">
 <link rel="icon" href="data-icon-mixer-192.png?v=1.0.86" sizes="192x192" type="image/png">
@@ -535,7 +535,8 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
     <div class="drop" id="dropAi" title="ลากไฟล์เพลงมาวาง หรือคลิกเพื่อเลือก — แยก AI อัตโนมัติ">🎵 <b>ลากเพลงมาวาง</b> / คลิกเลือก<input id="fAi" type="file" accept="audio/*" multiple hidden></div>
     <button type="button" class="btn" id="btnAddSong" hidden title="➕ เพิ่มเพลงต่อท้าย — เลือก/ลากได้หลายไฟล์ แต่ละเพลงแยก AI ของตัวเอง แล้วต่อท้ายไทม์ไลน์ (เมดเลย์ / เซ็ต) · นอมตามจังหวะของแต่ละเพลง">➕ เพลง</button><input id="fAdd" type="file" accept="audio/*" multiple hidden>
     <button type="button" class="btn tog" id="btnHq" aria-pressed="false" hidden title="💎 คุณภาพสูง (BS-RoFormer) — แยกเสียงชัดกว่า เสียงรั่วน้อยกว่า · โหลดโมเดลครั้งแรก ~336–676 MB · ช้ากว่าปกติ · พีซีเท่านั้น">💎 HQ</button>
-    <button type="button" class="btn tog" id="btn2s" aria-pressed="false" hidden title="💎+ ร้องสะอาดขึ้น (ทดลอง) — 2 ขั้น: ดึงเสียงร้องด้วย Mel-Band RoFormer ก่อน แล้วแยกดนตรีที่เหลือด้วย 💎 HQ · โหลดโมเดลเพิ่มครั้งแรก ~464 MB · ช้าลงราว 1.5 เท่า · ต้องมีการ์ดจอ (WebGPU) · พีซีเท่านั้น">💎+ ร้อง</button>
+    <button type="button" class="btn tog" id="btnCl" aria-pressed="false" title="🎤+ นำ/คอรัสสะอาดขึ้น (ทดลอง) — กรองเสียงกระทบที่หลุดในแทร็กร้อง แล้วแบ่งนำ/คอรัสแบบนุ่ม · มีผลกับการแยกนำ/คอรัสครั้งถัดไป · ไม่โหลดโมเดลเพิ่ม">🎤+ นำ/คอรัส</button>
+    <button type="button" class="btn tog" id="btn2s"aria-pressed="false" hidden title="💎+ ร้องสะอาดขึ้น (ทดลอง) — 2 ขั้น: ดึงเสียงร้องด้วย Mel-Band RoFormer ก่อน แล้วแยกดนตรีที่เหลือด้วย 💎 HQ · โหลดโมเดลเพิ่มครั้งแรก ~464 MB · ช้าลงราว 1.5 เท่า · ต้องมีการ์ดจอ (WebGPU) · พีซีเท่านั้น">💎+ ร้อง</button>
     <button type="button" class="btn tog icon" id="btnGate" aria-pressed="false" hidden title="🔇 ตัดสเต็มที่เพลงนี้ไม่มี (ใช้กับ 💎 HQ) — ปิดอยู่: เก็บเสียงเบาทุกเลนตามที่แยกได้ · เปิด: สเต็มที่เบาไม่ถึง −50 dBFS ทั้งเพลงกลายเป็นเงียบสนิท (เลนยังอยู่ ไม่ลบ) · มีผลตอนแยกเพลงถัดไป">🔇</button>
     <button class="btn" id="goAi" hidden>↻ ลองแยกใหม่</button>
     <span class="status" id="sAi"></span>
@@ -693,6 +694,7 @@ const studio=createStudio({
   onTapAt(r){window.__onTapAt?.(r)},
   onProject(st){document.getElementById('sOut').textContent=`${st.title} · BPM ${Math.round((st.bpm||0)*100)/100}${st.dirty?' · ยังไม่บันทึก':''} · Space เล่น/หยุด · T แตะจังหวะ 1`},
   gpuF16:()=>gpuF16,
+  cleanKara:()=>{const b=document.getElementById('btnCl');return !!b&&b.getAttribute('aria-pressed')==='true'}, // Data 1.0.90
   isPhone:()=>!desk,
   onFineProg(msg){const el=document.getElementById('sAi');if(el)el.textContent=msg}
 });
@@ -950,6 +952,14 @@ function runKim(L,R,sr,isCancelled,secIn){return new Promise((ok,no)=>{
 const use2s=()=>desk&&!!S2&&gpuF16&&useHq()&&$('btn2s').getAttribute('aria-pressed')==='true';
 function set2s(on,save=true){const b=$('btn2s');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);if(save){try{localStorage.setItem('ssd-2s',on?'1':'0')}catch(e){}}}
 if(!desk)$('btn2s').style.display='none';else{$('btn2s').hidden=false;let v=null;try{v=localStorage.getItem('ssd-2s')}catch(e){}set2s(v==='1',false)}
+// Data 1.0.90: 🎤+ cleaner lead/backing split (experimental, off by default). Applies to the NEXT lead/backing split (✂ on the vocals lane).
+function setCl(on,save=true){const b=$('btnCl');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);if(save){try{localStorage.setItem('ssd-cl',on?'1':'0')}catch(e){}}}
+{let v=null;try{v=localStorage.getItem('ssd-cl')}catch(e){}setCl(v==='1',false)}
+$('btnCl').onclick=()=>{
+  if($('btnCl').getAttribute('aria-pressed')==='true'){setCl(false);toast('ปิด 🎤+ — แยกนำ/คอรัสแบบเดิม');return}
+  if(!confirm('🎤+ นำ/คอรัสสะอาดขึ้น (ทดลอง)\n\n• กรองเสียงกระทบ (ปรบมือ/ไฮแฮต) ที่หลุดมาในแทร็กร้องออกก่อน แล้วแบ่งนำ/คอรัสแบบนุ่ม\n• ไม่โหลดโมเดลเพิ่ม · ใช้ได้ทั้งพีซีและมือถือ\n• เสียงกระทบที่กรองออกจะไม่ถูกเติมกลับเข้าเลนใดเลน (รวมสองเลนจึงเบากว่าแทร็กร้องเดิมเล็กน้อย)\n• ยังไม่ใช่ค่าเริ่มต้น — ฟังเทียบก่อนว่าดีกว่าจริง\n\nเปิดใช้?'))return;
+  setCl(true);toast('🎤+ เปิดแล้ว — การแยกนำ/คอรัสครั้งถัดไปจะใช้วิธีใหม่');
+};
 $('btn2s').onclick=()=>{
   if(aiBusy)return toast('รอให้แยกเพลงนี้เสร็จก่อน');
   if(use2s()||$('btn2s').getAttribute('aria-pressed')==='true'){set2s(false);toast('ปิด 💎+ — ใช้ 💎 HQ ปกติ');if(aiFile){$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่'}return}
