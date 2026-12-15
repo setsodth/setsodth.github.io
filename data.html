@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.87">
+<meta name="bp-data" content="1.0.88">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="favicon-mixer.png?v=1.0.86" sizes="64x64" type="image/png">
 <link rel="icon" href="data-icon-mixer-192.png?v=1.0.86" sizes="192x192" type="image/png">
@@ -805,6 +805,10 @@ async function startAi(){
     $('sAi').textContent=`⏳ ไฟล์ ${fmtMmSs(secIn)} · เริ่มแยก…`;
     const hq=useHq();const hqT0=performance.now(); // Data 1.0.41: 💎 HQ = BS-RoFormer-SW (same protocol / stem names)
     const D=hq?'💎 ':'';
+    // Data 1.0.88: HQ is on by default, so the first big download (~676 MB) is asked once instead of starting silently; yes = remembered as opted in
+    if(hq&&hqPref()!=='1'){let big=false;try{big=localStorage.getItem('ssd-hq-dl')==='2'}catch(e){}
+      if(!big&&!confirm('💎 แยกเสียงคุณภาพสูงสุด (BS-RoFormer ตัวเต็ม) เป็นค่าเริ่มต้นแล้ว\n\n• โหลดโมเดลครั้งแรก ~676 MB (ครั้งเดียว เก็บไว้ในเครื่อง)\n• แยกเพลง 4 นาที ประมาณ 2–10 นาที (ใช้การ์ดจอ)\n• กด ตกลง = โหลดและใช้ตัวนี้ · กด ยกเลิก = ใช้โหมดปกติ (เร็ว ไม่ต้องโหลด)')){setHq(false);throw Object.assign(new Error('ยกเลิกแล้ว — เลือกโหมดปกติ กด ↻ แยกใหม่ ได้เลย'),{cancel:1})}
+      try{localStorage.setItem('ssd-hq','1')}catch(e){}}
     // 💾 cache lookup: file hash + engine + model/overlap settings (+ what this machine picks) — a hit skips the split
     let cKey=null,hit=null;
     if(fileHash){try{cKey=SC.cacheKey(fileHash,await SC.settingsSig({hq,gpu:gpuF16}));if(!force){$('sAi').textContent=`🔎 ${D}หาสเต็มที่แยกไว้…`;hit=await SC.getStems(cKey)}}catch(e){hit=null}}
@@ -900,13 +904,16 @@ async function startAi(){
 }
 $('goAi').onclick=()=>{aiForce=$('goAi').dataset.force==='1';delete $('goAi').dataset.force;startAi()};
 // Data 1.0.41 — 💎 HQ (BS-RoFormer-SW 6-stem) toggle: PC only, default off (htdemucs_6s), remembered; confirm before the 336 MB download
-const useHq=()=>desk&&$('btnHq').getAttribute('aria-pressed')==='true';
-function setHq(on){const b=$('btnHq');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);try{localStorage.setItem('ssd-hq',on?'1':'0')}catch(e){}paintGate()}
+// Data 1.0.88: 💎 HQ (full 13.35 s graph on WebGPU) is the DEFAULT on a PC. Pref 'ssd-hq': unset = auto (HQ only when the GPU can run it —
+// a CPU split of a song takes hours, so no-GPU PCs stay on the normal split), '1' = user turned it on, '0' = user turned it off.
+const hqPref=()=>{try{return localStorage.getItem('ssd-hq')}catch(e){return null}};
+const useHq=()=>desk&&$('btnHq').getAttribute('aria-pressed')==='true'&&(hqPref()==='1'||gpuF16);
+function setHq(on,save=true){const b=$('btnHq');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);if(save){try{localStorage.setItem('ssd-hq',on?'1':'0')}catch(e){}}paintGate()}
 /* Data 1.0.74: 🔇 silence gate for stems the song does not have (HQ worker, peak < −50 dBFS → digital silence). OFF by default, remembered like 💎 */
 const gateOn=()=>{try{return localStorage.getItem('ssd-hq-gate')==='1'}catch(e){return false}};
 function paintGate(){const g=$('btnGate');if(!g)return;const on=gateOn();g.setAttribute('aria-pressed',on?'true':'false');g.classList.toggle('on',on);g.hidden=!(desk&&$('btnHq').getAttribute('aria-pressed')==='true')}
 $('btnGate').onclick=()=>{if(aiBusy)return toast('รอให้แยกเพลงนี้เสร็จก่อน');const on=!gateOn();try{localStorage.setItem('ssd-hq-gate',on?'1':'0')}catch(e){}paintGate();toast(on?'🔇 เปิด: สเต็มที่เพลงนี้ไม่มี (เบาไม่ถึง −50 dBFS) จะเงียบสนิท — มีผลกับเพลงถัดไป':'🔇 ปิด: เก็บเสียงเบาทุกเลนตามที่แยกได้ (ค่าเดิม)');if(aiFile){$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่ด้วย 💎'}};
-if(!desk)$('btnHq').style.display='none';else{$('btnHq').hidden=false;let v=null;try{v=localStorage.getItem('ssd-hq')}catch(e){}setHq(v==='1')}
+if(!desk)$('btnHq').style.display='none';else{$('btnHq').hidden=false;setHq(hqPref()!=='0',false)}
 $('btnHq').onclick=async()=>{
   if(aiBusy)return toast('รอให้แยกเพลงนี้เสร็จก่อน');
   if(useHq()){setHq(false);toast('ใช้โหมดปกติ (เร็ว)');if(aiFile){delete $('goAi').dataset.force;$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่โหมดปกติ'}return}
