@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.92">
+<meta name="bp-data" content="1.0.93">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="favicon-mixer.png?v=1.0.86" sizes="64x64" type="image/png">
 <link rel="icon" href="data-icon-mixer-192.png?v=1.0.86" sizes="192x192" type="image/png">
@@ -1522,7 +1522,7 @@ async function makeDataNow(){
     try{await studio.loadCiVoices()}catch(e){}
     const padPace=(r.countPace===.5||r.countPace===0.5||r.countPace===2||r.countPace===4)?r.countPace:1;
     const ciBpm=(studio.songSegs&&studio.songSegs()||[{bpm}])[0].bpm; // 1.0.79: count-in at the first song's tempo
-    const pad=r.ciMode==='pre'?ci*(r.meter>=2&&r.meter<=6?r.meter:4)*(60/ciBpm)*padPace:0,total=pad+musicDur;
+    const pad=r.ciMode==='pre'?(ci>0?(r.meter>=2&&r.meter<=6?2+ci*r.meter:ci*4):0)*(60/ciBpm)*padPace:0,total=pad+musicDur;
     // music bed first (needed for auto end-of-click)
     // 1.0.69 (MUS-23b): in ⏪ นับก่อน the studio already sits the music at the count gap (clip.start = pad) — only add what is missing,
     // the old pad + clip.start put the song a 2nd count-in late (2×pad) against the clicks in the file / SetSod
