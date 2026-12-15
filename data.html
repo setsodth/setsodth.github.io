@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.95">
+<meta name="bp-data" content="1.0.96">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="favicon-mixer.png?v=1.0.86" sizes="64x64" type="image/png">
 <link rel="icon" href="data-icon-mixer-192.png?v=1.0.86" sizes="192x192" type="image/png">
@@ -256,6 +256,9 @@ label.chk{display:inline-flex;gap:5px;align-items:center;color:var(--mut);font-s
 @media (max-width:640px){.aibar{width:72px}.menu.cachem .pop{min-width:0;width:min(300px,calc(100vw - 16px))}}
 .recipe .cnt{display:inline-flex;gap:2px;align-items:center}
 .recipe .cnt select{max-width:78px}
+.recipe .numpal .nw{padding:3px 8px;font-weight:700}
+.recipe .numpal .nw.armed{background:#7be0a0;color:#04121a;border-color:#7be0a0}
+.recipe .numpal select{max-width:104px}
 .recipe .cnt.say select{max-width:96px}
 #btnSay{white-space:nowrap}
 #btnSay.armed{background:#64d2ff;color:#04121a;border-color:#64d2ff}
@@ -549,8 +552,8 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
       <label class="chk" title="ปิด = แยกใหม่ทุกครั้ง ไม่เก็บสเต็มในเครื่อง"><input type="checkbox" id="chkStemCache" checked> เก็บสเต็มเพลงที่แยกแล้ว</label>
     </div></details>
     <button type="button" class="btn pri" id="btnRefPreset" title="ตั้งทุกอย่างเหมือนไฟล์ตัวอย่าง: บี๊บทุก 2 จังหวะ · นับเข้าตอนต้นเพลง · 48k · −11 LUFS">📄 แบบไฟล์ตัวอย่าง</button>
-    <span class="cnt"><button type="button" class="btn" id="btnCount" aria-pressed="false" title="เปิดแล้วคลิกบนไทม์ไลน์ตรงไหน = นับตรงนั้น (ตามนอมของเพลง) · คลิกที่ช่องนับ = ลบ · ลาก = ย้าย">🗣 นับ 1-2-3-4</button><select id="rCountN" title="แบบการนับ"><option value="8" title="one · two · one two three four">8 ครั้ง</option><option value="4" title="one two three four">4 ครั้ง</option></select><select id="rMeter" title="อัตราจังหวะ — นับเข้าและนับก่อนท่อนออกเสียงครบทุกจังหวะตามห้อง (เช่น 4/4 = 1 2 | 1 2 3 4) · 'เดิม' = แบบเก่า 1 · 2 · 1 2 3 4 มีช่องว่าง"><option value="">จังหวะ: แบบเดิม</option><option value="4" selected>4/4</option><option value="3">3/4</option><option value="2">2/4</option><option value="5">5/4</option><option value="6">6/8</option></select><select id="rCountPace" title="จังหวะนับเทียบกับจังหวะนอม — ทุกจังหวะ / เร็ว / ช้า / ช้ามาก"><option value="1" selected>ทุกจังหวะ (ตามนอม)</option><option value="0.5">เร็ว (2×)</option><option value="2">ช้า (½)</option><option value="4">ช้ามาก (¼)</option></select></span>
-    <span class="cnt say" id="sayBar"><button type="button" class="btn" id="btnSay" aria-pressed="false" title="📣 เสียงพูดบอกท่อน: แต่ละคำมีเลนของตัวเอง (เข้าฮุก · เข้าเวิร์ส · เข้าโซโล่) มี M และระดับเสียงแยก · เปิดแล้วแตะในเลนตรงไหนก็ได้ = วางคำนั้นตรงนั้น · ในไฟล์ ทำดาต้า แต่ละคำเป็นไฟล์แยก · แตะป้าย = ฟัง · ลาก = ย้าย · ✕ = ลบ">📣 คำพูด</button><select id="rSayWord" title="คำที่จะวาง (แตะในเลนคำไหน ก็วางคำของเลนนั้น)" aria-label="คำที่จะวาง"><option value="hook">เข้าฮุก</option><option value="verse">เข้าเวิร์ส</option><option value="solo">เข้าโซโล่</option></select><select id="rSaySnap" title="วางแล้วติดตรงไหน — จังหวะนอม / ต้นห้อง / อิสระ" aria-label="การติดจังหวะ"><option value="beat" selected>ติดจังหวะ</option><option value="bar">ติดต้นห้อง</option><option value="free">อิสระ</option></select><select id="rSayVoice" title="เสียงผู้พูด" aria-label="เสียงผู้พูด"><option value="m" selected>เสียงชาย</option><option value="f">เสียงหญิง</option></select><button type="button" class="btn" id="btnSayHear" title="ฟังคำที่เลือก" aria-label="ฟังคำที่เลือก">🔈</button></span>
+    <span class="cnt numpal" id="numPal" title="เสียงนับทีละคำ: กดคำ แล้วคลิกวางบนไทม์ไลน์ตรงไหนก็ได้ · ย้าย = ลาก · ลบ = ✕ · ปรับการติดจังหวะที่ช่อง ติดจังหวะ/อิสระ"><button type="button" class="btn nw" data-w="one">วัน</button><button type="button" class="btn nw" data-w="two">ทู</button><button type="button" class="btn nw" data-w="three">ทรี</button><button type="button" class="btn nw" data-w="four">โฟร์</button><button type="button" class="btn nw nw56" data-w="five">ห้า</button><button type="button" class="btn nw nw56" data-w="six">หก</button><select id="rMeter" title="อัตราจังหวะของนอมและเสียงนับเข้า — 7/8 นับเป็นกลุ่ม 1 2 3 · 1 2 · 1 2 · ♩. = นอมนับทีละ 3 พยางค์"><option value="2/4">2/4</option><option value="3/4">3/4</option><option value="4/4" selected>4/4</option><option value="5/4">5/4</option><option value="5/8">5/8</option><option value="6/8">6/8</option><option value="6/8d">6/8 ♩.</option><option value="7/8">7/8</option><option value="8/8">8/8</option><option value="9/8">9/8</option><option value="9/8d">9/8 ♩.</option><option value="10/8">10/8</option><option value="11/8">11/8</option><option value="12/8">12/8</option><option value="12/8d">12/8 ♩.</option><option value="13/8">13/8</option><option value="">แบบเดิม (1 · 2 · 1 2 3 4)</option></select><select id="rSub" title="จังหวะย่อย: คลิกเบาๆ แทรกระหว่างจังหวะ"><option value="0" selected>ไม่แบ่งย่อย</option><option value="2">แบ่ง 2 (ครึ่งจังหวะ)</option><option value="3">แบ่ง 3 (สามพยางค์)</option><option value="4">แบ่ง 4 (สิบหก)</option></select></span><span hidden id="cntOld"><button type="button" class="btn" id="btnCount" aria-pressed="false">🗣 นับ 1-2-3-4</button><select id="rCountN"><option value="8" selected>8</option><option value="4">4</option></select><select id="rCountPace"><option value="1" selected>1</option></select></span>
+    <span class="cnt say" id="sayBar"><button type="button" class="btn" id="btnSay" aria-pressed="false" title="📣 เสียงพูดบอกท่อน: แต่ละคำมีเลนของตัวเอง (เข้าฮุก · เข้าเวิร์ส · เข้าโซโล่) มี M และระดับเสียงแยก · เปิดแล้วแตะในเลนตรงไหนก็ได้ = วางคำนั้นตรงนั้น · ในไฟล์ ทำดาต้า แต่ละคำเป็นไฟล์แยก · แตะป้าย = ฟัง · ลาก = ย้าย · ✕ = ลบ">📣 คำพูด</button><select id="rSayWord" title="คำที่จะวาง (แตะในเลนคำไหน ก็วางคำของเลนนั้น)" aria-label="คำที่จะวาง"><option value="hook">เข้าฮุก</option><option value="verse">เข้าเวิร์ส</option><option value="solo">เข้าโซโล่</option><option value="one">วัน</option><option value="two">ทู</option><option value="three">ทรี</option><option value="four">โฟร์</option><option value="five">ไฟว์</option><option value="six">ซิกซ์</option></select><select id="rSaySnap" title="วางแล้วติดตรงไหน — จังหวะนอม / ต้นห้อง / อิสระ" aria-label="การติดจังหวะ"><option value="beat" selected>ติดจังหวะ</option><option value="bar">ติดต้นห้อง</option><option value="free">อิสระ</option></select><select id="rSayVoice" title="เสียงผู้พูด" aria-label="เสียงผู้พูด"><option value="m" selected>เสียงชาย</option><option value="f">เสียงหญิง</option></select><button type="button" class="btn" id="btnSayHear" title="ฟังคำที่เลือก" aria-label="ฟังคำที่เลือก">🔈</button></span>
     <label class="chk">นับเข้า <select id="rIntro"><option value="0">ไม่นับ</option><option value="over1" selected>ต้นเพลง 1 รอบ</option><option value="over2">ต้นเพลง 2 รอบ</option><option value="pre1">ก่อนเพลง 1 ห้อง</option><option value="pre2">ก่อนเพลง 2 ห้อง</option></select></label>
     <div class="rlead" id="rLead" title="Data 1.0.61 — ⭐ เสียงเด่นของเพลงนี้ (จำแยกต่อเพลง)">
       <span title="⭐ เสียงเด่น: เลนที่เลือกดังขึ้น +3 dB · กดซ้ำ = ยกเลิก">⭐</span>
@@ -621,7 +624,7 @@ fetch('dl/data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():nul
   const n=s=>String(s).split('.').map(x=>+x||0),a=n(v),b=n(_DV);let newer=false;for(let i=0;i<3;i++){if(a[i]!==b[i]){newer=a[i]>b[i];break}}
   if(!newer)return;const k='ssd-reload-'+v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
   const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});
-const [{createStudio},{DATAV,DATACHG,dataWhatsNew},{REF_PRESET},{openMetroSongsSheet},{initStemView}]=await Promise.all([
+const [{createStudio},{DATAV,DATACHG,dataWhatsNew},{REF_PRESET,normMeter,ciBeats:ciBeatsOf},{openMetroSongsSheet},{initStemView}]=await Promise.all([
   import('./data-studio.js?v='+_DV),
   import('./data-ver.js?v='+_DV),
   import('./data-nom.js?v='+_DV),
@@ -685,7 +688,7 @@ const studio=createStudio({
   countPace(){const p=+document.getElementById('rCountPace')?.value;return (p===.5||p===0.5||p===2||p===4)?p:1},
   tapArmed(){return !!window.__tapArmed},
   sayArmed(){return !!window.__sayArmed},
-  sayWord(){const w=document.getElementById('rSayWord')?.value;return (w==='verse'||w==='solo')?w:'hook'},
+  sayWord(){const w=document.getElementById('rSayWord')?.value;return (w==='verse'||w==='solo'||['one','two','three','four','five','six'].includes(w))?w:'hook'},
   onSayMix(){window.__onSayMix?.()},
   onSayLane(w){window.__onSayLane?.(w)},
   sayVoice(){return document.getElementById('rSayVoice')?.value==='f'?'f':'m'},
@@ -1103,14 +1106,14 @@ $('rGenre').onchange=async()=>{const g=$('rGenre').value;LP.genre=g;const G=GENR
 function guideKeysFromUI(){return [...$('rGuideBox').querySelectorAll('input[data-guide]:checked')].map(x=>x.dataset.guide)}
 function recipeState(){return{mute:muteKeysFromUI(),nom:$('rNom').value,ci:+$('rCi').value,feel:$('rFeel').value||'normal',flourish:!!$('rFlourish').checked,
   rate:+$('rRate').value===2?2:1,accent:!!$('rAccent').checked,ciMode:$('rCiMode').value==='over'?'over':'pre',cues:true,endAuto:!!$('rEndAuto').checked,
-  outFmt:$('rOutFmt')?.value==='mono'?'mono':'dual',countPace:(()=>{const p=+$('rCountPace')?.value;return (p===.5||p===0.5||p===2||p===4)?p:1})(),meter:(()=>{const m=+$('rMeter')?.value;return(m>=2&&m<=6)?m:0})(),
+  outFmt:$('rOutFmt')?.value==='mono'?'mono':'dual',countPace:(()=>{const p=+$('rCountPace')?.value;return (p===.5||p===0.5||p===2||p===4)?p:1})(),meter:normMeter($('rMeter')?.value),sub:(()=>{const s=+$('rSub')?.value;return(s===2||s===3||s===4)?s:0})(),
   lead:LP.lead,genre:LP.genre,cutSolo:LP.cutSolo,push:LP.push,pushPrev:LP.pushPrev,keep:LP.keep,keepPrev:LP.keepPrev,house:LP.house,sr:+$('rSr').value||0,loud:!!$('rLoud').checked,lufs:(()=>{const v=+$('rLufs')?.value;return (v===-14||v===-10||v===-12)?v:-12})(),guide:{on:!!$('rGuide').checked,stems:guideKeysFromUI(),db:Math.max(-40,Math.min(-12,+$('rGuideDb').value||-28))}}}
 function syncNomOpt(){const r=recipeState();studio.state.recipe=r;studio.state.nomOpt={style:r.feel||'normal',flourish:!!r.flourish,rate:r.rate,accent:r.accent,ciMode:r.ciMode,ci:r.ci,cues:r.cues,
-  countPace:r.countPace,meter:r.meter,endT:undefined};return r}
+  countPace:r.countPace,meter:r.meter,sub:r.sub,endT:undefined};return r}
 function applyRecipeState(o){if(!o)return;LP.lead=o.lead||'';LP.genre=o.genre||'';LP.cutSolo=!!o.cutSolo;LP.push=!!o.push;LP.pushPrev=Array.isArray(o.pushPrev)?o.pushPrev:null;LP.keep=!!o.keep;LP.keepPrev=Array.isArray(o.keepPrev)?o.keepPrev:null;if('house' in o)LP.house=o.house!==false;studio.setPush(LP.push);paintLead();if(Array.isArray(o.mute))setMuteUI(o.mute);if(o.nom)$('rNom').value=o.nom;if(o.ci!=null)$('rCi').value=String(o.ci);if(o.feel)$('rFeel').value=o.feel;if('flourish' in o)$('rFlourish').checked=!!o.flourish;
   if(o.rate)$('rRate').value=String(o.rate===2?2:1);if('accent' in o)$('rAccent').checked=!!o.accent;if(o.ciMode)$('rCiMode').value=o.ciMode==='over'?'over':'pre';if('cues' in o)$('rCues').checked=!!o.cues;if('endAuto' in o)$('rEndAuto').checked=!!o.endAuto;
   if(o.outFmt&&$('rOutFmt'))$('rOutFmt').value=o.outFmt==='mono'?'mono':'dual';
-  if($('rMeter')&&('meter' in o)){$('rMeter').value=(+o.meter>=2&&+o.meter<=6)?String(+o.meter):'';try{paintCountN()}catch(e){}} // no key (project from before 1.0.91) → keep the default 4/4
+  if($('rMeter')&&('meter' in o))$('rMeter').value=normMeter(o.meter);if($('rSub')&&('sub' in o))$('rSub').value=String((+o.sub===2||+o.sub===3||+o.sub===4)?+o.sub:0); // no key (project from before 1.0.91) → keep the default 4/4
   if(o.countPace!=null&&$('rCountPace')){const p=+o.countPace;$('rCountPace').value=(p===.5||p===0.5||p===2||p===4)?String(p):'1'}
   if(o.sr!=null)$('rSr').value=String([44100,48000].includes(+o.sr)?+o.sr:0);if('loud' in o)$('rLoud').checked=!!o.loud;
   if(o.lufs!=null&&$('rLufs')){const v=+o.lufs;$('rLufs').value=(v===-14||v===-10||v===-12)?String(v):'-12'}
@@ -1328,11 +1331,15 @@ $('rIntro').onchange=()=>{
 $('rCountPace').onchange=()=>{const raw=+$('rCountPace').value,p=(raw===.5||raw===0.5||raw===2||raw===4)?raw:1;syncNomOpt();
   try{for(const m of studio.state.markers||[])if(m.kind==='count')m.pace=p;studio.setMarkers(studio.state.markers)}catch(e){}
   markSetDirty();refreshGuides();$('sRecipe').textContent='จังหวะนับ: '+(p===.5||p===0.5?'เร็ว (2×)':p===2?'ช้า (½)':p===4?'ช้ามาก (¼)':'ทุกจังหวะ (ตามนอม)')};
-function paintCountN(){const m=+$('rMeter').value,o8=$('rCountN').querySelector('option[value="8"]'),o4=$('rCountN').querySelector('option[value="4"]'),bar=Array.from({length:m},(_,i)=>i+1).join(' ');
-  o8.textContent=m?'1 2 | '+bar:'8 ครั้ง';o4.textContent=m?bar:'4 ครั้ง';o8.title=m?'สองจังหวะนำ แล้วนับครบห้อง — ออกเสียงทุกจังหวะ':'one · two · one two three four';o4.title=m?'นับครบห้องเดียว':'one two three four'}
-paintCountN();
-$('rMeter').onchange=()=>{paintCountN();syncNomOpt();try{studio.setMarkers(studio.state.markers)}catch(e){}markSetDirty();refreshGuides();const m=+$('rMeter').value;$('sRecipe').textContent=m?('อัตราจังหวะ: '+(m===6?'6/8':m+'/'+(m===5?4:4))+' · นับครบทุกจังหวะ 1 2 | 1…'+m):'อัตราจังหวะ: แบบเดิม'};
-$('rCountN').onchange=()=>{$('sRecipe').textContent=+$('rCountN').value===4?'แบบนับ: 1 2 3 4':'แบบนับ: 1 · 2 · 1 2 3 4'};
+function paintCountN(){}
+function paintNumPal(){const m=normMeter($('rMeter').value);document.querySelectorAll('#numPal .nw56').forEach(b=>b.hidden=!(m==='5/4'||m==='6/8'));
+  document.querySelectorAll('#numPal .nw').forEach(b=>b.classList.toggle('armed',!!window.__sayArmed&&$('rSayWord').value===b.dataset.w))}
+paintNumPal();
+document.querySelectorAll('#numPal .nw').forEach(b=>b.onclick=()=>{const w=b.dataset.w;if(window.__sayArmed&&$('rSayWord').value===w){setArmed('say',false);return}
+  $('rSayWord').value=w;saveSayUi();studio.playSay(w,'m');setArmed('say',true)});
+$('rMeter').onchange=()=>{syncNomOpt();paintNumPal();try{studio.setMarkers(studio.state.markers)}catch(e){}markSetDirty();refreshGuides();const m=normMeter($('rMeter').value);$('sRecipe').textContent=m?('อัตราจังหวะ: '+m.replace('d',' ♩.')):'อัตราจังหวะ: แบบเดิม'};
+$('rSub').onchange=()=>{syncNomOpt();markSetDirty();refreshGuides();const s=+$('rSub').value;$('sRecipe').textContent=s?'จังหวะย่อย: แบ่ง '+s:'ไม่แบ่งจังหวะย่อย'};
+$('rCountN').onchange=()=>{};
 syncIntroUI();
 /* 📄 one-tap preset = measured reference file (icon distinct from ⭐ เสียงเด่น) */
 $('btnRefPreset').onclick=()=>{
@@ -1349,6 +1356,7 @@ function setArmed(kind,on){
   window.__countArmed=kind==='count'?on:false;window.__tapArmed=kind==='tap'?on:false;window.__sayArmed=kind==='say'?on:false;
   $('btnSay').classList.toggle('armed',!!window.__sayArmed);$('btnSay').setAttribute('aria-pressed',window.__sayArmed?'true':'false');
   $('btnSay').textContent=window.__sayArmed?'📣 กำลังวาง':'📣 คำพูด';$('app').classList.toggle('saying',!!window.__sayArmed);
+  try{paintNumPal()}catch(e){}
   $('btnCount').classList.toggle('armed',!!window.__countArmed);$('btnTap').classList.toggle('armed',!!window.__tapArmed);
   $('btnCount').setAttribute('aria-pressed',window.__countArmed?'true':'false');
   $('btnCount').textContent=window.__countArmed?'🗣 กำลังนับ (Esc)':'🗣 นับ 1-2-3-4';
@@ -1522,7 +1530,7 @@ async function makeDataNow(){
     try{await studio.loadCiVoices()}catch(e){}
     const padPace=(r.countPace===.5||r.countPace===0.5||r.countPace===2||r.countPace===4)?r.countPace:1;
     const ciBpm=(studio.songSegs&&studio.songSegs()||[{bpm}])[0].bpm; // 1.0.79: count-in at the first song's tempo
-    const pad=r.ciMode==='pre'?(ci>0?(r.meter>=2&&r.meter<=6?2+ci*r.meter:ci*4):0)*(60/ciBpm)*padPace:0,total=pad+musicDur;
+    const pad=r.ciMode==='pre'?ciBeatsOf(ci,r.meter)*(60/ciBpm)*padPace:0,total=pad+musicDur;
     // music bed first (needed for auto end-of-click)
     // 1.0.69 (MUS-23b): in ⏪ นับก่อน the studio already sits the music at the count gap (clip.start = pad) — only add what is missing,
     // the old pad + clip.start put the song a 2nd count-in late (2×pad) against the clicks in the file / SetSod
@@ -1531,7 +1539,7 @@ async function makeDataNow(){
     studio.fadeHardStarts(mono,sr,0.004,pad);
     const endT=r.endAuto?studio.musicEndSec(mono,sr,pad):undefined;
     const guide=studio.makeExportClickBuf(musicDur,bpm,sr,{ci,style:feel,flourish,t0,rate:r.rate,accent:r.accent,ciMode:r.ciMode,
-      cues:r.cues,markers:studio.state.markers,endT,countPace:r.countPace,meter:r.meter,ciGain:studio.ciRelGain()}); // 1.0.69: pace + นับเข้า level = the preview
+      cues:r.cues,markers:studio.state.markers,endT,countPace:r.countPace,meter:r.meter,sub:r.sub,ciGain:studio.ciRelGain()}); // 1.0.69: pace + นับเข้า level = the preview
     // 1.0.68 (MUS-23) 📣 เข้าฮุก / เข้าเวิร์ส / เข้าโซโล่ are IN the นอม channel like the spoken วัน ทู ทรี โฟร์ (not separate files) —
     // each lane's M and level apply, same balance against the clicks as the preview
     let sayCount={};try{sayCount=studio.mixSayInto(guide.buf,pad)||{}}catch(e){console.warn('say mix',e)}
