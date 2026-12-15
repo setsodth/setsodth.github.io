@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="bp-data" content="1.0.88">
+<meta name="bp-data" content="1.0.89">
 <title>SetSod Data Studio</title>
 <link rel="icon" href="favicon-mixer.png?v=1.0.86" sizes="64x64" type="image/png">
 <link rel="icon" href="data-icon-mixer-192.png?v=1.0.86" sizes="192x192" type="image/png">
@@ -535,6 +535,7 @@ body.sv-on .main{grid-template-columns:200px 1fr} /* card heads need a little mo
     <div class="drop" id="dropAi" title="ลากไฟล์เพลงมาวาง หรือคลิกเพื่อเลือก — แยก AI อัตโนมัติ">🎵 <b>ลากเพลงมาวาง</b> / คลิกเลือก<input id="fAi" type="file" accept="audio/*" multiple hidden></div>
     <button type="button" class="btn" id="btnAddSong" hidden title="➕ เพิ่มเพลงต่อท้าย — เลือก/ลากได้หลายไฟล์ แต่ละเพลงแยก AI ของตัวเอง แล้วต่อท้ายไทม์ไลน์ (เมดเลย์ / เซ็ต) · นอมตามจังหวะของแต่ละเพลง">➕ เพลง</button><input id="fAdd" type="file" accept="audio/*" multiple hidden>
     <button type="button" class="btn tog" id="btnHq" aria-pressed="false" hidden title="💎 คุณภาพสูง (BS-RoFormer) — แยกเสียงชัดกว่า เสียงรั่วน้อยกว่า · โหลดโมเดลครั้งแรก ~336–676 MB · ช้ากว่าปกติ · พีซีเท่านั้น">💎 HQ</button>
+    <button type="button" class="btn tog" id="btn2s" aria-pressed="false" hidden title="💎+ ร้องสะอาดขึ้น (ทดลอง) — 2 ขั้น: ดึงเสียงร้องด้วย Mel-Band RoFormer ก่อน แล้วแยกดนตรีที่เหลือด้วย 💎 HQ · โหลดโมเดลเพิ่มครั้งแรก ~464 MB · ช้าลงราว 1.5 เท่า · ต้องมีการ์ดจอ (WebGPU) · พีซีเท่านั้น">💎+ ร้อง</button>
     <button type="button" class="btn tog icon" id="btnGate" aria-pressed="false" hidden title="🔇 ตัดสเต็มที่เพลงนี้ไม่มี (ใช้กับ 💎 HQ) — ปิดอยู่: เก็บเสียงเบาทุกเลนตามที่แยกได้ · เปิด: สเต็มที่เบาไม่ถึง −50 dBFS ทั้งเพลงกลายเป็นเงียบสนิท (เลนยังอยู่ ไม่ลบ) · มีผลตอนแยกเพลงถัดไป">🔇</button>
     <button class="btn" id="goAi" hidden>↻ ลองแยกใหม่</button>
     <span class="status" id="sAi"></span>
@@ -628,6 +629,7 @@ const [{createStudio},{DATAV,DATACHG,dataWhatsNew},{REF_PRESET},{openMetroSongsS
 ]);
 
 const SC=await import('./data-stemcache.js?v='+_DV).catch(e=>{console.warn('stem cache off',e);return null}); // Data 1.0.75 💾
+const S2=await import('./data-2stage.js?v='+_DV).catch(e=>{console.warn('2-stage off',e);return null}); // Data 1.0.89 💎+
 const desk=matchMedia('(pointer:fine)').matches&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)&&innerWidth>=900;
 if(!desk)document.getElementById('gate').classList.add('on');
 let gpuF16=false;
@@ -791,8 +793,8 @@ async function startAi(){
       buf=await off.startRendering();
     }
     // Copy channels — worker transfers detach the originals
-    const L=Float32Array.from(buf.getChannelData(0));
-    const R=buf.numberOfChannels>1?Float32Array.from(buf.getChannelData(1)):L.slice();
+    let L=Float32Array.from(buf.getChannelData(0));
+    let R=buf.numberOfChannels>1?Float32Array.from(buf.getChannelData(1)):L.slice();
     _srcCh=buf.numberOfChannels||1;
     const title=aiFile.name.replace(/\.[^.]+$/,'');
     const sr=buf.sampleRate||44100;
@@ -804,17 +806,36 @@ async function startAi(){
     if(cancelled)throw CANCEL();
     $('sAi').textContent=`⏳ ไฟล์ ${fmtMmSs(secIn)} · เริ่มแยก…`;
     const hq=useHq();const hqT0=performance.now(); // Data 1.0.41: 💎 HQ = BS-RoFormer-SW (same protocol / stem names)
-    const D=hq?'💎 ':'';
+    let two0=use2s();   // Data 1.0.89: 💎+ (vocals first, then the rest) — experimental, off by default
+    const D=hq?(two0?'💎+ ':'💎 '):'';
     // Data 1.0.88: HQ is on by default, so the first big download (~676 MB) is asked once instead of starting silently; yes = remembered as opted in
     if(hq&&hqPref()!=='1'){let big=false;try{big=localStorage.getItem('ssd-hq-dl')==='2'}catch(e){}
       if(!big&&!confirm('💎 แยกเสียงคุณภาพสูงสุด (BS-RoFormer ตัวเต็ม) เป็นค่าเริ่มต้นแล้ว\n\n• โหลดโมเดลครั้งแรก ~676 MB (ครั้งเดียว เก็บไว้ในเครื่อง)\n• แยกเพลง 4 นาที ประมาณ 2–10 นาที (ใช้การ์ดจอ)\n• กด ตกลง = โหลดและใช้ตัวนี้ · กด ยกเลิก = ใช้โหมดปกติ (เร็ว ไม่ต้องโหลด)')){setHq(false);throw Object.assign(new Error('ยกเลิกแล้ว — เลือกโหมดปกติ กด ↻ แยกใหม่ ได้เลย'),{cancel:1})}
       try{localStorage.setItem('ssd-hq','1')}catch(e){}}
     // 💾 cache lookup: file hash + engine + model/overlap settings (+ what this machine picks) — a hit skips the split
     let cKey=null,hit=null;
-    if(fileHash){try{cKey=SC.cacheKey(fileHash,await SC.settingsSig({hq,gpu:gpuF16}));if(!force){$('sAi').textContent=`🔎 ${D}หาสเต็มที่แยกไว้…`;hit=await SC.getStems(cKey)}}catch(e){hit=null}}
+    if(fileHash){try{cKey=SC.cacheKey(fileHash,await SC.settingsSig({hq,gpu:gpuF16,two:two0}));if(!force){$('sAi').textContent=`🔎 ${D}หาสเต็มที่แยกไว้…`;hit=await SC.getStems(cKey)}}catch(e){hit=null}}
     if(cancelled)throw CANCEL();
     if(hit&&!(hit.channels.length===hit.src.length&&hit.channels[0].L.length===L.length))hit=null;
     if(hit)window.__aiRun={hq,t0:hqT0,cache:1,model:hit.meta.model,ov:hit.meta.ov,ep:hit.meta.ep,fallback:hit.meta.fallback||undefined,ms:performance.now()-hqT0};
+    // Data 1.0.89 💎+ stage 1: Mel-Band RoFormer vocals V; stage 2 (the normal 💎 split below) then runs on song − V. Any problem here
+    // (download, GPU, a graph that returns nonsense) → quietly continue with the plain 💎 split, never a broken result.
+    let V=null,restKeep=null; // restKeep = song − V, kept so the 4 s fallback restart below splits the same remainder
+    if(two0&&!hit){
+      try{
+        const cp=[Float32Array.from(L),Float32Array.from(R)];
+        V=await runKim(cp[0],cp[1],sr,()=>cancelled,secIn);
+        const why=S2.checkVocals(L,R,V[0],V[1]);
+        if(why)throw Error(why);
+        const rest=S2.remainder(L,R,V[0],V[1]);L=rest[0];R=rest[1];restKeep=[Float32Array.from(L),Float32Array.from(R)];
+      }catch(e){
+        if(e&&e.cancel)throw e;if(cancelled)throw CANCEL();
+        V=null;two0=false;L=Float32Array.from(buf.getChannelData(0));R=buf.numberOfChannels>1?Float32Array.from(buf.getChannelData(1)):L.slice();
+        window.__aiRun={hq,t0:hqT0,twoFail:String(e&&e.message||e)};
+        toast('💎+ ใช้ไม่ได้ ('+String(e&&e.message||e).slice(0,60)+') — ใช้ 💎 ปกติแทน');
+      }
+    }
+    if(cancelled)throw CANCEL();
     const d=hit?{src:hit.src,out:hit.channels.map(c=>[c.L,c.R]),n:L.length,sr,secIn,outSec:L.length/sr,cached:1}:await (async()=>{
     let w=new Worker(hq?'stems-ai-hq-worker.js':'stems-ai-worker.js');window.__aiRun={hq,t0:hqT0};
     return await new Promise((ok,no)=>{
@@ -829,7 +850,7 @@ async function startAi(){
         else if(m.t==='ready'){aiBar(-1);window.__aiRun.phase='ready';$('sAi').textContent=`⚙ ${D}กำลังแยก ${fmtMmSs(secIn)}…`;window.__aiRun.ep=m.ep;window.__aiRun.model=m.model||(hq?'':'htdemucs_6s');if(hq){try{if(!window.__aiRun.nocache)localStorage.setItem('ssd-hq-dl',m.model==='sw13'?'2':'1')}catch(e){}window.__aiRun.ep=m.ep;window.__aiRun.model=m.model;window.__aiRun.readyMs=performance.now()-hqT0}}
         else if(m.t==='fallback'){window.__aiRun.fallback=m.why;toast('💎 เครื่องนี้ใช้โมเดลใหญ่ไม่ได้ — สลับไปใช้ 💎 แบบ 4 วินาทีให้อัตโนมัติ');
           if(m.restart){const h=w.onmessage,he=w.onerror;w.terminate();w=new Worker('stems-ai-hq-worker.js');w.onmessage=h;w.onerror=he; // fresh worker = clean memory
-            const L2=Float32Array.from(buf.getChannelData(0)),R2=buf.numberOfChannels>1?Float32Array.from(buf.getChannelData(1)):L2.slice();
+            const L2=restKeep?Float32Array.from(restKeep[0]):Float32Array.from(buf.getChannelData(0)),R2=restKeep?Float32Array.from(restKeep[1]):buf.numberOfChannels>1?Float32Array.from(buf.getChannelData(1)):L2.slice();
             w.postMessage({opt:{...opt,noBig:1},L:L2,R:R2,sr},[L2.buffer,R2.buffer])}}
         else if(m.t==='nocache')window.__aiRun.nocache=1;
         else if(m.t==='prog'){aiBar(m.p);window.__aiRun.phase='sep';
@@ -854,13 +875,14 @@ async function startAi(){
       w.postMessage({opt,L,R,sr},[L.buffer,R.buffer]);
     });})();
     aiCancelFn=null;aiBar(null);
+    if(V&&!d.cached){const vi=d.src.indexOf('vocals');if(vi>=0&&d.out[vi][0].length===V[0].length){const m=S2.mergeVocals(V[0],V[1],d.out[vi][0],d.out[vi][1]);d.out[vi]=[m[0],m[1]];window.__aiRun.two=1}}
     if(Math.abs((d.outSec||0)-secIn)>0.5){
       toast(`⚠️ ความยาวหลังแยก ${fmtMmSs(d.outSec)} จากต้นฉบับ ${fmtMmSs(secIn)}`);
     }
     $('sAi').textContent=d.cached?`✅ ⚡ ${D}เปิดสเต็มที่แยกไว้ 💾 ${fmtMmSs(d.outSec||secIn)} — ไม่ต้องแยกใหม่`:`✅ ${D}แยกเสร็จ ${fmtMmSs(d.outSec||secIn)} — โหลดเข้าสตูดิโอแล้ว`;
     if(d.cached){$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่';$('goAi').dataset.force='1'}
     // 💾 keep this split on the machine (background; quota / private mode = just no cache, the split is already loaded)
-    else if(cKey){const run=window.__aiRun,info={title,src:d.src,hq,model:run.model||(hq?'sw4':'htdemucs_6s'),ov:run.ov,ep:run.ep,fallback:run.fallback?1:0,sr,dv:DATAV};
+    else if(cKey){const run=window.__aiRun,info={title,src:d.src,hq,two:run.two?1:0,model:run.model||(hq?'sw4':'htdemucs_6s'),ov:run.ov,ep:run.ep,fallback:run.fallback?1:0,sr,dv:DATAV};
       const chans=d.src.map((_,k)=>({L:d.out[k][0],R:d.out[k][1]}));
       setTimeout(async()=>{let r;try{r=await SC.putStems(cKey,info,chans)}catch(e){r={ok:false,why:String(e)}}run.cachePut=r;
         if(!r.ok&&(r.why==='quota'||r.why==='too-big'))toast('💾 พื้นที่ในเครื่องไม่พอ — ไม่ได้เก็บสเต็มเพลงนี้ (ใช้งานได้ปกติ)');refreshCache().catch(()=>{})},400)}
@@ -903,6 +925,42 @@ async function startAi(){
   finally{aiBusy=false;aiCancelFn=null;aiBar(null);paintSongs();if(aiQueue.length)setTimeout(nextQueued,60)}
 }
 $('goAi').onclick=()=>{aiForce=$('goAi').dataset.force==='1';delete $('goAi').dataset.force;startAi()};
+/* Data 1.0.89 — 💎+ stage 1 runner: stems-ai-kim-worker.js → vocals [L,R]. Progress text + cancel like the main split. */
+function runKim(L,R,sr,isCancelled,secIn){return new Promise((ok,no)=>{
+  const w=new Worker('stems-ai-kim-worker.js');let stem=null,dlT=0,dlG=0,c1=0;
+  const stop=()=>{try{w.terminate()}catch(e){}};
+  const iv=setInterval(()=>{if(isCancelled()){clearInterval(iv);stop();no(Object.assign(new Error('ยกเลิกแล้ว'),{cancel:1}))}},300);
+  const fin=(f,v)=>{clearInterval(iv);stop();f(v)};
+  w.onmessage=({data:m})=>{
+    if(m.t==='dl'){const tot=m.len||(m.mb*1048576),got=m.got||m.p*tot,now=performance.now();if(!dlT){dlT=now;dlG=got}const rate=(got-dlG)/Math.max(1,now-dlT)*1000;aiBar(m.p);
+      $('sAi').textContent=`⬇ 💎+ ขั้น 1/2 โหลดโมเดลเสียงร้อง ${(m.p*100|0)}% · ${Math.round(got/1048576)}/${Math.round(tot/1048576)} MB${now-dlT>1500&&rate>0?etaTxt((tot-got)/rate):''}`}
+    else if(m.t==='load'){aiBar(-1);$('sAi').textContent=`⚙ 💎+ ขั้น 1/2 ${m.cached?'อ่านโมเดลจากเครื่อง':'เตรียมโมเดล'}…`}
+    else if(m.t==='ready'){aiBar(-1);try{localStorage.setItem('ssd-2s-dl','1')}catch(e){}}
+    else if(m.t==='sepStart'){aiBar(0)}
+    else if(m.t==='prog'){aiBar(m.p);let left=0;if(m.ms){if(m.c===1)c1=m.ms;const n=m.n,c=m.c;left=c>1&&c1?(m.ms-c1)/(c-1)*(n-c)/1000:m.ms/1000*(1-m.p)/Math.max(m.p,1e-3)}
+      $('sAi').textContent=`🎤 💎+ ขั้น 1/2 ดึงเสียงร้อง ${(m.p*100|0)}% · ช่วง ${m.c}/${m.n}${m.p<1?etaTxt(left):''}`}
+    else if(m.t==='stem'){stem=[m.L,m.R]}
+    else if(m.t==='err'){clearInterval(iv);stop();no(new Error(m.m))}
+    else if(m.t==='done'){stem?fin(ok,stem):(clearInterval(iv),stop(),no(new Error('ไม่ได้เสียงร้อง')))}
+  };
+  w.onerror=e=>{clearInterval(iv);stop();no(e.error||new Error(e.message||'worker error'))};
+  w.postMessage({opt:{wasmOnly:false,eps:['webgpu']},L,R,sr},[L.buffer,R.buffer]);
+});}
+// 💎+ toggle: PC with a real GPU only (WebGPU + fp16), needs 💎 HQ on, default OFF (experimental), remembered
+const use2s=()=>desk&&!!S2&&gpuF16&&useHq()&&$('btn2s').getAttribute('aria-pressed')==='true';
+function set2s(on,save=true){const b=$('btn2s');b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);if(save){try{localStorage.setItem('ssd-2s',on?'1':'0')}catch(e){}}}
+if(!desk)$('btn2s').style.display='none';else{$('btn2s').hidden=false;let v=null;try{v=localStorage.getItem('ssd-2s')}catch(e){}set2s(v==='1',false)}
+$('btn2s').onclick=()=>{
+  if(aiBusy)return toast('รอให้แยกเพลงนี้เสร็จก่อน');
+  if(use2s()||$('btn2s').getAttribute('aria-pressed')==='true'){set2s(false);toast('ปิด 💎+ — ใช้ 💎 HQ ปกติ');if(aiFile){$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่'}return}
+  if(!S2)return toast('💎+ โหลดไม่สำเร็จ — รีเฟรชหน้าแล้วลองใหม่');
+  if(!gpuF16)return toast('💎+ ต้องมีการ์ดจอที่รองรับ WebGPU (fp16) — เครื่องนี้ไม่รองรับ');
+  if(!useHq())return toast('💎+ ใช้ร่วมกับ 💎 HQ — เปิด 💎 HQ ก่อน');
+  let cached=false;try{cached=localStorage.getItem('ssd-2s-dl')==='1'}catch(e){}
+  if(!cached&&!confirm('💎+ ร้องสะอาดขึ้น (ทดลอง)\n\n• แยก 2 ขั้น: ดึงเสียงร้องด้วย Mel-Band RoFormer ก่อน แล้วแยกดนตรีที่เหลือด้วย 💎 HQ\n• โหลดโมเดลเพิ่มครั้งแรก ~464 MB (ครั้งเดียว)\n• ช้าลงราว 1.5 เท่า · ถ้าขั้นแรกใช้ไม่ได้ จะใช้ 💎 ปกติให้เอง\n• ยังไม่ใช่ค่าเริ่มต้น — ฟังเทียบกับ 💎 ปกติก่อนว่าดีกว่าจริง\n\nเปิดใช้?'))return;
+  set2s(true);toast('💎+ เปิดแล้ว — เพลงถัดไปจะแยกสองขั้น');
+  if(aiFile){delete $('goAi').dataset.force;$('goAi').hidden=false;$('goAi').textContent='↻ แยกใหม่ด้วย 💎+'}
+};
 // Data 1.0.41 — 💎 HQ (BS-RoFormer-SW 6-stem) toggle: PC only, default off (htdemucs_6s), remembered; confirm before the 336 MB download
 // Data 1.0.88: 💎 HQ (full 13.35 s graph on WebGPU) is the DEFAULT on a PC. Pref 'ssd-hq': unset = auto (HQ only when the GPU can run it —
 // a CPU split of a song takes hours, so no-GPU PCs stay on the normal split), '1' = user turned it on, '0' = user turned it off.
