@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.220"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.221"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.220" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.220" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-512.png?v=1.0.220">
+<link rel="icon" href="favicon-setsod.png?v=1.0.221" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.221" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png?v=1.0.221">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -1541,4 +1541,16 @@ html.th-easy .bs60p,html.th-analog .bs60p{background:var(--bg2,#1b1c21)}
 @media(max-width:430px){.rs831on #pl .mini .thp{display:none!important}}.lvnow .lvrs{margin:0 6px 0 2px;width:48px;height:48px}
 @media(max-height:500px){.lvnow .lvrs{width:42px;height:42px}}
 .ms83 .ms83w{color:#ffcf7a;margin-top:2px}.ms83{opacity:.92}
+</style>
+<style id="ls221">
+/* v1.0.221: มือถือแนวนอน — ปุ่มรีเซ็ตมิกเซอร์ไม่ล้นแถบ MASTER, ชื่อแถบไม่ซ้อนกัน, จอแคบลดคอลัมน์ข้าง */
+@media (orientation:landscape) and (max-height:500px){
+ #studio .mst .rst,#studio .mst #mxr{min-width:0!important;width:100%;max-width:100%;box-sizing:border-box;min-height:28px!important;height:28px;padding:0 2px!important;font-size:11px!important;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #studio .mixer .chs .chn{display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px!important;letter-spacing:0!important}
+ #studio .mixer .chs .lcr button{min-width:0!important;padding:0!important}
+ #studio .mixer .chs .dbv{white-space:nowrap;font-size:10px;padding-left:2px;padding-right:2px}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:760px){
+ html body #pl.open #plx{grid-template-columns:auto minmax(0,1.15fr) minmax(172px,.9fr) minmax(92px,.65fr)!important;column-gap:6px!important}
+}
 </style>
