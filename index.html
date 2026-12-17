@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.216"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.217"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.216" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.216" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-512.png?v=1.0.216">
+<link rel="icon" href="favicon-setsod.png?v=1.0.217" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.217" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png?v=1.0.217">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -834,6 +834,10 @@ body.live #livelist .lvc{font:500 clamp(15px,4.4vw,18px)/1.3 "JetBrains Mono",ui
 .h2l16{display:flex!important;align-items:center;justify-content:space-between;gap:8px}
 #s66more.io16{width:40px;height:40px;min-height:0!important;padding:0!important;border-radius:50%!important;flex:0 0 auto;display:flex;align-items:center;justify-content:center;margin:0!important}
 .s66row:empty{display:none!important}
+/* 1.0.217: the two icon toggles (swap L/R, normalize) sat alone on two rows — now one row, side by side, icon + short label */
+body #bs60b>#kt63,body #plx>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body #bs60b>#kt63>.card,body #plx>.grid>.card{grid-column:1/-1}
+body #bs60b>#kt63>button.tg16,body #plx>.grid>button.tg16{grid-column:auto;width:100%!important;height:46px!important;min-height:46px!important;max-height:none!important;display:flex!important;align-items:center;justify-content:center;gap:8px;white-space:nowrap!important;font-size:13px!important;padding:0 8px!important;opacity:1;text-align:center}
+body #bs60b>#kt63>button.tg16::after,body #plx>.grid>button.tg16::after{content:attr(data-lb);font-weight:700}body #bs60b>#kt63>button.tg16:not(.on),body #plx>.grid>button.tg16:not(.on){opacity:.8}
 .tg16{display:inline-flex;align-items:center;justify-content:center;width:48px;height:44px;padding:0!important;opacity:.55}.tg16.on{opacity:1;color:#ff8a1f;border-color:#ff8a1f!important}.tg16 svg{width:22px;height:22px}
 [data-dl] .ic{margin:0}
 .acch .ic16{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
@@ -946,7 +950,7 @@ body.g185on{overflow:hidden}
    <div class="card"><div class="lb">คีย์ (ครึ่งเสียง)</div><div class="step"><button id="kd">−</button><span class="v" id="kv">0</span><button id="ku">+</button></div></div>
    <div class="card tcard"><div class="lb">ความเร็ว</div><div class="step"><button id="td">−</button><span class="v" id="tv" style="font-size:17px">100%</span><button id="tu">+</button></div><input id="tsl" class="tsl" type="range" min="50" max="150" step="0.5" value="100" aria-label="ความเร็ว"><div class="tsr"><span id="tpc">100%</span><button id="trs" class="hw">↺ ความเร็วเดิม</button></div></div>
    <div class="card"><div class="lb">ระดับเสียงเพลงนี้</div><div class="step"><button data-vol="-1">−</button><span class="v" id="vt" style="font-size:20px">0 dB</span><button data-vol="1">+</button></div></div>
-   <button id="sw" class="tg tg16" aria-label="สลับ L/R" title="สลับ L/R" aria-pressed="false"></button><button id="nm" class="tg tg16" data-vol="n" aria-label="ปรับเสียงให้เท่ากัน" title="ปรับเสียงให้เท่ากัน" aria-pressed="true"></button>
+   <button id="sw" class="tg tg16" data-lb="สลับ L/R" aria-label="สลับ L/R" title="สลับ L/R" aria-pressed="false"></button><button id="nm" class="tg tg16" data-lb="เสียงเท่ากัน" data-vol="n" aria-label="ปรับเสียงให้เท่ากัน" title="ปรับเสียงให้เท่ากัน" aria-pressed="true"></button>
   </div>
   <div id="auto" style="margin-top:10px"></div>
   <span id="vol" class="small"></span>
