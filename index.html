@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.215"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.216"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.215" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.215" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-512.png?v=1.0.215">
+<link rel="icon" href="favicon-setsod.png?v=1.0.216" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.216" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png?v=1.0.216">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -316,7 +316,7 @@ input,select,textarea{font-size:16px!important}
 .beatcard .brow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.beatcard .brow button{min-height:40px;font-size:14px;padding:2px 4px}
 #btap.hit{background:linear-gradient(180deg,#6d5cff,#4234c9)}
 .bsig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}.bsig button{min-height:34px;font-size:13px;padding:0;min-width:0}.bsig button.on{background:linear-gradient(180deg,#6d5cff,#4234c9);color:#fff}
-.beatcard{grid-column:1/-1}
+.beatcard{grid-column:1/-1}.beatcard .step{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:6px;align-items:center}.beatcard .step button{min-width:0}.beatcard .step .v{text-align:center}
 .bcnt{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 22px "JetBrains Mono",ui-monospace,Menlo,monospace;color:#666;background:#111;border:2px solid #000;box-shadow:inset 0 2px 5px #000}
 .bcnt.fl{background:radial-gradient(circle,#30d158,#0d6b2c);color:#fff;box-shadow:0 0 14px #30d158}.bcnt.fl.acc{background:radial-gradient(circle,#ff453a,#8a1a14);box-shadow:0 0 16px #ff453a}
 .counter{gap:8px}
@@ -944,7 +944,7 @@ body.g185on{overflow:hidden}
   <div id="ps"></div>
   <div class="grid">
    <div class="card"><div class="lb">คีย์ (ครึ่งเสียง)</div><div class="step"><button id="kd">−</button><span class="v" id="kv">0</span><button id="ku">+</button></div></div>
-   <div class="card tcard"><div class="lb">ความเร็ว (เปลี่ยนสด · คีย์ไม่เปลี่ยน)</div><div class="step"><button id="td">−</button><span class="v" id="tv" style="font-size:17px">100%</span><button id="tu">+</button></div><input id="tsl" class="tsl" type="range" min="50" max="150" step="0.5" value="100" aria-label="ความเร็ว"><div class="tsr"><span id="tpc">100%</span><button id="trs" class="hw">↺ ความเร็วเดิม</button></div></div>
+   <div class="card tcard"><div class="lb">ความเร็ว</div><div class="step"><button id="td">−</button><span class="v" id="tv" style="font-size:17px">100%</span><button id="tu">+</button></div><input id="tsl" class="tsl" type="range" min="50" max="150" step="0.5" value="100" aria-label="ความเร็ว"><div class="tsr"><span id="tpc">100%</span><button id="trs" class="hw">↺ ความเร็วเดิม</button></div></div>
    <div class="card"><div class="lb">ระดับเสียงเพลงนี้</div><div class="step"><button data-vol="-1">−</button><span class="v" id="vt" style="font-size:20px">0 dB</span><button data-vol="1">+</button></div></div>
    <button id="sw" class="tg tg16" aria-label="สลับ L/R" title="สลับ L/R" aria-pressed="false"></button><button id="nm" class="tg tg16" data-vol="n" aria-label="ปรับเสียงให้เท่ากัน" title="ปรับเสียงให้เท่ากัน" aria-pressed="true"></button>
   </div>
