@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.264"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.265"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.264" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.264" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-512.png?v=1.0.264">
+<link rel="icon" href="favicon-setsod.png?v=1.0.265" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.265" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png?v=1.0.265">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -1604,6 +1604,21 @@ html.th-easy .bs60p,html.th-analog .bs60p{background:var(--bg2,#1b1c21)}
 #op-av.hasph,#op-menu .who .av.hasph{font-size:0!important;color:transparent!important;background-repeat:no-repeat!important}
 #op-av .op-dot.on{font-size:0!important;min-width:10px!important;width:10px;height:10px;padding:0!important;border-width:2px}
 /* 1.0.263 end */
+/* 1.0.265 ui-polish: (a) load-next button on an empty deck (b) bigger tool labels on wide decks (c) SFX centered (d) next-song + no-file rows (e) list name once on wide screens */
+#op-dualui .dd-ldnext{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:72%;max-width:210px;min-height:44px;padding:6px 8px;border-radius:14px;border:1px solid var(--c);background:var(--cd);color:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px/1.2 Inter,system-ui,sans-serif;text-align:center;cursor:pointer}
+#op-dualui .dd-ldnext .n2{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:11px;color:#c9ccd6}
+#op-dualui .dd-deck.hasnx .dd-plat .play{visibility:hidden}
+@container deck (min-width:300px){
+ #op-dualui .dd-ldnext .n2{display:block}
+ #op-dualui .dd-tool .dd-tl{font-size:12px;line-height:14px}
+ #op-dualui .dd-tools .dd-tool svg{width:18px!important;height:18px!important}
+}
+#op-dualui .dd-master .dd-sfxbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#op-dualui .dd-song.dd-nmo{opacity:.58}
+#op-dualui .dd-song.dd-next{background:rgba(245,165,36,.09);border-radius:8px}
+#op-dualui .dd-song.dd-next .ti .t::after{content:"ถัดไป";margin-left:8px;padding:1px 6px;border-radius:5px;background:#f5a524;color:#111;font:700 11px/1.3 Inter,system-ui,sans-serif;vertical-align:1px}
+@media (min-width:900px) and (min-height:600px){#op-dualui .dd-listhead .dd-svname{display:none!important}}
+/* 1.0.265 end */
 /* v1.0.224: ช่องค้นเพลงหน้า 2 เด็ค — แตะง่ายขึ้นบนจอสัมผัส (iPad/iPhone/Android): สูง 46px, ปุ่มคลัง/ล้างกดได้ 44px, ไม่รอ double-tap zoom */
 #op-dualui .dd-sbox,#op-dualui .dd-sbox input,#op-dualui .dd-sbox button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (pointer:coarse){
