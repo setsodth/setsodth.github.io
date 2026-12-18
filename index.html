@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.258"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.259"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.258" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.258" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-512.png?v=1.0.258">
+<link rel="icon" href="favicon-setsod.png?v=1.0.259" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.259" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png?v=1.0.259">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -732,9 +732,10 @@ h3.g66h{font-size:14px!important;color:var(--tx)!important;opacity:.7;border-bot
 @media (orientation:landscape) and (max-height:600px){.tabs.nt70{grid-template-columns:1fr!important;grid-template-rows:repeat(4,minmax(0,1fr)) 40px 40px!important}}
 /* 1.0.257 rail-compact */
 @media (orientation:landscape) and (max-height:430px){
-html:root body header .tabs.nt70.nt70.nt70.nt70.nt70{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-content:flex-start!important;justify-content:center!important;gap:2px 0!important;overflow-y:auto!important;overflow-x:hidden!important;padding-top:calc(4px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;padding-left:calc(4px + env(safe-area-inset-left,0px))!important;padding-right:4px!important}
-html:root body header .tabs.nt70.nt70.nt70.nt70.nt70 .tab{flex:0 0 100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:1px!important;font-size:10px!important;line-height:1.1!important}
-html:root body header .tabs.nt70.nt70.nt70.nt70.nt70 .tab .ti{font-size:17px!important}
+html:root body header .tabs.nt70.nt70.nt70.nt70.nt70{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-content:space-evenly!important;justify-content:center!important;gap:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding-top:calc(4px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;padding-left:calc(4px + env(safe-area-inset-left,0px))!important;padding-right:4px!important}
+html:root body header .tabs.nt70.nt70.nt70.nt70.nt70 .tab{flex:0 0 100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:1px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;overflow:hidden!important;font-size:10px!important}
+html:root body header .tabs.nt70.nt70.nt70.nt70.nt70 .tab .ti{flex:none!important;height:20px!important;line-height:20px!important;font-size:17px!important}
+html:root body header .tabs.nt70.nt70.nt70.nt70.nt70 .tab>*:not(.ti){flex:none!important;height:12px!important;line-height:12px!important;font-size:10px!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html:root body header .tabs.nt70.nt70.nt70.nt70.nt70 .acbtn,html:root body header .tabs.nt70.nt70.nt70.nt70.nt70 .ntb{flex:0 0 auto!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:15px!important}
 }
 .ntp70 .ntr{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.08)}.ntp70 .ntr.nw{background:rgba(245,165,36,.08);border-radius:8px}
