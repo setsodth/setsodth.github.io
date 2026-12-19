@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.281"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.282"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.281" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.281" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-512.png?v=1.0.281">
+<link rel="icon" href="favicon-setsod.png?v=1.0.282" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.282" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png?v=1.0.282">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -1765,6 +1765,22 @@ html body #st77 .st77b{display:none!important}
 html body #st77 .st77g > .sec:has(> #delall){padding:12px 0 14px!important}
 html body #st77 .st77g > .sec:has(> #delall) > #delall.danger280{width:calc(100% - 28px)!important;margin:12px 14px 0!important}
 /* 1.0.281 end */
+/* 1.0.282 band-danger: destructive band buttons are red + spaced; backup/restore labels fit on one line; logout + team chat get full-size buttons */
+html body .acsc button.hw[data-a="del"],html body .acsc button.hw[data-a="kick"],html body .acsc button.hw[data-a="xo"],html body .acsc button.hw[data-a="leave"]{color:#ff453a!important;border:1.5px solid #ff453a!important;background:rgba(255,69,58,.12)!important;font-weight:700}
+html body .acsc button.hw[data-a="del"]{margin-left:10px!important}
+html body .acsc button#acbk,html body .acsc button#acrs{font-size:14px!important;white-space:nowrap;padding-left:6px!important;padding-right:6px!important}
+html body .acsc button#acout{display:block;width:100%!important;min-height:46px;margin-top:12px!important;font-size:15px;font-weight:700}
+html body .acsc button.ch81e{display:block;width:100%!important;min-height:44px;margin:10px 0 4px!important;font-size:15px;font-weight:700}
+html.th-mono body .acsc button.hw[data-a="del"],html.th-mono body .acsc button.hw[data-a="kick"],html.th-mono body .acsc button.hw[data-a="xo"],html.th-mono body .acsc button.hw[data-a="leave"]{color:#ff453a!important;border-color:#ff453a!important;background:rgba(255,69,58,.12)!important}
+/* 1.0.282 band-compact: one-line member rows (icon buttons), join-code field full width, missing-files note as a short list */
+html body .acsc .bdm{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px}
+html body .acsc .bdm > span[data-noi18n]{flex:1 1 0!important;min-width:3em!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .acsc .bdm > select.bdrs{flex:0 0 6.4em!important;width:6.4em!important;max-width:6.4em!important;font-size:13px!important;padding-left:4px!important}
+html body .acsc .bdm > button.hw[data-a="kick"],html body .acsc .bdm > button.hw[data-a="xo"]{flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;padding:0!important;margin:0!important;font-size:17px}
+html body .acsc #bdjc{order:-1;flex:1 1 100%;width:100%!important;box-sizing:border-box;min-height:46px;font-size:15px;padding:0 12px}
+html body .acsc #bdnew,html body .acsc #bdjn{flex:1 1 0;min-height:46px}
+html body .acsc ul.acmiss282{margin:6px 0 8px;padding-left:18px;line-height:1.5}
+/* 1.0.282 end */
 /* 1.0.278 end */
 /* v1.0.224: ช่องค้นเพลงหน้า 2 เด็ค — แตะง่ายขึ้นบนจอสัมผัส (iPad/iPhone/Android): สูง 46px, ปุ่มคลัง/ล้างกดได้ 44px, ไม่รอ double-tap zoom */
 #op-dualui .dd-sbox,#op-dualui .dd-sbox input,#op-dualui .dd-sbox button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
