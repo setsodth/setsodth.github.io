@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.278"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.279"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.278" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.278" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-512.png?v=1.0.278">
+<link rel="icon" href="favicon-setsod.png?v=1.0.279" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.279" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png?v=1.0.279">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -1726,6 +1726,20 @@ html body #dd-listsw::after{content:'ลิสต์'}
 html body #dd-listhelp::after{content:'วิธีใช้'}
 html body #dd-listmore::after{content:'เพิ่มเติม'}
 }
+/* 1.0.279 theme-mono: ธีม "ขาวดำคมชัด" (html.th-mono) — เลือกได้ในตั้งค่า > ธีม ค่าเริ่มต้นยังเป็นเวที */
+html.th-mono{--bg:#000;--card:#0d0d0d;--card2:#171717;--line:#3a3a3a;--tx:#fff;--mut:#b4b4b4;--acc:#d7ff3a;--grn:#d7ff3a;--grn2:#b6dd22;--blue:#4aa8ff;--r:8px;--r-sm:5px;--sh-btn:none;--sh-card:none}
+html.th-mono body{background:#000!important}
+html.th-mono *{text-shadow:none!important}
+html.th-mono button:not(.play):not(.dd-mgo):not(.av):not(.add):not(.pbtn):not(.ona):not(.op-play),html.th-mono select,html.th-mono input,html.th-mono .tab,html.th-mono .card,html.th-mono .sec,html.th-mono .acch,html.th-mono .chs,html.th-mono #pl,html.th-mono .c26,html.th-mono #cue,html.th-mono .mcard{box-shadow:none!important;background-image:none!important}
+html.th-mono button:not(.on):not(.pbtn):not(#big):not(.cnow):not(.cnx):not(.okb):not(.sg.on):not([aria-pressed="true"]):not(.play):not(.dd-mgo):not(.av):not(.add):not(.ona):not(.op-play),html.th-mono select,html.th-mono input:not([type=range]):not([type=checkbox]){background-color:#171717!important;border:1.5px solid #4a4a4a!important;color:#fff!important}
+html.th-mono .tab{background:#0d0d0d!important;border:1.5px solid #3a3a3a!important}
+html.th-mono .tab.on,html.th-mono button.on:not(.play):not(.dd-mgo):not(.op-play),html.th-mono .sg.on,html.th-mono button.okb,html.th-mono #dd-auto.on,html.th-mono [aria-pressed="true"]{background:#d7ff3a!important;color:#000!important;border:1.5px solid #fff!important}
+html.th-mono #dd-auto.on::after,html.th-mono #dd-auto[aria-pressed="true"]::after{color:#000}
+html.th-mono #big,html.th-mono .cnow{background:#d7ff3a!important;color:#000!important;border:1.5px solid #fff!important}
+html.th-mono .card,html.th-mono .sec,html.th-mono .c26,html.th-mono #pl,html.th-mono #cue,html.th-mono .chs,html.th-mono .mcard,html.th-mono .dd-listwrap,html.th-mono .dd-mixer,html.th-mono #op-dualui section{background:#0d0d0d!important;border:1.5px solid #3a3a3a!important;border-radius:8px!important}
+html.th-mono .dd-mbtn,html.th-mono .dd-listhbtn,html.th-mono #dd-sfxdock{border-radius:6px!important}
+html.th-mono #dd-auto{background:#0d0d0d!important}
+/* 1.0.279 end */
 /* 1.0.278 end */
 /* v1.0.224: ช่องค้นเพลงหน้า 2 เด็ค — แตะง่ายขึ้นบนจอสัมผัส (iPad/iPhone/Android): สูง 46px, ปุ่มคลัง/ล้างกดได้ 44px, ไม่รอ double-tap zoom */
 #op-dualui .dd-sbox,#op-dualui .dd-sbox input,#op-dualui .dd-sbox button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
