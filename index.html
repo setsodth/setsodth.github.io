@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.273"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.274"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.273" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.273" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-512.png?v=1.0.273">
+<link rel="icon" href="favicon-setsod.png?v=1.0.274" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.274" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png?v=1.0.274">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -1675,6 +1675,32 @@ html.th-easy .bs60p,html.th-analog .bs60p{background:var(--bg2,#1b1c21)}
 /* 1.0.273 land-tools: short landscape phones — deck tool buttons (cue/SYNC/Pad/fade) in a 2x2 grid, bigger targets + wider gaps so they are not hit by accident */
 @media (max-height:520px) and (orientation:landscape){body.dd-land #op-dualui .dd-tools{grid-template-columns:1fr 1fr!important;gap:9px!important}body.dd-land #op-dualui .dd-tools .dd-tool{height:30px!important;min-height:30px!important}}
 /* 1.0.273 end */
+/* 1.0.274 land-balance: short landscape phones — (1) left rail spread evenly over the full height, (2) studio mixer fills the column height (taller faders), (4) metronome fits one screen (2 columns, no scroll) */
+@media (orientation:landscape) and (max-height:600px){
+html:root body header .tabs.nt70.nt70.nt70.nt70.nt70.nt70{align-content:space-evenly!important;gap:0!important;padding-top:calc(6px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}
+html:root body header .tabs.nt70.nt70.nt70.nt70.nt70.nt70 .tab[data-v="S"]{display:none!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+html body #pl.open #studio #mixer,html body #studio #mixer{align-self:stretch!important;height:auto!important;max-height:calc(100vh - 66px)!important;grid-template-rows:minmax(0,1fr)!important}
+html body #pl.open #studio #mixer .chs,html body #studio #mixer .chs{height:auto!important;min-height:0!important}
+html body #pl.open #studio .fz,html body #studio .fz{height:auto!important;flex:1 1 0!important;min-height:72px!important}
+}
+@media (orientation:landscape) and (max-height:520px){
+html body #metro .mwrap{grid-template-columns:auto 1fr 1fr!important;grid-template-rows:auto auto auto auto!important;align-content:center!important;align-items:center!important;gap:7px 8px!important}
+html body #metro{margin-bottom:-56px!important}
+html body #metro #knob{width:clamp(130px,calc(100vh - 170px),220px)!important;height:clamp(130px,calc(100vh - 170px),220px)!important}
+html body #metro .kwrap{width:clamp(134px,calc(100vh - 166px),224px)!important;height:clamp(130px,calc(100vh - 170px),220px)!important;grid-column:1!important;grid-row:1/span 4!important}
+html body #metro .mwrap>.small{display:none!important}
+html body #metro .mwrap>.mgo{grid-column:2/span 2!important;grid-row:1!important;min-height:44px!important;height:44px!important}
+html body #metro .mwrap>.mgrid4:not(.msnd):not(.msig){grid-column:2/span 2!important;grid-row:2!important}
+html body #metro .mwrap>.mgrid4:not(.msnd):not(.msig) button{height:40px!important;min-height:40px!important}
+html body #metro .mwrap>.mcard.acc-c{min-height:0!important;padding:3px!important}
+html body #metro .mwrap>.mcard.acc-c:nth-child(6){grid-column:2!important;grid-row:3!important}
+html body #metro .mwrap>.mcard.acc-c:nth-child(7){grid-column:3!important;grid-row:3!important}
+html body #metro .mwrap>.mcard.acc-c:nth-child(8){grid-column:2!important;grid-row:4!important}
+html body #metro .mwrap>.mcard.acc-c:nth-child(9){grid-column:3!important;grid-row:4!important}
+}
+/* 1.0.274 end */
 /* v1.0.224: ช่องค้นเพลงหน้า 2 เด็ค — แตะง่ายขึ้นบนจอสัมผัส (iPad/iPhone/Android): สูง 46px, ปุ่มคลัง/ล้างกดได้ 44px, ไม่รอ double-tap zoom */
 #op-dualui .dd-sbox,#op-dualui .dd-sbox input,#op-dualui .dd-sbox button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (pointer:coarse){
