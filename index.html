@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme")||"stage";if(t&&t!="studio")document.documentElement.classList.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.303"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.304"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.303" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.303" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-maskable-512.png?v=1.0.303">
+<link rel="icon" href="favicon-setsod.png?v=1.0.304" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.304" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-maskable-512.png?v=1.0.304">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -1856,10 +1856,13 @@ html body #bs60[data-k="nt"] .bs60p{border-radius:18px!important;border:1px soli
 html body #bs60[data-k="nt"] .bs60g{display:none!important}
 /* 1.0.303 notif-popup end */
 /* 1.0.303 set-fold: หัวธีม/ภาษาในตั้งค่า แตะหุบ/กางได้ */
-html body #st77 #thsec>h2,html body #st77 #langb>h2{display:flex!important;align-items:center;gap:8px;cursor:pointer;min-height:44px}
-html body #st77 #thsec>h2::after,html body #st77 #langb>h2::after{content:'›';margin-left:auto;font-size:22px;opacity:.6;transform:rotate(90deg);transition:transform .15s}
-html body #st77 #thsec.acc-c>h2::after,html body #st77 #langb.acc-c>h2::after{transform:none}
-html body #st77 #thsec.acc-c>.row,html body #st77 #langb.acc-c>.row{display:none!important}
+/* 1.0.304: มีหัว accordion (.acch) แล้ว → ซ่อน h2 ซ้ำ (กฎเก่าบรรทัด “#langb > h2{display:block}” ทำให้ขึ้นสองแถว) */
+html body #st77 #thsec:has(>.acch)>h2,html body #st77 #langb:has(>.acch)>h2{display:none!important}
+/* 1.0.304: หัว h2 ใช้เฉพาะตอนส่วนนั้นยังไม่มีหัว accordion (.acch) — ไม่งั้นหัวซ้ำสองแถว */
+html body #st77 #thsec:not(:has(>.acch))>h2,html body #st77 #langb:not(:has(>.acch))>h2{display:flex!important;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+html body #st77 #thsec:not(:has(>.acch))>h2::after,html body #st77 #langb:not(:has(>.acch))>h2::after{content:'›';margin-left:auto;font-size:22px;opacity:.6;transform:rotate(90deg);transition:transform .15s}
+html body #st77 #thsec:not(:has(>.acch)).acc-c>h2::after,html body #st77 #langb:not(:has(>.acch)).acc-c>h2::after{transform:none}
+html body #st77 #thsec:not(:has(>.acch)).acc-c>.row,html body #st77 #langb:not(:has(>.acch)).acc-c>.row{display:none!important}
 /* 1.0.303 set-fold end */
 /* 1.0.303 acct-tidy: หน้าบัญชีและวง */
 html body #bdc #bdjc:placeholder-shown:not(:focus){position:absolute!important;opacity:0!important;height:0!important;min-height:0!important;width:0!important;padding:0!important;border:0!important;margin:0!important;pointer-events:none!important}
@@ -1876,4 +1879,32 @@ html body .bdinv303{width:100%;margin-top:6px}
 html body .bdnomail290{color:var(--mut,#9aa0aa)!important;font-size:12px;margin:6px 0;line-height:1.4}
 html body .bdei button[data-a="emx"]{width:auto!important;min-width:0!important;padding:0 12px!important;white-space:nowrap}
 /* 1.0.303 acct-tidy end */
+/* 1.0.304 metro-fit: หน้านอมสด ไม่มีแท็บจังหวะ + พอดีจอเดียว */
+html.vM304 #seg{display:none!important}
+@media (orientation:portrait){
+html.vM304 #metro{padding:8px!important}
+html.vM304 #metro .mwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;align-items:stretch!important}
+html.vM304 #metro .mwrap>*{grid-column:1/-1}
+html.vM304 #metro .mwrap>.mcard.acc-c{grid-column:auto;min-height:0!important;padding:4px!important}
+html.vM304 #metro .mwrap>.mtop{display:none!important}
+html.vM304 #metro .kwrap{margin:0 auto}
+html.vM304 #metro #knob{width:clamp(130px,calc(100dvh - 520px),260px)!important}
+html.vM304 #metro .mwrap>.mgo{min-height:56px!important;height:56px!important}
+html.vM304 #metro .mwrap>.mgrid4 button{min-height:44px!important;height:44px!important}
+html.vM304 #metro .mwrap>.small:last-child{display:none!important}
+}
+/* 1.0.304 metro-fit end */
+/* 1.0.304 import-tidy: หน้านำเข้า */
+html body .st63imp{display:none!important}
+html body #storetip183{background:none!important;border:0!important;padding:2px 0!important;margin:6px 0!important;font-size:13px!important;color:var(--mut,#9aa0aa)!important}
+html body label.imp304{min-height:64px;display:flex!important;align-items:center;justify-content:center}
+html body .fldd304{margin:8px 0;border:1px solid #3a3a4a;border-radius:12px;padding:0 12px}
+html body .fldd304>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:17px}
+html body .fldd304 .fldm>h2{display:none}
+/* 1.0.304 import-tidy end */
+/* 1.0.304 xlist-tidy: รายการเพลงของวง / ไฟล์นอกรายชื่อ — ปุ่ม ＋ ⋯ อยู่ข้างชื่อ แถวเตี้ยลง */
+html body #main#main[data-v66="F"] ul[data-x69] li{display:grid!important;grid-template-columns:56px minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important}
+html body #main#main[data-v66="F"] ul[data-x69] li>.i{grid-row:1!important;grid-column:2!important}
+html body #main#main[data-v66="F"] ul[data-x69] li>.lictl{grid-row:1!important;grid-column:3!important;justify-self:end!important;align-self:center!important}
+/* 1.0.304 xlist-tidy end */
 </style>
