@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme");if(!/^(studio|retro|future)$/.test(t))t="stage";var c=document.documentElement.classList;c.add("th-stage");if(t!="stage")c.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.324"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.325"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.324" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.324" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-maskable-512.png?v=1.0.324">
+<link rel="icon" href="favicon-setsod.png?v=1.0.325" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.325" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-maskable-512.png?v=1.0.325">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -458,6 +458,15 @@ body:has(#lineblk)>*:not(#lineblk){visibility:hidden}
 #metam .mbox{background:#15171d;border:1px solid #333;border-radius:14px;padding:14px;width:min(460px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
 #metam label{display:flex;flex-direction:column;gap:3px;font-size:14px;flex:1;min-width:0}#metam input,#metam select{font-size:16px;min-height:40px;width:100%;box-sizing:border-box}
 #metam .row{display:flex;gap:8px}
+/* 1.0.325: song info — one key picker, clear played key, two columns on a sideways phone */
+#metam .mtg{display:flex;flex-direction:column;gap:8px}#metam .mtg label{flex:none}#metam .mtg .row>label{flex:1}
+#metam .mt-t{order:1}#metam .mt-a{order:2}#metam .mtk40{order:3}#metam #mtkp{order:4}#metam .mt-n{order:5}#metam .mt-b{order:6}
+#metam #mtkp.mt-play{font-size:14px;color:#ffd166;background:#2a2414;border:1px solid #5a4a1c;border-radius:10px;padding:8px 12px}
+#metam .mt-own{color:#9298a8}
+#metam .mt-btns button{flex:1;min-height:46px}#metam .mt-btns #mtok{flex:2}
+@media (orientation:landscape) and (max-height:500px){#metam{padding:6px}#metam .mbox{width:min(820px,100%);max-height:96vh;gap:5px;padding:10px 14px}#metam .mt-own{display:inline}#metam .mt-own::before{content:'· '}#metam br{display:none}
+#metam .mtg{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'t k' 'a b' 'n p';gap:6px 14px;align-items:end}#metam .mt-t{grid-area:t}#metam .mt-a{grid-area:a}#metam .mt-n{grid-area:n}#metam .mtk40{grid-area:k}#metam .mt-b{grid-area:b}#metam #mtkp{grid-area:p}
+#metam input,#metam select{min-height:36px}#metam .mt-btns{justify-content:flex-end}#metam .mt-btns button{flex:0 0 160px;min-height:38px}#metam .mt-btns #mtok{flex:0 0 260px}}
 @media (orientation:landscape) and (max-height:500px){#wzl{display:none}#wzbar{gap:2px}#wzbar button{min-width:28px!important;min-height:30px!important;padding:0 3px!important;font-size:13px!important}}
 @media (orientation:landscape) and (max-height:500px) and (max-width:700px){#wzbar{display:none}}
 .okb{background:#30d158!important;color:#000!important}
