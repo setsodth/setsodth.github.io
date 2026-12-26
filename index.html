@@ -16,12 +16,12 @@ document.body.appendChild(d);function cp(t){var ok=function(){document.getElemen
 function fb(t){var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(e){}i.remove()}
 document.getElementById('lbcl').onclick=function(){cp(link)};var c=document.getElementById('lbcc');if(c)c.onclick=function(){cp(code)};if(auto){auto=false;setTimeout(function(){L.href=IT},400)}}
 if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setInterval(show,1000)}catch(e){}})();</script><script>try{var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1];if(q)localStorage.setItem("bp-theme",q);var t=localStorage.getItem("bp-theme");if(!/^(studio|retro|future)$/.test(t))t="stage";var c=document.documentElement.classList;c.add("th-stage");if(t!="stage")c.add("th-"+t)}catch(e){}</script>
-<meta name="bp-ver" content="1.0.344"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
+<meta name="bp-ver" content="1.0.345"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0b0f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="favicon-setsod.png?v=1.0.344" sizes="64x64" type="image/png">
-<link rel="icon" href="icon-192.png?v=1.0.344" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-maskable-512.png?v=1.0.344">
+<link rel="icon" href="favicon-setsod.png?v=1.0.345" sizes="64x64" type="image/png">
+<link rel="icon" href="icon-192.png?v=1.0.345" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-maskable-512.png?v=1.0.345">
 <title>SetSod</title><meta name="apple-mobile-web-app-title" content="SetSod"><meta name="application-name" content="SetSod">
 <script>/* 1.0.175+: re-stamp favicon from bp-ver — Chrome pins tab icons by path */(function(){var v=(document.querySelector('meta[name="bp-ver"]')||{}).content||'';if(!v)return;document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){var h=l.getAttribute('href')||'';l.setAttribute('href',h.split('?')[0]+'?v='+encodeURIComponent(v))})})();</script>
 <style>
@@ -1081,6 +1081,7 @@ setTimeout(function(){if(document.body)chk();else document.addEventListener('DOM
 })();</script>
 <script src="retro90.js" defer></script>
 <script src="inspos.js" defer></script>
+<script src="drum.js" defer></script>
 <script src="future.js" defer></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="ios-only.js"></script>
@@ -1933,6 +1934,18 @@ html body #op-dualui #dd-sfxdock{flex:1 1 100%!important;width:100%!important;ma
 html body #op-dualui #dd-sfxdock::after{display:none!important}
 html body #op-dualui #dd-mtaph{display:none!important}
 /* 1.0.303 dock-text end */
+/* กลองลูป: ปุ่มคู่กับ SFX · แนวตั้งแบ่งช่อง SFX บน-ล่าง · แนวนอนเป็นปุ่มเล็กข้างแถบเล่นต่อเนื่อง (ช่อง SFX คงเดิม) */
+html body .dd-master #dd-drum{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+@media (orientation:portrait){
+html body .dd-master #dd-drum{display:none!important}
+html body #op-dualui .dd-mixrow{flex-direction:column!important;align-items:stretch!important}
+html body #op-dualui #dd-sfxdock,html body #op-dualui #dd-drumdock{display:flex;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;flex:1 1 0!important;width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;overflow:hidden}
+html body #op-dualui #dd-drumdock .dd-sfxl{width:auto!important;height:auto!important;font-size:15px!important;font-weight:800!important;line-height:1.2}
+html body #op-dualui #dd-drumdock svg{width:28px!important;height:28px!important;flex:0 0 auto}
+}
+@media (orientation:landscape){html body #op-dualui #dd-drumdock{display:none!important}}
+@media (orientation:landscape) and (max-height:500px){html body .dd-master #dd-drum .dd-sfxl{display:none!important}}
+/* กลองลูป end */
 /* 1.0.303 stems-hide: “เพิ่มแทร็กแยก (stems)” ในสตูดิโอ ยังไม่ใช้ — ซ่อนไว้ก่อน (โค้ดยังอยู่ ลบบล็อกนี้ก็กลับมา) */
 html body #sh63{display:none!important}
 /* 1.0.303 stems-hide end */
